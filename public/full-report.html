@@ -79,12 +79,23 @@
   </style>
 </head>
 <body>
-  <!-- Calculating Overlay -->
+<!-- Calculating Overlay -->
   <div id="calculating-overlay" class="calculating-overlay">
     <div class="calculating-panel">
       <h2 class="calculating-title">Calculating Your Full Report</h2>
-      <p class="calculating-subtitle">Performing comprehensive website analysis. This may take a few minutes.</p></p>
-      <div class="spinner"></div>
+      <p class="calculating-subtitle">Performing comprehensive website analysis. This may take a few minutes.</p>
+      
+      <!-- Progress Bar -->
+      <div style="margin: 2rem 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-weight:600;color:#333">Progress</span>
+          <span id="progress-percent" style="font-weight:600;color:#3182CE">0%</span>
+        </div>
+        <div style="height:12px;background:#f3f3f3;border-radius:8px;overflow:hidden">
+          <div id="progress-bar" style="height:100%;background:linear-gradient(90deg,#3182CE,#1a73e8);width:0%;transition:width 0.3s ease;border-radius:8px"></div>
+        </div>
+      </div>
+      
       <div class="calculating-info">
         This deep analysis examines:<br>
         <strong>• Technical SEO factors</strong><br>
@@ -111,7 +122,8 @@
           <div class="score-number" id="scoreNumber">-</div>
           <div class="score-band" id="scoreBand">Calculating...</div>
         </div>
-        <div class="btn-row">
+    <div class="btn-row">
+          <button class="btn-ghost" id="breakdownBtn" type="button">What goes into this score?</button>
           <button class="btn-ghost" id="copyLLMBtn" type="button">Copy Shareable Summary</button>
         </div>
       </div>
@@ -135,6 +147,36 @@
     <div class="footer">© 2025 SnipeRank by <a href="https://quontora.com" target="_blank" rel="noopener" style="color:#3182CE;text-decoration:none;">quontora.com</a>. Last updated August 2.</div>
   </div>
 
+  <!-- Score Breakdown Modal -->
+  <div id="breakdown-modal" class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1001">
+    <div class="modal" style="width:min(600px,90vw);background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+      <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3 class="modal-title" style="font-size:20px;font-weight:700;margin:0">What goes into your SnipeRank score?</h3>
+        <button class="modal-close" id="modal-close" style="background:transparent;border:0;font-size:24px;cursor:pointer;padding:4px;color:#666">×</button>
+      </div>
+      <div class="modal-content" style="line-height:1.6">
+        <p style="margin:12px 0;color:#333">Your SnipeRank score is calculated based on <strong>50+ SEO factors</strong> optimized for AI search engines. Our analysis evaluates how well your website performs across four critical pillars:</p>
+        
+        <p style="margin:12px 0;color:#333"><strong>🎯 AI Access Readiness (25 points)</strong><br>
+        How easily AI systems can discover, crawl, and understand your site structure.</p>
+        
+        <p style="margin:12px 0;color:#333"><strong>🔒 Trust & Verification Signals (25 points)</strong><br>
+        Authority indicators, security implementation, and credibility markers that AI engines prioritize.</p>
+        
+        <p style="margin:12px 0;color:#333"><strong>📝 LLM Interpretability & Clarity (25 points)</strong><br>
+        Content organization, semantic markup, and clarity for AI language models.</p>
+        
+        <p style="margin:12px 0;color:#333"><strong>🔍 Prompt-Pattern Alignment (25 points)</strong><br>
+        How well your content matches common search patterns and query structures.</p>
+        
+        <p style="margin-top:16px;font-style:italic;color:#666">
+          Each factor is weighted based on its impact on AI search visibility and ranking potential.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
   <script>
     // v3.1.0 - Full report with calculating overlay
     const LOGO_SOURCES = {
@@ -250,6 +292,9 @@ function animateProgress() {
     document.addEventListener("DOMContentLoaded", async () => {
       const urlParams = new URLSearchParams(window.location.search);
       const targetUrl = urlParams.get("url") || "https://example.com";
+
+      // Start progress animation
+      const completeProgress = animateProgress();
       
       // Show calculating for minimum 3 seconds for better UX
       const minShowTime = 3000;
@@ -308,7 +353,23 @@ function animateProgress() {
           window.prompt("Copy the summary:", txt); 
         }
       });
+// Modal controls
+      document.getElementById('breakdownBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('breakdown-modal').style.display = 'flex';
+      });
+      
+      document.getElementById('modal-close').addEventListener('click', () => {
+        document.getElementById('breakdown-modal').style.display = 'none';
+      });
+      
+      document.getElementById('breakdown-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('breakdown-modal')) {
+          document.getElementById('breakdown-modal').style.display = 'none';
+        }
+      });
     });
+    
   </script>
 </body>
 </html>
