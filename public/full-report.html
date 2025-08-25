@@ -144,6 +144,7 @@
       Copilot: '/img/copilot-logo.png',
       Perplexity: '/img/perplexity-logo.png',
     };
+
     
     function logoDivFor(engine){
       const wrap = document.createElement('div'); 
@@ -210,7 +211,37 @@
         document.getElementById("highlightsBlock").hidden = false;
       }
     }
-
+function animateProgress() {
+      let progress = 0;
+      const progressBar = document.getElementById('progress-bar');
+      const progressPercent = document.getElementById('progress-percent');
+      
+      const interval = setInterval(() => {
+        if (progress < 95) {
+          // Stepped progression for realistic feel
+          let increment;
+          if (progress < 30) {
+            increment = 2;        // 0-30%: Fast (loading initial data)
+          } else if (progress < 60) {
+            increment = 1;        // 30-60%: Medium (analyzing pages)
+          } else if (progress < 85) {
+            increment = 0.5;      // 60-85%: Slow (processing SEO factors)
+          } else {
+            increment = 0.2;      // 85-95%: Very slow (finalizing)
+          }
+          
+          progress = Math.min(progress + increment, 95);
+          progressBar.style.width = progress + '%';
+          progressPercent.textContent = Math.floor(progress) + '%';
+        }
+      }, 150);
+      
+      return () => {
+        clearInterval(interval);
+        progressBar.style.width = '100%';
+        progressPercent.textContent = '100%';
+      };
+    }
     function hideCalculating() {
       document.getElementById('calculating-overlay').style.display = 'none';
       document.getElementById('main-content').classList.remove('hidden');
