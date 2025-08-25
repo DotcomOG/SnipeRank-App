@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- full-report.html - v3.1.0 - Integrated clean version with session storage and calculating state -->
+  <!-- full-report.html - v3.1.1 - Fixed version with working progress bar -->
   <!-- Features: Reuses analyze.html data, comprehensive 300-page analysis, calculating overlay -->
   <!-- Compatible with: server.js v2.6.0+ (/api/score and /report.html?report=full endpoints) -->
   <!-- Last updated: August 2, 2025 -->
@@ -34,7 +34,7 @@
     .score-main{display:flex;align-items:baseline;gap:.5rem}
     .score-number{font-size:2.25rem;font-weight:800}
     .score-band{color:var(--muted);font-size:.95rem}
-    .btn-row{display:flex;gap:.5rem;align-items:center}
+    .btn-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
     .btn-ghost{border:1px solid #111;background:#fff;color:#111;padding:.55rem .9rem;border-radius:8px;cursor:pointer;font-weight:700;font-size:.95rem;transition:.2s}
     .btn-ghost:hover{background:#f2f2f2}
     .btn-primary{background:var(--btn-red);color:#fff;border:none;padding:.85rem 2rem;border-radius:999px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:background .2s;display:inline-block;text-decoration:none;text-align:center}
@@ -65,9 +65,7 @@
     .calculating-panel{text-align:center;padding:3rem;max-width:500px}
     .calculating-title{font-size:2rem;font-weight:700;margin:0 0 1rem;background:linear-gradient(135deg,#000 0%,#3182CE 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .calculating-subtitle{font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
-    .spinner{width:60px;height:60px;margin:0 auto 2rem;border:4px solid #f3f3f3;border-top:4px solid #3182CE;border-radius:50%;animation:spin 1s linear infinite}
-    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-    .calculating-info{color:var(--muted);font-size:.95rem;line-height:1.6}
+    .calculating-info{color:var(--muted);font-size:.95rem;line-height:1.6;margin-top:1.5rem}
     .calculating-info strong{color:#000}
     
     .consultation-section{text-align:center;margin:2.5rem 0 0}
@@ -79,7 +77,7 @@
   </style>
 </head>
 <body>
-<!-- Calculating Overlay -->
+  <!-- Calculating Overlay -->
   <div id="calculating-overlay" class="calculating-overlay">
     <div class="calculating-panel">
       <h2 class="calculating-title">Calculating Your Full Report</h2>
@@ -122,7 +120,7 @@
           <div class="score-number" id="scoreNumber">-</div>
           <div class="score-band" id="scoreBand">Calculating...</div>
         </div>
-    <div class="btn-row">
+        <div class="btn-row">
           <button class="btn-ghost" id="breakdownBtn" type="button">What goes into this score?</button>
           <button class="btn-ghost" id="copyLLMBtn" type="button">Copy Shareable Summary</button>
         </div>
@@ -177,8 +175,7 @@
   </div>
 
   <script>
-  <script>
-    // v3.1.0 - Full report with calculating overlay
+    // v3.1.1 - Full report with fixed calculating overlay
     const LOGO_SOURCES = {
       ChatGPT: '/img/chatgpt-logo.png',
       Claude: '/img/claude-logo.png',
@@ -187,7 +184,6 @@
       Perplexity: '/img/perplexity-logo.png',
     };
 
-    
     function logoDivFor(engine){
       const wrap = document.createElement('div'); 
       wrap.className = 'llm-logo';
@@ -232,16 +228,25 @@
     function renderScoreCard(total, pillars, highlights){
       document.getElementById("scoreNumber").textContent = `${total}/100`;
       document.getElementById("scoreBand").textContent =
-        total >= 70 ? "Rank: Highly Visible ★★★★☆" : total >= 55 ? "Rank: Partially Visible ★★★☆☆" : total >= 40 ? "Rank: Needs Work ★★☆☆☆" : "Rank: Low Visibility ★☆☆☆☆";
-            const grid = document.getElementById("pillarsGrid"); 
+        total >= 70 ? "Rank: Highly Visible ★★★★☆" : 
+        total >= 55 ? "Rank: Partially Visible ★★★☆☆" : 
+        total >= 40 ? "Rank: Needs Work ★★☆☆☆" : 
+        "Rank: Low Visibility ★☆☆☆☆";
+      
+      const grid = document.getElementById("pillarsGrid"); 
       grid.innerHTML = "";
-      [["AI Access Readiness", pillars.access], ["Trust & Verification Signals", pillars.trust], ["LLM Interpretability & Clarity", pillars.clarity], ["Prompt-Pattern Alignment", pillars.alignment], ["Freshness & Engagement Signals", pillars.freshness || 16]]
-        .forEach(([label, val]) => {
-          const d = document.createElement("div"); 
-          d.className = "pillar"; 
-          d.innerHTML = `<span class="label">${label}</span><span class="badge">${val || 20}/20</span>`; 
-          grid.appendChild(d);
-        });
+      [
+        ["AI Access Readiness", pillars.access],
+        ["Trust & Verification Signals", pillars.trust],
+        ["LLM Interpretability & Clarity", pillars.clarity],
+        ["Prompt-Pattern Alignment", pillars.alignment]
+      ].forEach(([label, val]) => {
+        const d = document.createElement("div"); 
+        d.className = "pillar"; 
+        d.innerHTML = `<span class="label">${label}</span><span class="badge">${val}/25</span>`; 
+        grid.appendChild(d);
+      });
+      
       if (highlights && highlights.length) {
         const ul = document.getElementById("highlightsList"); 
         ul.innerHTML = ""; 
@@ -253,7 +258,8 @@
         document.getElementById("highlightsBlock").hidden = false;
       }
     }
-function animateProgress() {
+
+    function animateProgress() {
       let progress = 0;
       const progressBar = document.getElementById('progress-bar');
       const progressPercent = document.getElementById('progress-percent');
@@ -284,6 +290,7 @@ function animateProgress() {
         progressPercent.textContent = '100%';
       };
     }
+
     function hideCalculating() {
       document.getElementById('calculating-overlay').style.display = 'none';
       document.getElementById('main-content').classList.remove('hidden');
@@ -314,7 +321,9 @@ function animateProgress() {
         const r = await fetch(`${apiBase}/api/score?url=${encodeURIComponent(targetUrl)}`);
         const j = await r.json();
         renderScoreCard(j.score, j.pillars, j.highlights);
-      } catch {}
+      } catch (e) {
+        console.error('Score error:', e);
+      }
 
       try {
         const res = await fetch(`${apiBase}/report.html?report=full&url=${encodeURIComponent(targetUrl)}`);
@@ -330,8 +339,12 @@ function animateProgress() {
       const elapsed = Date.now() - startTime;
       const remaining = Math.max(0, minShowTime - elapsed);
       
-      setTimeout(hideCalculating, remaining);
+      setTimeout(() => {
+        completeProgress();  // Complete the progress bar to 100%
+        setTimeout(hideCalculating, 300);  // Wait 300ms then hide overlay
+      }, remaining);
 
+      // Copy button handler
       document.getElementById("copyLLMBtn").addEventListener("click", async () => {
         const scoreText = document.getElementById("scoreNumber").textContent || "-/100";
         const labels = [...document.querySelectorAll('.pillar .label')].map(el => el.textContent.trim());
@@ -353,7 +366,8 @@ function animateProgress() {
           window.prompt("Copy the summary:", txt); 
         }
       });
-// Modal controls
+
+      // Modal controls
       document.getElementById('breakdownBtn').addEventListener('click', (e) => {
         e.preventDefault();
         document.getElementById('breakdown-modal').style.display = 'flex';
@@ -369,7 +383,6 @@ function animateProgress() {
         }
       });
     });
-    
   </script>
 </body>
 </html>
