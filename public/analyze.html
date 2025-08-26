@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- analyze.html - v3.1.0 - Production version with correct form and footer -->
+  <!-- analyze.html - v3.1.3 - Production version with fixed progress bar -->
   <!-- Features: 25-page analysis, progress bar, score breakdown modal, proper form fields -->
   <!-- Compatible with: server.js v2.6.0+ (/api/score and /report.html?report=analyze endpoints) -->
   <!-- Last updated: August 2, 2025 -->
@@ -174,7 +174,8 @@
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
-   <div class="progress-eta" id="progress-eta">
+      </div>
+      <div class="progress-eta" id="progress-eta">
         Performing comprehensive website analysis.<br>
         This typically takes <strong>15-45 seconds</strong>.
       </div>
@@ -211,7 +212,7 @@
   </div>
 
   <script>
-    // v3.1.0 - JavaScript with proper form handling and session storage
+    // v3.1.3 - JavaScript with fixed progress handling
     const LOGO_SOURCES = {
       ChatGPT: '/img/chatgpt-logo.png',
       Claude: '/img/claude-logo.png',
@@ -263,7 +264,7 @@
     
     function renderScoreCard(total, pillars, highlights){
       document.getElementById("scoreNumber").textContent = `${total}/100`;
-document.getElementById("scoreBand").textContent =
+      document.getElementById("scoreBand").textContent =
         total >= 70 ? "Rank: Highly Visible ★★★★☆" : 
         total >= 55 ? "Rank: Partially Visible ★★★☆☆" : 
         total >= 40 ? "Rank: Needs Work ★★☆☆☆" : 
@@ -297,42 +298,45 @@ document.getElementById("scoreBand").textContent =
     const urlParams = new URLSearchParams(window.location.search);
     const targetUrl = urlParams.get("url");
     
-    // Progress simulation
-function animateProgress() {
-  const expectedDuration = 30000; // 30 seconds to reach 95%
-  const startTime = Date.now();
-  const progressBar = document.getElementById('progress-bar');
-  const progressPercent = document.getElementById('progress-percent');
-  
-  const interval = setInterval(() => {
-    const elapsed = Date.now() - startTime;
-    const ratio = Math.min(elapsed / expectedDuration, 1);
-    const progress = ratio * 95;
-    
-    progressBar.style.width = progress + '%';
-    progressPercent.textContent = Math.floor(progress) + '%';
-    
-    if (progress >= 95) {
-      clearInterval(interval);
+    // Progress simulation with time-based approach
+    function startProgress() {
+      document.getElementById('progress-overlay').style.display = 'flex';
+      const expectedDuration = 30000; // 30 seconds to reach 95%
+      const startTime = Date.now();
+      const progressFill = document.getElementById('progress-fill');
+      const progressPct = document.getElementById('progress-pct');
+      
+      const interval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const ratio = Math.min(elapsed / expectedDuration, 1);
+        const progress = ratio * 95;
+        
+        progressFill.style.width = progress + '%';
+        progressPct.textContent = Math.floor(progress) + '%';
+        
+        if (progress >= 95) {
+          clearInterval(interval);
+        }
+        
+        if (progress > 30) {
+          document.getElementById('progress-eta').innerHTML = 'Processing content structure and AI optimization signals...<br>Almost done!';
+        }
+      }, 100);
+      
+      return interval;
     }
-  }, 100);
-  
-  return () => {
-    clearInterval(interval);
-    progressBar.style.transition = 'width 0.5s ease';
-    progressBar.style.width = '100%';
-    progressPercent.textContent = '100%';
-  };
-}
 
     function stopProgress() {
       const progressFill = document.getElementById('progress-fill');
       const progressPct = document.getElementById('progress-pct');
+      // Smoothly complete to 100%
+      progressFill.style.transition = 'width 0.5s ease';
       progressFill.style.width = '100%';
       progressPct.textContent = '100%';
+      // Give time to see 100% before hiding
       setTimeout(() => {
         document.getElementById('progress-overlay').style.display = 'none';
-      }, 300);
+      }, 800);
     }
 
     // Modal controls
