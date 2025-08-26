@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- full-report.html - v3.1.2 - Fixed version with working progress bar -->
+  <!-- full-report.html - v3.1.3 - Fixed version with time-based progress bar -->
   <!-- Features: Reuses analyze.html data, comprehensive 300-page analysis, calculating overlay -->
   <!-- Compatible with: server.js v2.6.0+ (/api/score and /report.html?report=full endpoints) -->
   <!-- Last updated: August 2, 2025 -->
@@ -167,7 +167,7 @@
   </div>
 
   <script>
-    // v3.1.2 - Full report with fixed calculating overlay
+    // v3.1.3 - Full report with time-based progress
     const LOGO_SOURCES = {
       ChatGPT: '/img/chatgpt-logo.png',
       Claude: '/img/claude-logo.png',
@@ -252,29 +252,23 @@
     }
 
     function animateProgress() {
-      let progress = 0;
+      const expectedDuration = 120000; // 2 minutes to reach 95%
+      const startTime = Date.now();
       const progressBar = document.getElementById('progress-bar');
       const progressPercent = document.getElementById('progress-percent');
       
       const interval = setInterval(() => {
-        if (progress < 95) {
-          // Slower, more realistic progression
-          let increment;
-          if (progress < 30) {
-            increment = 1.5;      // 0-30%: Moderate (loading initial data)
-          } else if (progress < 60) {
-            increment = 1;        // 30-60%: Slower (analyzing pages)
-          } else if (progress < 85) {
-            increment = 0.5;      // 60-85%: Very slow (processing SEO factors)
-          } else {
-            increment = 0.2;      // 85-95%: Crawl (finalizing)
-          }
-          
-          progress = Math.min(progress + increment, 95);
-          progressBar.style.width = progress + '%';
-          progressPercent.textContent = Math.floor(progress) + '%';
+        const elapsed = Date.now() - startTime;
+        const ratio = Math.min(elapsed / expectedDuration, 1);
+        const progress = ratio * 95;
+        
+        progressBar.style.width = progress + '%';
+        progressPercent.textContent = Math.floor(progress) + '%';
+        
+        if (progress >= 95) {
+          clearInterval(interval);
         }
-      }, 200);
+      }, 100);
       
       return () => {
         clearInterval(interval);
