@@ -250,31 +250,40 @@
         document.getElementById("highlightsBlock").hidden = false;
       }
     }
-
-    function animateProgress() {
-      let progress = 0;
-      const progressBar = document.getElementById('progress-bar');
-      const progressPercent = document.getElementById('progress-percent');
-      
-      const interval = setInterval(() => {
-        if (progress < 95) {
-          // Slower, more realistic progression
-          let increment;
-          if (progress < 30) {
-            increment = 1.5;      // 0-30%: Moderate (loading initial data)
-          } else if (progress < 60) {
-            increment = 1;        // 30-60%: Slower (analyzing pages)
-          } else if (progress < 85) {
-            increment = 0.5;      // 60-85%: Very slow (processing SEO factors)
-          } else {
-            increment = 0.2;      // 85-95%: Crawl (finalizing)
-          }
-          
-          progress = Math.min(progress + increment, 95);
-          progressBar.style.width = progress + '%';
-          progressPercent.textContent = Math.floor(progress) + '%';
-        }
-      }, 200);
+// function animateProgress 
+  
+function animateProgress() {
+  const expectedDuration = 120000; // 2 minutes to reach 95%
+  const startTime = Date.now();
+  const progressBar = document.getElementById('progress-bar');
+  const progressPercent = document.getElementById('progress-percent');
+  
+  const interval = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    let progress;
+    
+    // Ease-out curve for more realistic feel
+    const ratio = Math.min(elapsed / expectedDuration, 1);
+    progress = ratio * 95; // Linear would be this
+    
+    // Or use easing for more natural feel:
+    // progress = (1 - Math.pow(1 - ratio, 3)) * 95; // Cubic ease-out
+    
+    progressBar.style.width = progress + '%';
+    progressPercent.textContent = Math.floor(progress) + '%';
+    
+    if (progress >= 95) {
+      clearInterval(interval);
+    }
+  }, 100);
+  
+  return () => {
+    clearInterval(interval);
+    progressBar.style.transition = 'width 0.5s ease';
+    progressBar.style.width = '100%';
+    progressPercent.textContent = '100%';
+  };
+}
       
       return () => {
         clearInterval(interval);
