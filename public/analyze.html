@@ -298,23 +298,32 @@ document.getElementById("scoreBand").textContent =
     const targetUrl = urlParams.get("url");
     
     // Progress simulation
-    function startProgress() {
-      document.getElementById('progress-overlay').style.display = 'flex';
-      const progressFill = document.getElementById('progress-fill');
-      const progressPct = document.getElementById('progress-pct');
-      
-      let progress = 0;
-      return setInterval(() => {
-        const increment = progress < 60 ? 2.5 : progress < 85 ? 1.2 : 0.3;
-        progress = Math.min(progress + increment, 95);
-        progressFill.style.width = progress + '%';
-        progressPct.textContent = Math.floor(progress) + '%';
-        
-        if (progress > 30) {
-          document.getElementById('progress-eta').innerHTML = 'Processing content structure and AI optimization signals...<br>Almost done!';
-        }
-      }, 200);
+function animateProgress() {
+  const expectedDuration = 30000; // 30 seconds to reach 95%
+  const startTime = Date.now();
+  const progressBar = document.getElementById('progress-bar');
+  const progressPercent = document.getElementById('progress-percent');
+  
+  const interval = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const ratio = Math.min(elapsed / expectedDuration, 1);
+    const progress = ratio * 95;
+    
+    progressBar.style.width = progress + '%';
+    progressPercent.textContent = Math.floor(progress) + '%';
+    
+    if (progress >= 95) {
+      clearInterval(interval);
     }
+  }, 100);
+  
+  return () => {
+    clearInterval(interval);
+    progressBar.style.transition = 'width 0.5s ease';
+    progressBar.style.width = '100%';
+    progressPercent.textContent = '100%';
+  };
+}
 
     function stopProgress() {
       const progressFill = document.getElementById('progress-fill');
