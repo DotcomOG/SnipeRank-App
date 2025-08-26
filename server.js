@@ -183,36 +183,36 @@ async function crawlSitePages(startUrl, maxPages=25, reportType='analyze'){
 
 // ---- scoring & targets ----
 function calculateQualityScore(pages){
-  if (!pages || !pages.length) return 30;
-  let score = 40;
+  if (!pages || !pages.length) return 20;  // Lower fallback
+  let score = 15;  // Much lower base score (was 40)
   const total = pages.length;
-
+  
   const httpsPages = pages.filter(p=>p.hasSSL).length;
-  score += (httpsPages / total) * 10;
-
+  score += (httpsPages / total) * 8;  // Reduced from 10
+  
   const avgWords = pages.reduce((s,p)=>s+p.wordCount,0)/total;
-  if (avgWords >= 600) score += 12;
-  else if (avgWords >= 400) score += 8;
-  else if (avgWords >= 200) score += 4;
-
+  if (avgWords >= 600) score += 10;  // Reduced from 12
+  else if (avgWords >= 400) score += 6;  // Reduced from 8
+  else if (avgWords >= 200) score += 3;  // Reduced from 4
+  
   const properH1 = pages.filter(p=>p.h1Count===1).length;
-  score += (properH1/total) * 8;
-
+  score += (properH1/total) * 6;  // Reduced from 8
+  
   const avgLinks = pages.reduce((s,p)=>s+p.internalLinkCount,0)/total;
-  if (avgLinks >= 6) score += 10;
-  else if (avgLinks >= 3) score += 6;
-
+  if (avgLinks >= 6) score += 8;  // Reduced from 10
+  else if (avgLinks >= 3) score += 4;  // Reduced from 6
+  
   const schemaPages = pages.filter(p=>p.hasSchema).length;
-  score += (schemaPages/total) * 8;
-
-  return Math.min(100, Math.max(30, Math.round(score)));
+  score += (schemaPages/total) * 6;  // Reduced from 8
+  
+  return Math.min(100, Math.max(15, Math.round(score)));  // Lower minimum from 30 to 15
 }
 
 function targetsFor(reportType, score){
   if (reportType === 'analyze') return { working: 5, needs: 10 }; // fixed for short
-  // full-report banding
-  if (score < 60)  return { working: 5, needs: 25 };
-  if (score < 85)  return { working: 7, needs: 20 };
+  // full-report banding - adjusted for lower scores
+  if (score < 40)  return { working: 5, needs: 25 };
+  if (score < 55)  return { working: 7, needs: 20 };
   return              { working: 10, needs: 15 };
 }
 
@@ -394,11 +394,11 @@ async function analyzeWebsite(url, reportType='analyze'){
 
     let analysis = generateCompleteAnalysis(pages, host, reportType);
     const pillars = {
-      access: clamp(18 + Math.floor((pages.reduce((s,p)=>s+p.internalLinkCount,0)/pages.length)/2), 15, 25),
-      trust: clamp(18 + (pages.filter(p=>p.hasSSL).length===pages.length ? 3 : 0), 15, 25),
-      clarity: clamp(18 + (pages.filter(p=>p.h1Count===1).length===pages.length ? 3 : 0), 15, 25),
-      alignment: clamp(18 + Math.floor((pages.filter(p=>p.hasSchema).length/pages.length)*4), 15, 25),
-    };
+  access: clamp(12 + Math.floor((pages.reduce((s,p)=>s+p.internalLinkCount,0)/pages.length)/2), 8, 22),
+  trust: clamp(12 + (pages.filter(p=>p.hasSSL).length===pages.length ? 3 : 0), 8, 22),
+  clarity: clamp(12 + (pages.filter(p=>p.h1Count===1).length===pages.length ? 3 : 0), 8, 22),
+  alignment: clamp(12 + Math.floor((pages.filter(p=>p.hasSchema).length/pages.length)*4), 8, 22),
+};
 
     if (OVERRIDE.has(host)){
       const o=highScore();
