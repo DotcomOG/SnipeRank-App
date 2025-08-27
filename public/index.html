@@ -52,12 +52,14 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            color: transparent;
         }
         
         h2.tagline {
             font-size: 1.5rem;
             font-weight: 400;
             margin: 0 0 0 0;
+            color: #000;
         }
         
         .powered-by {
@@ -70,26 +72,6 @@
             color: #3182CE;
             text-decoration: none;
             font-weight: 500;
-        }
-        
-        nav {
-            display: flex;
-            gap: 2rem;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-        }
-        
-        nav a {
-            color: var(--text-medium);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        
-        nav a:hover {
-            color: var(--text-dark);
         }
         
         /* Hero Section */
@@ -360,7 +342,7 @@
             color: white;
             border-radius: 12px;
             padding: 2rem;
-            margin: 3rem 0;
+            margin: 2rem 0;
         }
         
         .beta-notice h3 {
@@ -409,13 +391,6 @@
                 font-size: 1.2rem;
             }
             
-            nav {
-                flex-wrap: wrap;
-                gap: 0.75rem;
-                margin-top: 1rem;
-                padding-top: 1rem;
-            }
-            
             .hero {
                 padding: 2rem 1rem;
             }
@@ -454,11 +429,6 @@
         <h1 class="logo">SnipeRank</h1>
         <h2 class="tagline">AI SEO Analysis Platform</h2>
         <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
-        <nav>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#whitepaper">Whitepaper</a>
-            <a href="#technology">Technology</a>
-        </nav>
     </header>
 
     <!-- Hero Section -->
@@ -530,6 +500,20 @@
                 </div>
             </form>
         </div>
+
+        <!-- Beta Notice -->
+        <div class="beta-notice">
+            <h3>🚀 Beta Release - You're on the Cutting Edge!</h3>
+            <p>
+                You're experiencing the future of SEO analysis. As a beta user, you have access to our latest 
+                features and improvements as they're released. We're continuously enhancing our algorithms and 
+                adding new capabilities based on user feedback.
+            </p>
+            <p>
+                <strong>Note:</strong> Some corporate firewalls may limit our crawling capabilities. If you receive 
+                limited results, try testing from a personal network for best results.
+            </p>
+        </div>
     </div>
 
     <!-- Main Content -->
@@ -572,15 +556,15 @@
                 </div>
                 
                 <div class="feature">
-                    <h4>5. Competitive Intelligence</h4>
-                    <p>Benchmark your performance against industry leaders, identifying gaps and opportunities 
-                    in your content strategy and technical implementation.</p>
+                    <h4>5. Industry Benchmark Comparison</h4>
+                    <p>Compare your site's performance against established SEO best practices and industry standards 
+                    to identify areas where you're falling behind or excelling.</p>
                 </div>
                 
                 <div class="feature">
-                    <h4>6. Actionable Reporting</h4>
-                    <p>Generate detailed reports with prioritized recommendations, complete with implementation 
-                    guides and expected impact assessments.</p>
+                    <h4>6. Expert Analysis & Consultation</h4>
+                    <p>Receive comprehensive reports with detailed findings that provide the foundation for 
+                    personalized consultation and strategic recommendations.</p>
                 </div>
             </div>
 
@@ -759,21 +743,6 @@
                 <li><strong>Global CDN:</strong> Edge computing reduces latency for worldwide users</li>
             </ul>
         </section>
-
-        <!-- Beta Notice -->
-        <div class="beta-notice">
-            <h3>🚀 Beta Release - You're on the Cutting Edge!</h3>
-            <p>
-                You're experiencing the future of SEO analysis. As a beta user, you have access to our latest 
-                features and improvements as they're released. We're continuously enhancing our algorithms and 
-                adding new capabilities based on user feedback.
-            </p>
-            <p>
-                <strong>Note:</strong> Some corporate firewalls may limit our crawling capabilities. If you receive 
-                limited results, try testing from a personal network or contact our support team for alternative 
-                analysis options.
-            </p>
-        </div>
     </div>
 
     <!-- Footer -->
