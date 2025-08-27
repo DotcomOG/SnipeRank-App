@@ -9,7 +9,7 @@
         :root {
             --max-width: 1200px;
             --content-width: 760px;
-            --pad-v: 2rem;
+            --pad-v: 3vh;
             --pad-h: 2rem;
             --primary: #E53E3E;
             --primary-dark: #C53030;
@@ -27,61 +27,56 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
+            font-family: Helvetica, sans-serif;
             background: #fff;
-            color: var(--text-dark);
+            color: #000;
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
         }
         
-        /* Header */
+        /* Header - matching report page exactly */
         header {
-            border-bottom: 1px solid var(--border);
-            background: #fff;
-            padding: 2rem var(--pad-h);
-        }
-        
-        .header-content {
-            max-width: var(--max-width);
+            padding: var(--pad-v) var(--pad-h) 0;
+            max-width: var(--content-width);
             margin: 0 auto;
         }
         
-        .logo {
-            font-size: 3rem;
+        h1.logo {
+            font-size: 4rem;
             font-weight: 700;
-            color: #1e3a8a;
-            text-decoration: none;
+            margin: 0 0 0.25em 0;
+            line-height: 1;
             letter-spacing: -1px;
-            margin: 0;
-            display: block;
+            background: linear-gradient(135deg, #000 0%, #3182CE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
-        .logo span {
-            color: #3b82f6;
-        }
-        
-        .tagline {
-            font-size: 1.25rem;
-            color: var(--text-dark);
-            margin: 0.5rem 0 1rem 0;
+        h2.tagline {
+            font-size: 1.5rem;
             font-weight: 400;
+            margin: 0 0 0 0;
         }
         
         .powered-by {
+            color: #666;
             font-size: 0.9rem;
-            color: var(--text-light);
             margin-top: 0.5rem;
         }
         
         .powered-by a {
-            color: #3b82f6;
+            color: #3182CE;
             text-decoration: none;
+            font-weight: 500;
         }
         
         nav {
             display: flex;
             gap: 2rem;
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
             border-top: 1px solid var(--border);
         }
         
@@ -105,10 +100,10 @@
         }
         
         .hero-description {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-medium);
-            line-height: 1.7;
-            margin-bottom: 3rem;
+            line-height: 1.75;
+            margin-bottom: 2rem;
         }
         
         .hero-description p {
@@ -402,21 +397,20 @@
         
         /* Mobile Responsive */
         @media (max-width: 768px) {
-            .header-content {
-                text-align: center;
-                padding: 1.5rem 1rem;
+            header {
+                padding: 1.5rem 1rem 0;
             }
             
-            .logo {
-                font-size: 2.5rem;
+            h1.logo {
+                font-size: 3rem;
             }
             
-            .tagline {
-                font-size: 1.1rem;
+            h2.tagline {
+                font-size: 1.2rem;
             }
             
             nav {
-                flex-direction: column;
+                flex-wrap: wrap;
                 gap: 0.75rem;
                 margin-top: 1rem;
                 padding-top: 1rem;
@@ -457,16 +451,14 @@
 <body>
     <!-- Header -->
     <header>
-        <div class="header-content">
-            <h1 class="logo">Snipe<span>Rank</span></h1>
-            <p class="tagline">AI SEO Analysis Platform</p>
-            <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
-            <nav>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#whitepaper">Whitepaper</a>
-                <a href="#technology">Technology</a>
-            </nav>
-        </div>
+        <h1 class="logo">SnipeRank</h1>
+        <h2 class="tagline">AI SEO Analysis Platform</h2>
+        <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
+        <nav>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#whitepaper">Whitepaper</a>
+            <a href="#technology">Technology</a>
+        </nav>
     </header>
 
     <!-- Hero Section -->
