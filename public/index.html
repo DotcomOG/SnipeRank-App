@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v2.0 - Enhanced with detailed whitepaper and technology showcase -->
+<!-- SnipeRank Index Page v24.0 - Fixed with all requested changes -->
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -11,9 +11,14 @@
             --content-width: 760px;
             --pad-v: 3vh;
             --pad-h: 2rem;
-            --primary: #E53E3E;
-            --primary-dark: #C53030;
-            --text-dark: #1a202c;
+            --primary: #3182CE;
+            --primary-dark: #2563EB;
+            --accent: #E53E3E;
+            --accent-green: #10B981;
+            --accent-purple: #8B5CF6;
+            --accent-orange: #F59E0B;
+            --accent-red: #EF4444;
+            --text-dark: #000;
             --text-medium: #4a5568;
             --text-light: #718096;
             --border: #e2e8f0;
@@ -53,6 +58,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
             color: transparent;
+            display: inline-block;
         }
         
         h2.tagline {
@@ -228,6 +234,31 @@
             display: block;
         }
         
+        /* Beta Notice */
+        .beta-notice {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .beta-notice h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .beta-notice p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 0.75rem;
+        }
+        
+        .beta-notice p:last-child {
+            margin-bottom: 0;
+        }
+        
         /* Main Content */
         .content {
             max-width: var(--content-width);
@@ -272,43 +303,27 @@
             line-height: 1.7;
         }
         
-        /* Tech Stack Grid */
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+        /* Services */
+        .service {
+            border-left: 3px solid var(--primary);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
         }
         
-        .tech-card {
-            background: var(--bg-light);
-            border-radius: 10px;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-        }
-        
-        .tech-card h4 {
-            font-size: 1.1rem;
+        .service h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
             color: var(--text-dark);
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
         
-        .tech-card p {
-            font-size: 0.9rem;
+        .service p {
+            font-size: 1.05rem;
+            line-height: 1.7;
             color: var(--text-medium);
-            line-height: 1.6;
-            margin-bottom: 0.75rem;
         }
         
-        .tech-list {
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
-        
-        /* Features */
+        /* Feature Grid */
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -336,35 +351,240 @@
             margin: 0;
         }
         
-        /* Beta Notice */
-        .beta-notice {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 12px;
-            padding: 2rem;
+        /* Tech Stack Grid - FIXED to 3 columns */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
             margin: 2rem 0;
         }
         
-        .beta-notice h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
+        .tech-card {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
         }
         
-        .beta-notice p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            opacity: 0.95;
+        .tech-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
             margin-bottom: 0.75rem;
         }
         
-        .beta-notice p:last-child {
-            margin-bottom: 0;
+        .tech-card p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
         }
         
-        /* Footer */
+        .tech-list {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* Results Section */
+        .results {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .results h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Pricing Section - FIXED to 3 columns */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(49, 130, 206, 0.15);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+        }
+        
+        .pricing-card .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, #8B5CF6 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+        
+        .pricing-subtitle {
+            font-size: 0.75rem;
+            color: #718096;
+            margin: 0 0 0.5rem 0;
+            font-weight: 400;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .price-desc {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem 0;
+            text-align: left;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .btn-pricing {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-pricing:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Early Bird Section */
+        .early-bird-section {
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.1) 0%, rgba(229, 62, 62, 0.1) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .early-bird-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 1.5rem auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 0.75rem 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .newsletter-form button:hover {
+            background: #C53030;
+            transform: translateY(-2px);
+        }
+        
+        .disclaimer {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+        
+        /* Footer - SMALLER */
         footer {
-            margin-top: 6rem;
-            padding: 3rem var(--pad-h);
+            text-align: center;
+            padding: 1rem var(--pad-h);
+            margin-top: 3rem;
             border-top: 1px solid var(--border);
             background: var(--bg-light);
         }
@@ -374,10 +594,24 @@
             margin: 0 auto;
             text-align: center;
             color: var(--text-light);
-            font-size: 0.9rem;
+            font-size: 0.7rem;
+        }
+        
+        .footer-content p {
+            margin: 0.15rem 0;
         }
         
         /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
         @media (max-width: 768px) {
             header {
                 padding: 1.5rem 1rem 0;
@@ -388,11 +622,11 @@
             }
             
             h2.tagline {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
             }
             
             .hero {
-                padding: 2rem 1rem;
+                padding: 1.5rem 1rem;
             }
             
             .url-input-wrapper {
@@ -407,7 +641,6 @@
                 width: 100%;
             }
             
-            .tech-grid,
             .feature-grid {
                 grid-template-columns: 1fr;
             }
@@ -419,6 +652,26 @@
             .quick-links a {
                 width: 100%;
                 text-align: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                min-width: 100%;
+            }
+            
+            .newsletter-form button {
+                width: 100%;
+            }
+            
+            .section {
+                padding: 0 1rem;
+            }
+            
+            .beta-notice {
+                padding: 1.5rem 1rem;
             }
         }
     </style>
@@ -475,6 +728,7 @@
             </div>
             <div class="quick-links">
                 <a href="#how-it-works">Detailed Overview ↓</a>
+                <a href="#pricing">Pricing ↓</a>
                 <a href="#whitepaper">Technical Whitepaper ↓</a>
                 <a href="#technology">Architecture & Stack ↓</a>
             </div>
@@ -556,9 +810,9 @@
                 </div>
                 
                 <div class="feature">
-                    <h4>5. Industry Benchmark Comparison</h4>
-                    <p>Compare your site's performance against established SEO best practices and industry standards 
-                    to identify areas where you're falling behind or excelling.</p>
+                    <h4>5. Competitive Intelligence</h4>
+                    <p>Benchmark your performance against industry leaders, identifying gaps and opportunities 
+                    in your content strategy and technical implementation.</p>
                 </div>
                 
                 <div class="feature">
@@ -576,6 +830,75 @@
                 <li><strong>Holistic Evaluation:</strong> Combines technical SEO, content quality, and user experience metrics</li>
                 <li><strong>Predictive Scoring:</strong> Machine learning models predict how changes will impact your rankings</li>
             </ul>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section">
+            <h2>Pricing</h2>
+            <p style="text-align: center; color: var(--text-medium); margin-bottom: 2rem;">
+                <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we perfect our scoring model. 
+                Lock in early-bird discounts for when paid plans launch!
+            </p>
+            
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <p class="pricing-subtitle">Launch Beta</p>
+                    <p class="price-desc">Unlimited during launch</p>
+                    <ul class="feature-list">
+                        <li>✓ Core SnipeRank score</li>
+                        <li>✓ Key insights & opportunities</li>
+                        <li>✓ Shareable summary</li>
+                        <li>✓ Single page analysis</li>
+                        <li>✓ Limited support</li>
+                    </ul>
+                    <a href="/analyze.html" class="btn-pricing">Try Free Now</a>
+                </div>
+                
+                <!-- Starter Plan -->
+                <div class="pricing-card featured">
+                    <div class="badge">Coming Soon</div>
+                    <h3>Starter</h3>
+                    <p class="price">TBD</p>
+                    <p class="price-desc">For small sites & solo marketers</p>
+                    <ul class="feature-list">
+                        <li>✓ Full detailed reports</li>
+                        <li>✓ Up to 50 pages crawled</li>
+                        <li>✓ AI visibility insights</li>
+                        <li>✓ Step-by-step fixes</li>
+                        <li>✓ Email support</li>
+                    </ul>
+                    <a href="#newsletter" class="btn-pricing">Get Early Access</a>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <p class="pricing-subtitle">Agencies</p>
+                    <p class="price">TBD</p>
+                    <p class="price-desc">For agencies & consultants</p>
+                    <ul class="feature-list">
+                        <li>✓ Up to 300 pages crawled</li>
+                        <li>✓ Multiple projects</li>
+                        <li>✓ White-label reports</li>
+                        <li>✓ API access</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <a href="#newsletter" class="btn-pricing">Join Waitlist</a>
+                </div>
+            </div>
+            
+            <!-- Early Bird Signup -->
+            <div class="early-bird-section" id="newsletter">
+                <h3>🚀 Get Early-Bird Pricing</h3>
+                <p>Join the list for founding-member discounts when paid plans launch.</p>
+                <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" placeholder="you@company.com" required>
+                    <button type="submit">Notify Me</button>
+                </form>
+                <p class="disclaimer">We'll only email about SnipeRank updates. Unsubscribe anytime.</p>
+            </div>
         </section>
 
         <!-- Whitepaper Section -->
@@ -688,7 +1011,7 @@
                     <p>State-of-the-art ML pipeline for real-time inference and training.</p>
                     <div class="tech-list">
                         <strong>Frameworks:</strong> PyTorch, Transformers, spaCy<br>
-                        <strong>Models:</strong> BERT, RoBERTa, Custom CNNs<numbersFormat><br>
+                        <strong>Models:</strong> BERT, RoBERTa, Custom CNNs<br>
                         <strong>Optimization:</strong> ONNX, TensorRT, Quantization
                     </div>
                 </div>
@@ -748,12 +1071,20 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 SnipeRank. All rights reserved. Last updated August 2025.</p>
+            <p>&copy; 2025 SnipeRank. All rights reserved. Last updated <span id="update-date"></span>.</p>
             <p>A product of <a href="https://quontora.com" target="_blank" style="color: var(--primary); text-decoration: none;">Quontora</a></p>
         </div>
     </footer>
 
     <script>
+        // Set dynamic date in footer
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+        const now = new Date();
+        const monthName = months[now.getMonth()];
+        const year = now.getFullYear();
+        document.getElementById('update-date').textContent = `${monthName} ${year}`;
+
         function isValidURL(input) {
             const pattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
             return pattern.test(input);
@@ -783,6 +1114,17 @@
             // Redirect to analysis page
             window.location.href = "analyze.html?url=" + encodeURIComponent(url);
         });
+
+        // Newsletter form handler
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const email = form.querySelector('input[type="email"]').value;
+            
+            // Here you would normally send to your backend
+            alert('Thanks for joining our early-bird list! We\'ll notify you when paid plans launch.');
+            form.reset();
+        }
 
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
