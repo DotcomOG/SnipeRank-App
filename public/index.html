@@ -149,20 +149,22 @@
         
         .quick-links {
             display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+            gap: 0.75rem;
+            flex-wrap: nowrap;
             margin-top: 1.5rem;
+            justify-content: center;
         }
         
         .quick-links a {
             color: var(--primary);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 0.8rem;
             border: 1px solid var(--primary);
             border-radius: 6px;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         
         .quick-links a:hover {
@@ -646,6 +648,7 @@
             }
             
             .quick-links {
+                flex-wrap: wrap;
                 flex-direction: column;
             }
             
@@ -688,7 +691,7 @@
     <div class="hero">
         <div class="hero-description" style="margin-top: -2rem;">
             <p>
-                See your website through the eyes of AI. SnipeRank reveals how artificial intelligence systems interpret, 
+                See your website through the eyes of AI. SnipeRank reveals how artificial intelligence systems interpret,
                 rank, and understand your content — providing actionable insights that traditional SEO tools miss.
             </p>
         </div>
@@ -739,13 +742,13 @@
             <form id="analyze-form">
                 <div class="form-group">
                     <div class="url-input-wrapper">
-                        <input 
-                            type="text" 
-                            id="url" 
-                            name="url" 
+                        <input
+                            type="text"
+                            id="url"
+                            name="url"
                             class="url-input"
-                            placeholder="yourdomain.com" 
-                            required 
+                            placeholder="yourdomain.com"
+                            required
                             autocomplete="url"
                         />
                         <button type="submit" class="analyze-btn">Analyze Site</button>
@@ -759,12 +762,12 @@
         <div class="beta-notice">
             <h3>🚀 Beta Release - You're on the Cutting Edge!</h3>
             <p>
-                You're experiencing the future of SEO analysis. As a beta user, you have access to our latest 
-                features and improvements as they're released. We're continuously enhancing our algorithms and 
+                You're experiencing the future of SEO analysis. As a beta user, you have access to our latest
+                features and improvements as they're released. We're continuously enhancing our algorithms and
                 adding new capabilities based on user feedback.
             </p>
             <p>
-                <strong>Note:</strong> Some corporate firewalls may limit our crawling capabilities. If you receive 
+                <strong>Note:</strong> Some corporate firewalls may limit our crawling capabilities. If you receive
                 limited results, try testing from a personal network for best results.
             </p>
         </div>
@@ -777,8 +780,8 @@
             <h2>How SnipeRank Works</h2>
             
             <p>
-                SnipeRank employs advanced AI and machine learning models to provide a comprehensive analysis 
-                of your website's SEO performance. Unlike traditional SEO tools that rely on keyword density 
+                SnipeRank employs advanced AI and machine learning models to provide a comprehensive analysis
+                of your website's SEO performance. Unlike traditional SEO tools that rely on keyword density
                 and basic metrics, SnipeRank understands content the way modern AI search engines do.
             </p>
 
@@ -787,37 +790,37 @@
             <div class="feature-grid">
                 <div class="feature">
                     <h4>1. Intelligent Crawling</h4>
-                    <p>Our distributed crawler system navigates your site like a human would, understanding navigation patterns, 
+                    <p>Our distributed crawler system navigates your site like a human would, understanding navigation patterns,
                     content hierarchy, and user flow while respecting robots.txt and rate limits.</p>
                 </div>
                 
                 <div class="feature">
                     <h4>2. Content Extraction</h4>
-                    <p>Advanced NLP models extract and categorize content, identifying key themes, entities, 
+                    <p>Advanced NLP models extract and categorize content, identifying key themes, entities,
                     and semantic relationships across your entire site structure.</p>
                 </div>
                 
                 <div class="feature">
                     <h4>3. AI Perception Modeling</h4>
-                    <p>We simulate how AI search engines interpret your content, measuring semantic coherence, 
+                    <p>We simulate how AI search engines interpret your content, measuring semantic coherence,
                     topical authority, and content quality through transformer-based models.</p>
                 </div>
                 
                 <div class="feature">
                     <h4>4. Technical Analysis</h4>
-                    <p>Comprehensive evaluation of Core Web Vitals, mobile responsiveness, accessibility standards, 
+                    <p>Comprehensive evaluation of Core Web Vitals, mobile responsiveness, accessibility standards,
                     and technical SEO factors that impact AI crawlability.</p>
                 </div>
                 
                 <div class="feature">
                     <h4>5. Competitive Intelligence</h4>
-                    <p>Benchmark your performance against industry leaders, identifying gaps and opportunities 
+                    <p>Benchmark your performance against industry leaders, identifying gaps and opportunities
                     in your content strategy and technical implementation.</p>
                 </div>
                 
                 <div class="feature">
                     <h4>6. Expert Analysis & Consultation</h4>
-                    <p>Receive comprehensive reports with detailed findings that provide the foundation for 
+                    <p>Receive comprehensive reports with detailed findings that provide the foundation for
                     personalized consultation and strategic recommendations.</p>
                 </div>
             </div>
@@ -836,7 +839,7 @@
         <section id="pricing" class="section">
             <h2>Pricing</h2>
             <p style="text-align: center; color: var(--text-medium); margin-bottom: 2rem;">
-                <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we perfect our scoring model. 
+                <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we perfect our scoring model.
                 Lock in early-bird discounts for when paid plans launch!
             </p>
             
@@ -907,16 +910,16 @@
             
             <h3>Executive Summary</h3>
             <p>
-                SnipeRank represents a paradigm shift in SEO analysis, moving from keyword-centric evaluation 
-                to semantic understanding powered by state-of-the-art natural language processing. This whitepaper 
+                SnipeRank represents a paradigm shift in SEO analysis, moving from keyword-centric evaluation
+                to semantic understanding powered by state-of-the-art natural language processing. This whitepaper
                 outlines our technical architecture, methodologies, and the scientific principles underlying our approach.
             </p>
 
             <h3>The Challenge: SEO in the Age of AI</h3>
             <p>
-                Traditional SEO tools were designed for keyword-matching algorithms. Today's search engines use 
-                transformer-based models (BERT, GPT, and their variants) to understand content semantically. 
-                This fundamental shift requires new analytical approaches that can model how these AI systems 
+                Traditional SEO tools were designed for keyword-matching algorithms. Today's search engines use
+                transformer-based models (BERT, GPT, and their variants) to understand content semantically.
+                This fundamental shift requires new analytical approaches that can model how these AI systems
                 interpret and rank content.
             </p>
 
@@ -926,16 +929,16 @@
             </p>
             
             <ul>
-                <li><strong>Semantic Embeddings:</strong> We generate high-dimensional vector representations of your content 
+                <li><strong>Semantic Embeddings:</strong> We generate high-dimensional vector representations of your content
                 using advanced embedding models, allowing us to measure semantic similarity and topical coherence.</li>
                 
-                <li><strong>Entity Recognition & Knowledge Graphs:</strong> Our NER systems identify and map relationships 
+                <li><strong>Entity Recognition & Knowledge Graphs:</strong> Our NER systems identify and map relationships
                 between entities, building a knowledge graph that represents your site's informational structure.</li>
                 
-                <li><strong>Transformer-Based Scoring:</strong> Custom-trained transformer models evaluate content quality, 
+                <li><strong>Transformer-Based Scoring:</strong> Custom-trained transformer models evaluate content quality,
                 relevance, and authority using architectures similar to those employed by major search engines.</li>
                 
-                <li><strong>Behavioral Simulation:</strong> We simulate user interaction patterns to predict engagement 
+                <li><strong>Behavioral Simulation:</strong> We simulate user interaction patterns to predict engagement
                 metrics and identify UX issues that impact SEO performance.</li>
             </ul>
 
@@ -978,7 +981,7 @@
 
             <h3>Privacy & Security</h3>
             <p>
-                SnipeRank adheres to strict privacy standards. We never store sensitive data, all analysis 
+                SnipeRank adheres to strict privacy standards. We never store sensitive data, all analysis
                 is performed in memory, and results are encrypted at rest and in transit using AES-256 encryption.
             </p>
         </section>
@@ -988,8 +991,8 @@
             <h2>Technology Stack & Implementation</h2>
             
             <p>
-                Building SnipeRank required combining cutting-edge technologies across multiple domains. 
-                Our engineering team leveraged years of experience in distributed systems, machine learning, 
+                Building SnipeRank required combining cutting-edge technologies across multiple domains.
+                Our engineering team leveraged years of experience in distributed systems, machine learning,
                 and web technologies to create a platform that operates at scale.
             </p>
 
@@ -1078,7 +1081,7 @@
 
     <script>
         // Set dynamic date in footer
-        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+        const months = ['January', 'February', 'March', 'April', 'May', 'June',
                        'July', 'August', 'September', 'October', 'November', 'December'];
         const now = new Date();
         const monthName = months[now.getMonth()];
