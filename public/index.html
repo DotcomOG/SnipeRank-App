@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.3 — full content restored, nav buttons single-line & one row, URL form above summary -->
+<!-- SnipeRank Index Page v24.4 — fix clipped 4th button; highlight URL card and place it first -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -14,10 +14,6 @@
       --primary: #3182CE;
       --primary-dark: #2563EB;
       --accent: #E53E3E;
-      --accent-green: #10B981;
-      --accent-purple: #8B5CF6;
-      --accent-orange: #F59E0B;
-      --accent-red: #EF4444;
       --text-dark: #000;
       --text-medium: #4a5568;
       --text-light: #718096;
@@ -44,19 +40,30 @@
     .hero-description { font-size:1.1rem; color:var(--text-medium); line-height:1.75; margin-bottom:2rem; }
     .hero-description p { margin:0; }
 
-    /* Analyze Form (URL entry card) */
-    .analyze-form { background:#fff; border:2px solid var(--border); border-radius:12px; padding:2rem; margin:2rem 0 3rem; }
-    .url-input-wrapper { display:flex; gap:1rem; align-items:stretch; flex-wrap:wrap; }
+    /* Analyze Form (highlighted & FIRST) */
+    .analyze-form {
+      background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 70%);
+      border: 2px solid rgba(49,130,206,.4);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin: 1.25rem 0 2.25rem;
+      box-shadow: 0 10px 28px rgba(49,130,206,.18), 0 2px 6px rgba(0,0,0,.04);
+    }
+    .url-input-wrapper { display:flex; gap:0.75rem; align-items:stretch; flex-wrap:wrap; }
     .url-input {
-      flex:1; min-width:250px; font-size:1.05rem; padding:.85rem 1rem; border:2px solid var(--border);
-      border-radius:8px; background:#fff; transition:border-color .2s;
+      flex:1; min-width:260px; font-size:1.1rem; padding:1rem 1.1rem; border:2px solid var(--border);
+      border-radius:10px; background:#fff; transition:border-color .2s, box-shadow .2s;
     }
-    .url-input:focus { outline:none; border-color:var(--primary); }
+    .url-input:focus {
+      outline:none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(49,130,206,.15);
+    }
     .analyze-btn {
-      font-size:1.05rem; font-weight:600; padding:.85rem 2rem; border:none; color:#fff; background:var(--primary);
-      border-radius:8px; cursor:pointer; transition:background .2s; white-space:nowrap;
+      font-size:1.1rem; font-weight:700; padding:1rem 1.5rem; border:none; color:#fff; background:var(--primary);
+      border-radius:10px; cursor:pointer; transition:transform .15s ease, background .2s;
+      white-space:nowrap;
     }
-    .analyze-btn:hover { background: var(--primary-dark); }
+    .analyze-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .error { color: var(--primary); font-size:.9rem; margin-top:.5rem; display:none; }
     .error.show { display:block; }
 
@@ -70,16 +77,17 @@
     .summary-text strong { display:block; font-size:.95rem; color:var(--text-dark); margin-bottom:.25rem; }
     .summary-text span { font-size:.85rem; color:var(--text-medium); line-height:1.4; }
 
-    /* Quick links: single row, single-line labels, scroll on small screens */
+    /* Quick links: FIX clipped last button by using a 4-col grid (single row) */
     .quick-links {
-      display:flex; gap:1rem; flex-wrap:nowrap; margin-top:1.5rem;
-      overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.5rem;
     }
     .quick-links a {
-      flex:0 0 auto; /* don't stretch, keep intrinsic width */
-      color:var(--primary); text-decoration:none; font-size:.9rem; font-weight:500;
-      padding:.5rem 1rem; border:1px solid var(--primary); border-radius:6px; transition:all .2s;
-      white-space:nowrap; /* keep each label on one line */
+      text-align:center; color:var(--primary); text-decoration:none; font-size:.9rem; font-weight:600;
+      padding:.6rem 0.75rem; border:1px solid var(--primary); border-radius:6px; transition:all .2s;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
     .quick-links a:hover { background:var(--primary); color:#fff; }
 
@@ -100,14 +108,14 @@
     .feature h4 { font-size:1.1rem; color:var(--text-dark); margin-bottom:.5rem; }
     .feature p { font-size:.95rem; color:var(--text-medium); line-height:1.6; margin:0; }
 
-    /* Tech Stack Grid */
+    /* Tech Grid */
     .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:2rem 0; }
     .tech-card { background:var(--bg-light); border-radius:10px; padding:1.5rem; border:1px solid var(--border); }
     .tech-card h4 { font-size:1.1rem; color:var(--text-dark); margin-bottom:.75rem; }
     .tech-card p { font-size:.9rem; color:var(--text-medium); line-height:1.6; margin-bottom:.75rem; }
     .tech-list { font-size:.85rem; color:var(--text-light); }
 
-    /* Results (unused here but kept from earlier) */
+    /* Results */
     .results { background:var(--bg-light); border-radius:12px; padding:2rem; margin:3rem 0; }
     .results h2 { font-size:1.5rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-dark); }
     .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-top:1.5rem; }
@@ -159,6 +167,11 @@
       .tech-grid { grid-template-columns:1fr; }
       .pricing-grid { grid-template-columns:1fr; }
     }
+    @media (max-width:560px) {
+      /* On very small screens, allow horizontal scroll but no wrapping to keep one row intent */
+      .quick-links { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .quick-links a { flex:0 0 auto; }
+    }
     @media (max-width:768px) {
       header { padding:1.5rem 1rem 0; }
       h1.logo { font-size:3rem; }
@@ -170,7 +183,6 @@
       .feature-grid { grid-template-columns:1fr; }
       .section { padding:0 1rem; }
       .beta-notice { padding:1.5rem 1rem; }
-      /* quick-links remains single row with horizontal scroll */
     }
   </style>
 </head>
@@ -184,14 +196,7 @@
 
   <!-- Hero -->
   <div class="hero">
-    <div class="hero-description" style="margin-top:-2rem;">
-      <p>
-        See your website through the eyes of AI. SnipeRank reveals how artificial intelligence systems interpret,
-        rank, and understand your content — providing actionable insights that traditional SEO tools miss.
-      </p>
-    </div>
-
-    <!-- URL Analyze Form (moved above summary) -->
+    <!-- URL Analyze Form (FIRST element in hero) -->
     <form id="analyze-form" class="analyze-form" novalidate>
       <div class="url-input-wrapper">
         <input id="url" type="text" class="url-input" placeholder="example.com or https://example.com" aria-label="Website URL" />
@@ -199,6 +204,13 @@
       </div>
       <div id="error-message" class="error" role="alert"></div>
     </form>
+
+    <div class="hero-description" style="margin-top:-0.5rem;">
+      <p>
+        See your website through the eyes of AI. SnipeRank reveals how artificial intelligence systems interpret,
+        rank, and understand your content — providing actionable insights that traditional SEO tools miss.
+      </p>
+    </div>
 
     <!-- Quick Summary Box -->
     <div class="summary-box">
@@ -234,12 +246,12 @@
         </div>
       </div>
 
-      <!-- Four nav buttons: single row, single-line -->
+      <!-- Four nav buttons (single row, not cut off) -->
       <div class="quick-links">
         <a href="#how-it-works">Detailed Overview ↓</a>
         <a href="#pricing">Pricing ↓</a>
         <a href="#whitepaper">Technical Whitepaper ↓</a>
-        <a href="#technology">Architecture & Stack ↓</a>
+        <a href="#technology">Architecture &amp; Stack ↓</a>
       </div>
     </div>
 
@@ -581,7 +593,7 @@
     // Newsletter form handler
     function handleNewsletterSubmit(event) {
       event.preventDefault();
-      alert('Thanks for joining our early-bird list! We\'ll notify you when paid plans launch.');
+      alert("Thanks for joining our early-bird list! We'll notify you when paid plans launch.");
       event.target.reset();
     }
 
@@ -590,9 +602,7 @@
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   </script>
