@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.4 — fix clipped 4th button; highlight URL card and place it first -->
+<!-- SnipeRank Index Page v24.6 — fix nav buttons weight/size/clipping; URL placeholder = example.com -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -77,17 +77,25 @@
     .summary-text strong { display:block; font-size:.95rem; color:var(--text-dark); margin-bottom:.25rem; }
     .summary-text span { font-size:.85rem; color:var(--text-medium); line-height:1.4; }
 
-    /* Quick links: FIX clipped last button by using a 4-col grid (single row) */
+    /* Quick links — single row, normal weight, smaller font, no clipping */
     .quick-links {
       display:grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
       margin-top: 1.5rem;
     }
     .quick-links a {
-      text-align:center; color:var(--primary); text-decoration:none; font-size:.9rem; font-weight:600;
-      padding:.6rem 0.75rem; border:1px solid var(--primary); border-radius:6px; transition:all .2s;
-      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      text-align:center;
+      color:var(--primary);
+      text-decoration:none;
+      font-size:.78rem;          /* smaller */
+      font-weight:400;           /* normal (not bold) */
+      padding:.45rem .55rem;     /* a bit tighter to prevent clipping */
+      border:1px solid var(--primary);
+      border-radius:6px;
+      transition:all .2s;
+      white-space:nowrap;        /* keep each label on one line */
+      min-width:0;               /* allow grid item to shrink without overflow */
     }
     .quick-links a:hover { background:var(--primary); color:#fff; }
 
@@ -168,7 +176,7 @@
       .pricing-grid { grid-template-columns:1fr; }
     }
     @media (max-width:560px) {
-      /* On very small screens, allow horizontal scroll but no wrapping to keep one row intent */
+      /* Keep one-row intent via horizontal scroll on very small screens */
       .quick-links { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; }
       .quick-links a { flex:0 0 auto; }
     }
@@ -246,12 +254,12 @@
         </div>
       </div>
 
-      <!-- Four nav buttons (single row, not cut off) -->
+      <!-- Four nav buttons -->
       <div class="quick-links">
-        <a href="#how-it-works">Detailed Overview ↓</a>
-        <a href="#pricing">Pricing ↓</a>
-        <a href="#whitepaper">Technical Whitepaper ↓</a>
-        <a href="#technology">Architecture &amp; Stack ↓</a>
+        <a href="#how-it-works">Detailed Overview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#whitepaper">Technical Whitepaper</a>
+        <a href="#technology">Architecture &amp; Stack</a>
       </div>
     </div>
 
