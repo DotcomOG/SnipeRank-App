@@ -1,5 +1,6 @@
 // api/friendly.js
-// Live: ChatGPT presence + citations (safe fallback to mock). V0.1
+// Version: 2.0.0 (citations+presence)
+const VERSION = "2.0.0";
 
 import OpenAI from "openai";
 
