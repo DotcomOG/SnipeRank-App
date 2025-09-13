@@ -1,8 +1,14 @@
 // api/friendly.js
-// Version: 2.0.0 (citations+presence)
-const VERSION = "2.0.0";
+// Version: 2.0.0 (2025-09-13)
+// Changes:
+// - Added version tracking in output
+// - Live ChatGPT presence check
+// - Live citations extraction
+// - Safe fallback to mock report if anything fails
 
 import OpenAI from "openai";
+
+const VERSION = "2.0.0";
 
 function normalizeUrl(raw) {
   const s = (raw || "").toString().trim();
@@ -15,7 +21,7 @@ function normalizeUrl(raw) {
 function mockReport(host) {
   return {
     engines: [
-      { engine: "chatgpt", mentioned: true }, // overwritten by live check
+      { engine: "chatgpt", mentioned: true },
       { engine: "claude", mentioned: false },
       { engine: "gemini", mentioned: true },
       { engine: "perplexity", mentioned: false }
@@ -45,7 +51,6 @@ const abortAfter = (ms) => {
   return { signal: c.signal, cancel: () => clearTimeout(t) };
 };
 
-// --- REAL: ChatGPT presence
 async function getChatGptPresence(openai, host) {
   const { signal, cancel } = abortAfter(4000);
   try {
@@ -76,7 +81,6 @@ async function getChatGptPresence(openai, host) {
   }
 }
 
-// --- REAL: Extract citations
 function toDomain(u) {
   try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); }
   catch { return ""; }
@@ -130,7 +134,7 @@ export default async function handler(req, res) {
   const base = mockReport(host);
 
   if (!apiKey) {
-    return res.status(200).json({ liveOk: false, liveError: "Missing OPENAI_API_KEY", ...base });
+    return res.status(200).json({ version: VERSION, liveOk: false, liveError: "Missing OPENAI_API_KEY", ...base });
   }
 
   let liveOk = false;
@@ -164,6 +168,7 @@ export default async function handler(req, res) {
   return res
     .status(200)
     .json({
+      version: VERSION,
       liveOk,
       ...(liveError ? { liveError } : {}),
       engines,
