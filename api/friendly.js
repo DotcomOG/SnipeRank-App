@@ -10,6 +10,7 @@ function normalizeUrl(raw) {
   const host = new URL(url).hostname.replace(/^www\./, "");
   return { url, host };
 }
+
 function mockReport(host) {
   return {
     engines: [
@@ -36,13 +37,14 @@ function mockReport(host) {
     }
   };
 }
+
 const abortAfter = (ms) => {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
   return { signal: c.signal, cancel: () => clearTimeout(t) };
 };
 
-// --- REAL: ChatGPT presence (JSON only)
+// --- REAL: ChatGPT presence
 async function getChatGptPresence(openai, host) {
   const { signal, cancel } = abortAfter(4000);
   try {
@@ -73,7 +75,7 @@ async function getChatGptPresence(openai, host) {
   }
 }
 
-// --- REAL: Extract citations (JSON list of URLs)
+// --- REAL: Extract citations
 function toDomain(u) {
   try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); }
   catch { return ""; }
@@ -86,7 +88,7 @@ async function getCitations(openai, host) {
         model: "gpt-4o-mini",
         temperature: 0,
         messages: [
-          { role: "system", content: "Output ONLY strict JSON: {\"urls\": [\"https://...\"]}. No prose." },
+          { role: "system", content: "Output ONLY JSON {\"urls\": [\"https://...\"]}" },
           {
             role: "user",
             content:
@@ -102,7 +104,6 @@ async function getCitations(openai, host) {
     const text = resp.choices?.[0]?.message?.content?.trim() || "{}";
     const json = JSON.parse(text);
     const urls = Array.isArray(json.urls) ? json.urls : [];
-    // clean + dedupe
     const seen = new Set();
     const out = [];
     for (const u of urls) {
@@ -142,7 +143,6 @@ export default async function handler(req, res) {
     liveOk = true;
 
     if (host) {
-      // Run in parallel with timeouts
       const [presence, cites] = await Promise.all([
         getChatGptPresence(openai, host),
         getCitations(openai, host)
