@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AI Visibility — API Hook (Staging)</title>
+  <style>
+    :root { --ink:#111; --paper:#f6f5f2; --blue:#1f5aff; --muted:#666; --r:18px; }
+    body{ margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; }
+    .wrap{ max-width:960px; margin:32px auto; padding:0 16px; }
+    .card{ background:#fff; border:1px solid #e7e4dd; border-radius:var(--r); padding:16px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+    h1{ margin:0 0 10px; font-size:22px; }
+    label{ font-weight:600; }
+    input[type="text"]{ width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:12px; }
+    button{ appearance:none; border:none; background:var(--blue); color:#fff; padding:10px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+    .row{ display:grid; grid-template-columns:2fr 3fr; gap:16px; }
+    pre{ background:#0b1020; color:#e8eefc; padding:12px; border-radius:12px; overflow:auto; }
+    .pill{ display:inline-block; background:#eef2ff; color:#1f2a7a; padding:2px 8px; border-radius:999px; font-weight:700; }
+    @media (max-width:900px){ .row{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI Visibility — <span class="pill">Staging</span></h1>
+    <div class="card" style="margin-bottom:16px;">
+      <form id="f" style="display:grid; gap:12px;">
+        <div>
+          <label for="url">URL to analyze</label>
+          <input id="url" type="text" placeholder="example.com" />
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button id="run" type="submit">Analyze & Score</button>
+          <span style="color:#888;font-size:13px;">Calls <code>/api/friendly?url=...</code></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3 style="margin-top:0">AI Visibility Score</h3>
+        <section id="ai-visibility"></section>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Raw API JSON</h3>
+        <pre id="raw">—</pre>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { renderAiVisibilityWidget } from '/score-widget.js';
+
+    const $ = sel => document.querySelector(sel);
+    const getDomain = (u) => {
+      try { return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); }
+      catch { return (u||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0].toLowerCase(); }
+    };
+    const ensureScheme = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
+
+    // Heuristic mapper: tries to turn your /api/friendly response into scorer inputs.
+    function mapReportToScorerInput(report, targetUrl){
+      const targetDomain = getDomain(targetUrl);
+
+      // 1) Presence across engines
+      let engines = [];
+      if (Array.isArray(report?.engines)) {
+        // expected: [{engine, mentioned}]
+        engines = report.engines.map(e => ({
+          engine: e.engine ?? 'engine',
+          mentioned: !!e.mentioned
+        }));
+      } else if (report?.presence) {
+        // expected: { chatgpt:true, claude:false, ... }
+        engines = Object.entries(report.presence).map(([engine, mentioned]) => ({
+          engine, mentioned: !!mentioned
+        }));
+      } else {
+        engines = [
+          { engine: 'chatgpt', mentioned: !!report?.chatgptMentioned },
+          { engine: 'claude',  mentioned: !!report?.claudeMentioned  },
+          { engine: 'gemini',  mentioned: !!report?.geminiMentioned  },
+          { engine: 'perplexity', mentioned: !!report?.perplexityMentioned }
+        ];
+      }
+
+      // 2) Citations
+      const urls =
+        (report?.citations?.map(c => c.url)) ??
+        (report?.sources) ??
+        (report?.references) ??
+        [];
+      const citations = (urls || []).filter(Boolean).map(u => {
+        const d = getDomain(u);
+        const isSelf = d === targetDomain;
+        return {
+          url: ensureScheme(u),
+          domain: d,
+          isSelf,
+          isExternal: !isSelf,
+          authority: 'medium' // default; scorer applies diminishing returns
+        };
+      });
+
+      // 3) Answerability
+      const answerability = {
+        hasFAQBlock: !!(report?.answerability?.hasFAQBlock ?? report?.hasFAQBlock ?? report?.faqBlock),
+        hasFAQSchema: !!(report?.answerability?.hasFAQSchema ?? report?.hasFAQSchema ?? report?.faqSchema),
+        hasOtherSchema: !!(report?.answerability?.hasOtherSchema ?? report?.hasOtherSchema ?? report?.schemaOk),
+        entitiesInHeadings: !!(report?.answerability?.entitiesInHeadings ?? report?.entitiesInHeadings)
+      };
+
+      // 4) Technical
+      const technical = {
+        indexable: !!(report?.technical?.indexable ?? report?.indexable),
+        hasCanonical: !!(report?.technical?.hasCanonical ?? report?.hasCanonical),
+        hasTitleAndH1: !!(report?.technical?.hasTitleAndH1 ?? report?.hasTitleAndH1),
+        performanceOk: !!(report?.technical?.performanceOk ?? report?.performanceOk)
+      };
+
+      return {
+        engines,
+        citations,
+        answerability,
+        technical,
+        targetDomain
+      };
+    }
+
+    async function run(url){
+      // Call your existing API
+      const endpoint = `/api/friendly?url=${encodeURIComponent(url)}`;
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error(`API error ${res.status}`);
+      const report = await res.json();
+      $('#raw').textContent = JSON.stringify(report, null, 2);
+
+      const inputs = mapReportToScorerInput(report, url);
+      renderAiVisibilityWidget('#ai-visibility', inputs);
+    }
+
+    // Form submit
+    $('#f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = $('#url').value.trim();
+      if (!raw) { alert('Enter a URL'); return; }
+      const normalized = ensureScheme(raw);
+      run(normalized).catch(err => {
+        $('#raw').textContent = `Error: ${err.message}`;
+        document.querySelector('#ai-visibility').innerHTML = '<div style="color:#c00">Failed to compute score.</div>';
+      });
+    });
+
+    // If opened with ?url=...
+    const params = new URLSearchParams(location.search);
+    const qsUrl = params.get('url');
+    if (qsUrl) {
+      $('#url').value = qsUrl;
+      run(ensureScheme(qsUrl)).catch(err => {
+        $('#raw').textContent = `Error: ${err.message}`;
+      });
+    }
+  </script>
+</body>
+</html>
