@@ -165,6 +165,9 @@ export default async function handler(req, res) {
     e.engine === "chatgpt" ? { ...e, mentioned: !!chatgptMentioned } : e
   );
 
+  res.setHeader("X-Friendly-Version", VERSION);
+res.setHeader("X-Friendly-Handler", __filename);
+
   return res
     .status(200)
     .json({
