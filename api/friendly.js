@@ -1,5 +1,5 @@
 // api/friendly.js
-// Live: ChatGPT presence + citations (safe fallback to mock).
+// Live: ChatGPT presence + citations (safe fallback to mock). V0.1
 
 import OpenAI from "openai";
 
