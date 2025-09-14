@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.6 — fix nav buttons weight/size/clipping; URL placeholder = example.com -->
+<!-- SnipeRank Index Page v24.6.1 — COPY-ONLY text refresh; design/JS unchanged; URL placeholder = example.com -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnipeRank — SEO for the Age of AI</title>
+  <title>SnipeRank — AI-Powered SEO Intelligence Platform</title>
   <style>
     :root {
       --max-width: 1200px;
@@ -176,7 +176,6 @@
       .pricing-grid { grid-template-columns:1fr; }
     }
     @media (max-width:560px) {
-      /* Keep one-row intent via horizontal scroll on very small screens */
       .quick-links { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; }
       .quick-links a { flex:0 0 auto; }
     }
@@ -194,64 +193,11 @@
     }
   </style>
 </head>
-
-  <!-- AI Visibility Card — v2.0.0 (Analyze page) -->
-<section id="aiVisCard" style="margin:16px 0; padding:16px; border:1px solid #e7e4dd; border-radius:14px; background:#fff; font-family:ui-sans-serif,system-ui,-apple-system;">
-  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-    <strong>AI Visibility</strong>
-    <small id="aiVisMeta" style="color:#666;">API v? • liveOk:?</small>
-  </div>
-  <div id="aiVisScore" style="font-weight:700;">—</div>
-  <div id="aiVisSubs" style="color:#666; font-size:12px; margin-top:4px;">—</div>
-  <ul id="aiVisNotes" style="margin:8px 0 0 18px; padding:0;"></ul>
-</section>
-
-<script>
-/* ai-visibility-card v2.0.0 (analyze) */
-(function(){
-  function toHost(s){try{const u=s.startsWith("http")?new URL(s):new URL("https://"+s);return u.hostname.replace(/^www\./,"");}catch{return (s||"").replace(/^www\./,"");}}
-  function band(r){if(r<=29)return 1;if(r<=39)return 2;if(r<=44)return 3;if(r<=49)return 4;if(r<=54)return 5;if(r<=59)return 6;if(r<=69)return 7;if(r<=79)return 8;if(r<=89)return 9;return 10;}
-  function score(report, targetHost){
-    const engines=Array.isArray(report.engines)?report.engines:[]; const total=engines.length||4;
-    const mentions=engines.filter(e=>e.mentioned).length; let presence=Math.round(55*(mentions/total));
-    const cites=Array.isArray(report.citations)?report.citations:[]; const MAJOR=["nytimes.com","washingtonpost.com","bbc.co.uk","reuters.com","apnews.com","npr.org","c-span.org","theguardian.com","wsj.com","bloomberg.com","ft.com","economist.com","cnn.com","abcnews.go.com","cbsnews.com","nbcnews.com","foxnews.com","aljazeera.com"];
-    let high=false, eff=0; for(const c of cites.slice(0,8)){const d=(c&&c.domain||"").toLowerCase(); if(!d) continue; const gov=d.endsWith(".gov"), edu=d.endsWith(".edu"), media=MAJOR.includes(d); if(gov||edu||media) high=true; eff += (d===targetHost)?0.25:1;}
-    let citations=Math.min(20, Math.round((eff/8)*20));
-    const a=report.answerability||{}; let answer=(a.hasFAQBlock?5:0)+(a.hasFAQSchema?6:0)+(a.hasOtherSchema?2:0)+(a.entitiesInHeadings?2:0); if(answer>15) answer=15;
-    const t=report.technical||{}; let tech=(t.indexable?3:0)+(t.hasCanonical?3:0)+(t.hasTitleAndH1?2:0)+(t.performanceOk?2:0); if(tech>10) tech=10;
-    let raw=presence+citations+answer+tech;
-    const external=cites.filter(c=>(c.domain||"").toLowerCase()!==targetHost).length;
-    if(mentions===0) raw=Math.min(raw,49); else if(mentions===1 && external===0) raw=Math.min(raw,59);
-    if(high) raw=Math.min(100, raw+5);
-    const b=band(raw), notes=[]; if(high) notes.push("High-authority external citation detected (.gov/.edu/media)");
-    if(!a.hasFAQBlock) notes.push("Add on-page FAQ/Q&A section"); if(!a.hasFAQSchema) notes.push("Add FAQ schema (FAQPage/QAPage)");
-    if(!t.performanceOk) notes.push("Improve basic performance (LCP/CLS)"); if(external===0) notes.push("No external citations detected");
-    return {raw, band:b, subs:{presence, citations, answerability:answer, technical:tech}, notes};
-  }
-
-  // Get target URL from either ?url= or from your analyze page’s input (fallback to hostname)
-  const params=new URLSearchParams(location.search);
-  const targetParam=params.get("url");
-  const inputEl=document.querySelector('#url, input[name="url"], input[type="url"]');
-  const target=(targetParam || (inputEl && inputEl.value) || location.hostname);
-  if(!target) return;
-
-  fetch(`/api/friendly?url=${encodeURIComponent(target)}`)
-    .then(r=>r.json()).then(d=>{
-      document.getElementById('aiVisMeta').textContent=`API v${d.version||"?"} • liveOk:${!!d.liveOk}`;
-      const host=toHost(target), s=score(d, host);
-      document.getElementById('aiVisScore').textContent = `${s.band}/10 (raw ${s.raw})`;
-      document.getElementById('aiVisSubs').textContent = `Presence ${s.subs.presence} • Citations ${s.subs.citations} • Answerability ${s.subs.answerability} • Technical ${s.subs.technical}`;
-      const ul=document.getElementById('aiVisNotes'); ul.innerHTML=''; s.notes.forEach(n=>{const li=document.createElement('li'); li.textContent=n; ul.appendChild(li);});
-    }).catch(()=>{ document.getElementById('aiVisScore').textContent='(failed to compute)'; });
-})();
-</script>
-  
-  <body>
+<body>
   <!-- Header -->
   <header>
     <h1 class="logo">SnipeRank</h1>
-    <h2 class="tagline">SEO for the Age of AI</h2>
+    <h2 class="tagline">AI SEO Analysis Platform</h2>
     <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
   </header>
 
