@@ -1,147 +1,122 @@
 // public/aiVisibilityScorer.js
-// Version: 1.0.0 (2025-09-11)
+// Version: 2.0.0 - AI Visibility Scoring System
 
-function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
-
-function bandFromRaw(raw){
-  if (raw <= 29) return 1;
-  if (raw <= 39) return 2;
-  if (raw <= 44) return 3;
-  if (raw <= 49) return 4;
-  if (raw <= 54) return 5;
-  if (raw <= 59) return 6;
-  if (raw <= 69) return 7;
-  if (raw <= 79) return 8;
-  if (raw <= 89) return 9;
-  return 10;
-}
-
-function isHighAuthorityDomain(domain, recognizedMedia){
-  const d = domain.toLowerCase();
-  if (d.endsWith(".gov") || d.endsWith(".edu")) return true;
-  if (recognizedMedia.has(d)) return true;
-  return false;
-}
-
-function scorePresence(engines){
-  if (!engines.length) return 0;
-  const mentionedCount = engines.filter(e => e.mentioned).length;
-  const fraction = mentionedCount / engines.length;
-  return Math.round(55 * fraction);
-}
-
-function scoreCitations(citations, recognizedMedia){
-  const notes = [];
-  if (!citations.length){
-    notes.push("No citations detected in sampled answers");
-    return { base: 0, hasHighAuthorityExternal: false, notes };
+function calculateAIVisibilityScore(data) {
+  // Initialize scores
+  let presenceScore = 0;
+  let citationsScore = 0;
+  let answerabilityScore = 0;
+  let technicalScore = 0;
+  
+  // 1. PRESENCE SCORING (55 points max)
+  const mentionedEngines = data.engines.filter(e => e.mentioned).length;
+  const totalEngines = data.engines.length;
+  
+  if (mentionedEngines === 0) {
+    presenceScore = 0;
+  } else if (mentionedEngines === 1) {
+    presenceScore = 25;
+  } else if (mentionedEngines === 2) {
+    presenceScore = 40;
+  } else if (mentionedEngines >= 3) {
+    presenceScore = 55;
   }
-  const seen = new Set();
-  const uniq = citations.filter(c => {
-    const key = `${c.url}::${c.domain}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-
-  const authWeight = a => (a === "high" ? 1.0 : a === "medium" ? 0.6 : 0.3);
-
-  let extScore = 0;
-  let selfScore = 0;
-  let highAuthExternalSeen = false;
-
-  for (const c of uniq){
-    const w = authWeight(c.authority || "low");
-    if (c.isExternal){
-      extScore += w;
-      if (isHighAuthorityDomain(c.domain, recognizedMedia)) highAuthExternalSeen = true;
-    } else {
-      selfScore += w * 0.25;
-    }
-  }
-
-  const totalWeighted = extScore + selfScore;
-  const k = 0.9;
-  const base = Math.round(20 * (1 - Math.exp(-k * totalWeighted)));
-
-  if (extScore === 0) notes.push("No external citations detected");
-  if (selfScore > 0 && extScore === 0) notes.push("Only self-citations found (discounted at 25%)");
-  if (highAuthExternalSeen) notes.push("High-authority external citation detected (.gov/.edu/media)");
-
-  return { base, hasHighAuthorityExternal: highAuthExternalSeen, notes };
-}
-
-function scoreAnswerability(a){
-  const notes = [];
-  let raw = 0;
-  if (a.hasFAQBlock) raw += 3.75; else notes.push("Add on-page FAQ/Q&A section");
-  if (a.hasFAQSchema) raw += 3.75; else notes.push("Add FAQ schema (FAQPage/QAPage)");
-  if (a.hasOtherSchema) raw += 3.75; else notes.push("Add relevant structured data (e.g., Article, Organization, Product)");
-  if (a.entitiesInHeadings) raw += 3.75; else notes.push("Include explicit entities in headings (brand, product, org)");
-  return { score: Math.round(raw), notes };
-}
-
-function scoreTechnical(t){
-  const notes = [];
-  let raw = 0;
-  if (t.indexable) raw += 2.5; else notes.push("Ensure page is indexable (noindex/robots)");
-  if (t.hasCanonical) raw += 2.5; else notes.push("Add a proper canonical link");
-  if (t.hasTitleAndH1) raw += 2.5; else notes.push("Ensure both a clear <title> and <h1>");
-  if (t.performanceOk) raw += 2.5; else notes.push("Improve basic performance (LCP/CLS)");
-  return { score: Math.round(raw), notes };
-}
-
-export function computeAiVisibilityScore(input){
-  const notes = [];
-  const recognizedMedia = new Set(
-    (input.recognizedMediaDomains ?? [
-      "nytimes.com","bbc.com","theguardian.com","wsj.com","washingtonpost.com",
-      "reuters.com","apnews.com","cnn.com","foxnews.com","bloomberg.com","forbes.com",
-    ]).map(d => d.toLowerCase())
+  
+  // 2. CITATIONS SCORING (20 points max)
+  const citations = data.citations || [];
+  const highAuthorityCitations = citations.filter(c => 
+    c.domain.endsWith('.gov') || 
+    c.domain.endsWith('.edu') || 
+    ['nytimes.com', 'washingtonpost.com', 'reuters.com', 'npr.org', 'bbc.com', 'cnn.com'].includes(c.domain)
   );
-
-  const presence = scorePresence(input.engines || []);
-  const { base: citationsBase, hasHighAuthorityExternal, notes: citationNotes } =
-    scoreCitations(input.citations || [], recognizedMedia);
-  notes.push(...citationNotes);
-
-  const { score: answerabilityScore, notes: answerabilityNotes } =
-    scoreAnswerability(input.answerability || {});
-  notes.push(...answerabilityNotes);
-
-  const { score: technicalScore, notes: technicalNotes } =
-    scoreTechnical(input.technical || {});
-  notes.push(...technicalNotes);
-
-  let baseRaw = clamp(presence + citationsBase + answerabilityScore + technicalScore, 0, 100);
-
-  const bonus = hasHighAuthorityExternal ? 5 : 0;
-  let rawWithBonus = clamp(baseRaw + bonus, 0, 100);
-
-  const mentionedCount = (input.engines || []).filter(e => e.mentioned).length;
-  const hasExternal = (input.citations || []).some(c => c.isExternal);
-
-  if (mentionedCount === 0){
-    rawWithBonus = Math.min(rawWithBonus, 49);
-    notes.push("No mentions in tested AI engines (visibility cap applied at 49)");
-  } else if (mentionedCount === 1 && !hasExternal){
-    rawWithBonus = Math.min(rawWithBonus, 59);
-    notes.push("Mentioned in 1 engine with no external citations (cap applied at 59)");
+  
+  const selfCitations = citations.filter(c => 
+    data.host && c.domain === data.host
+  );
+  
+  const externalCitations = citations.filter(c => 
+    !data.host || c.domain !== data.host
+  );
+  
+  // Base citations score
+  if (externalCitations.length >= 5) {
+    citationsScore = 15;
+  } else if (externalCitations.length >= 3) {
+    citationsScore = 10;
+  } else if (externalCitations.length >= 1) {
+    citationsScore = 5;
   }
-
-  const rawFinal = Math.round(rawWithBonus);
-  const band = bandFromRaw(rawFinal);
-  const uniqueNotes = Array.from(new Set(notes));
-
+  
+  // Self-citations count at 25% value
+  citationsScore += Math.min(5, selfCitations.length * 1.25);
+  
+  // High-authority bonus (up to 5 points)
+  if (highAuthorityCitations.length >= 3) {
+    citationsScore = Math.min(20, citationsScore + 5);
+  } else if (highAuthorityCitations.length >= 1) {
+    citationsScore = Math.min(20, citationsScore + 2);
+  }
+  
+  // 3. ANSWERABILITY SCORING (15 points max)
+  const answerability = data.answerability || {};
+  
+  if (answerability.hasFAQBlock) answerabilityScore += 5;
+  if (answerability.hasFAQSchema) answerabilityScore += 5;
+  if (answerability.hasOtherSchema) answerabilityScore += 3;
+  if (answerability.entitiesInHeadings) answerabilityScore += 2;
+  
+  // 4. TECHNICAL SCORING (10 points max)
+  const technical = data.technical || {};
+  
+  if (technical.indexable) technicalScore += 3;
+  if (technical.hasCanonical) technicalScore += 2;
+  if (technical.hasTitleAndH1) technicalScore += 3;
+  if (technical.performanceOk) technicalScore += 2;
+  
+  // Calculate raw score
+  let rawScore = presenceScore + citationsScore + answerabilityScore + technicalScore;
+  
+  // Apply caps based on mentions
+  if (mentionedEngines === 0) {
+    rawScore = Math.min(rawScore, 49);
+  } else if (mentionedEngines === 1 && externalCitations.length === 0) {
+    rawScore = Math.min(rawScore, 59);
+  }
+  
+  // Convert to 1-10 banded score (non-linear)
+  let bandedScore;
+  if (rawScore <= 20) bandedScore = 1;
+  else if (rawScore <= 30) bandedScore = 2;
+  else if (rawScore <= 40) bandedScore = 3;
+  else if (rawScore <= 49) bandedScore = 4;
+  else if (rawScore <= 59) bandedScore = 5;
+  else if (rawScore <= 69) bandedScore = 6;
+  else if (rawScore <= 79) bandedScore = 7;
+  else if (rawScore <= 89) bandedScore = 8;
+  else if (rawScore <= 95) bandedScore = 9;
+  else bandedScore = 10;
+  
   return {
-    band,
-    raw: rawFinal,
-    subscores: {
-      presence,
-      citations: citationsBase,
-      answerability: answerabilityScore,
-      technical: technicalScore,
+    rawScore: Math.round(rawScore),
+    bandedScore: bandedScore,
+    breakdown: {
+      presence: Math.round(presenceScore),
+      citations: Math.round(citationsScore),
+      answerability: Math.round(answerabilityScore),
+      technical: Math.round(technicalScore)
     },
-    notes: uniqueNotes,
+    insights: {
+      mentionedEngines: mentionedEngines,
+      totalCitations: citations.length,
+      highAuthorityCitations: highAuthorityCitations.length,
+      cappedReason: mentionedEngines === 0 ? "No AI engine mentions" : 
+                    (mentionedEngines === 1 && externalCitations.length === 0) ? "Single engine, no external citations" : 
+                    null
+    }
   };
+}
+
+// Export for use in other files
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { calculateAIVisibilityScore };
 }
