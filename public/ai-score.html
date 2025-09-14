@@ -1,9 +1,11 @@
+<!-- public/ai-score.html -->
+<!-- Version: 2.0.0 (hooks live /api, scores client-side, shows version) -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>AI Visibility — API Hook (Staging)</title>
+  <title>AI Visibility — Staging</title>
   <style>
     :root { --ink:#111; --paper:#f6f5f2; --blue:#1f5aff; --muted:#666; --r:18px; }
     body{ margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; }
@@ -16,149 +18,174 @@
     .row{ display:grid; grid-template-columns:2fr 3fr; gap:16px; }
     pre{ background:#0b1020; color:#e8eefc; padding:12px; border-radius:12px; overflow:auto; }
     .pill{ display:inline-block; background:#eef2ff; color:#1f2a7a; padding:2px 8px; border-radius:999px; font-weight:700; }
+    .kvs{ color:var(--muted); font-size:12px; margin-top:4px; }
+    .notes li{ margin-bottom:4px; }
     @media (max-width:900px){ .row{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>AI Visibility — <span class="pill">Staging</span></h1>
+
     <div class="card" style="margin-bottom:16px;">
-      <form id="f" style="display:grid; gap:12px;">
-        <div>
-          <label for="url">URL to analyze</label>
-          <input id="url" type="text" placeholder="example.com" />
+      <form id="f">
+        <label for="u">URL to analyze</label>
+        <input id="u" type="text" placeholder="example.com or https://example.com" />
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button id="go" type="submit">Analyze & Score</button>
+          <button id="pp" type="button" style="background:#444">Pretty-print JSON</button>
         </div>
-        <div style="display:flex; gap:12px; align-items:center;">
-          <button id="run" type="submit">Analyze & Score</button>
-          <span style="color:#888;font-size:13px;">Calls <code>/api/friendly?url=...</code></span>
-        </div>
+        <div class="kvs" id="meta"></div>
       </form>
     </div>
 
     <div class="row">
       <div class="card">
-        <h3 style="margin-top:0">AI Visibility Score</h3>
-        <section id="ai-visibility"></section>
+        <h3 style="margin:0 0 8px;">AI Visibility Score</h3>
+        <div id="score">—</div>
+        <div id="subscores" class="kvs">—</div>
+        <ul id="notes" class="notes"></ul>
       </div>
+
       <div class="card">
-        <h3 style="margin-top:0">Raw API JSON</h3>
-        <pre id="raw">—</pre>
+        <h3 style="margin:0 0 8px;">Raw API JSON</h3>
+        <pre id="raw">{ }</pre>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    import { renderAiVisibilityWidget } from '/score-widget.js';
+  <script>
+    // Client Scoring — mirrors your spec (weights, caps, banding, bonus).
+    // Version: 2.0.0
+    function toHost(s) {
+      if (!s) return "";
+      try { const url = s.startsWith("http") ? new URL(s) : new URL("https://" + s); return url.hostname.replace(/^www\./, ""); }
+      catch { return s.replace(/^www\./, ""); }
+    }
+    function bandFromRaw(raw) {
+      if (raw <= 29) return 1;
+      if (raw <= 39) return 2;
+      if (raw <= 44) return 3;
+      if (raw <= 49) return 4;
+      if (raw <= 54) return 5;
+      if (raw <= 59) return 6;
+      if (raw <= 69) return 7;
+      if (raw <= 79) return 8;
+      if (raw <= 89) return 9;
+      return 10;
+    }
+    function scoreFromReport(report, targetHost) {
+      // Presence (55): proportional to #engines mentioning
+      const engines = Array.isArray(report.engines) ? report.engines : [];
+      const totalEngines = engines.length || 4;
+      const mentions = engines.filter(e => e.mentioned).length;
+      let presence = Math.round(55 * (mentions / totalEngines));
 
-    const $ = sel => document.querySelector(sel);
-    const getDomain = (u) => {
-      try { return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); }
-      catch { return (u||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0].toLowerCase(); }
-    };
-    const ensureScheme = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
-
-    // Heuristic mapper: tries to turn your /api/friendly response into scorer inputs.
-    function mapReportToScorerInput(report, targetUrl){
-      const targetDomain = getDomain(targetUrl);
-
-      // 1) Presence across engines
-      let engines = [];
-      if (Array.isArray(report?.engines)) {
-        // expected: [{engine, mentioned}]
-        engines = report.engines.map(e => ({
-          engine: e.engine ?? 'engine',
-          mentioned: !!e.mentioned
-        }));
-      } else if (report?.presence) {
-        // expected: { chatgpt:true, claude:false, ... }
-        engines = Object.entries(report.presence).map(([engine, mentioned]) => ({
-          engine, mentioned: !!mentioned
-        }));
-      } else {
-        engines = [
-          { engine: 'chatgpt', mentioned: !!report?.chatgptMentioned },
-          { engine: 'claude',  mentioned: !!report?.claudeMentioned  },
-          { engine: 'gemini',  mentioned: !!report?.geminiMentioned  },
-          { engine: 'perplexity', mentioned: !!report?.perplexityMentioned }
-        ];
+      // Citations (20): up to 8 items; self-cites 25% value; plus +5 bonus for high-authority (.gov/.edu or major media)
+      const cites = Array.isArray(report.citations) ? report.citations : [];
+      const MAJOR_MEDIA = ["nytimes.com","washingtonpost.com","bbc.co.uk","reuters.com","apnews.com","npr.org","c-span.org","theguardian.com","wsj.com","bloomberg.com","ft.com","economist.com","cnn.com","abcnews.go.com","cbsnews.com","nbcnews.com","foxnews.com","aljazeera.com"];
+      let highAuthority = false;
+      let effective = 0;
+      for (const c of cites.slice(0,8)) {
+        const dom = (c && c.domain || "").toLowerCase();
+        if (!dom) continue;
+        const isSelf = dom === targetHost;
+        const isGovEdu = dom.endsWith(".gov") || dom.endsWith(".edu");
+        const isMedia = MAJOR_MEDIA.includes(dom);
+        if (isGovEdu || isMedia) highAuthority = true;
+        effective += isSelf ? 0.25 : 1; // self = 25% weight
       }
+      let citations = Math.min(20, Math.round((effective / 8) * 20));
 
-      // 2) Citations
-      const urls =
-        (report?.citations?.map(c => c.url)) ??
-        (report?.sources) ??
-        (report?.references) ??
-        [];
-      const citations = (urls || []).filter(Boolean).map(u => {
-        const d = getDomain(u);
-        const isSelf = d === targetDomain;
-        return {
-          url: ensureScheme(u),
-          domain: d,
-          isSelf,
-          isExternal: !isSelf,
-          authority: 'medium' // default; scorer applies diminishing returns
-        };
-      });
+      // Answerability (15): FAQ block 5, FAQ schema 6, other schema 2, entities in headings 2
+      const a = report.answerability || {};
+      let answerability = 0;
+      if (a.hasFAQBlock) answerability += 5;
+      if (a.hasFAQSchema) answerability += 6;
+      if (a.hasOtherSchema) answerability += 2;
+      if (a.entitiesInHeadings) answerability += 2;
+      if (answerability > 15) answerability = 15;
 
-      // 3) Answerability
-      const answerability = {
-        hasFAQBlock: !!(report?.answerability?.hasFAQBlock ?? report?.hasFAQBlock ?? report?.faqBlock),
-        hasFAQSchema: !!(report?.answerability?.hasFAQSchema ?? report?.hasFAQSchema ?? report?.faqSchema),
-        hasOtherSchema: !!(report?.answerability?.hasOtherSchema ?? report?.hasOtherSchema ?? report?.schemaOk),
-        entitiesInHeadings: !!(report?.answerability?.entitiesInHeadings ?? report?.entitiesInHeadings)
-      };
+      // Technical (10): indexable 3, canonical 3, title/H1 2, performance 2
+      const t = report.technical || {};
+      let technical = 0;
+      if (t.indexable) technical += 3;
+      if (t.hasCanonical) technical += 3;
+      if (t.hasTitleAndH1) technical += 2;
+      if (t.performanceOk) technical += 2;
+      if (technical > 10) technical = 10;
 
-      // 4) Technical
-      const technical = {
-        indexable: !!(report?.technical?.indexable ?? report?.indexable),
-        hasCanonical: !!(report?.technical?.hasCanonical ?? report?.hasCanonical),
-        hasTitleAndH1: !!(report?.technical?.hasTitleAndH1 ?? report?.hasTitleAndH1),
-        performanceOk: !!(report?.technical?.performanceOk ?? report?.performanceOk)
-      };
+      // Raw before caps
+      let raw = presence + citations + answerability + technical;
 
-      return {
-        engines,
-        citations,
-        answerability,
-        technical,
-        targetDomain
-      };
+      // Caps
+      const externalCount = cites.filter(c => (c.domain||"").toLowerCase() !== targetHost).length;
+      if (mentions === 0) raw = Math.min(raw, 49);
+      else if (mentions === 1 && externalCount === 0) raw = Math.min(raw, 59);
+
+      // Bonus +5 for any high-authority external citation
+      if (highAuthority) raw = Math.min(100, raw + 5);
+
+      const band = bandFromRaw(raw);
+      return { raw, band, subscores: { presence, citations, answerability, technical }, notes: buildNotes(highAuthority, a, t, externalCount) };
+    }
+    function buildNotes(highAuthority, a, t, externalCount) {
+      const notes = [];
+      if (highAuthority) notes.push("High-authority external citation detected (.gov/.edu/media)");
+      if (!a.hasFAQBlock) notes.push("Add on-page FAQ/Q&A section");
+      if (!a.hasFAQSchema) notes.push("Add FAQ schema (FAQPage/QAPage)");
+      if (!t.performanceOk) notes.push("Improve basic performance (LCP/CLS)");
+      if (externalCount === 0) notes.push("No external citations detected");
+      return notes;
     }
 
-    async function run(url){
-      // Call your existing API
-      const endpoint = `/api/friendly?url=${encodeURIComponent(url)}`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`API error ${res.status}`);
-      const report = await res.json();
-      $('#raw').textContent = JSON.stringify(report, null, 2);
+    // UI glue
+    const $ = (sel) => document.querySelector(sel);
+    const inp = $("#u"), meta = $("#meta"), raw = $("#raw"), scoreOut = $("#score"), subs = $("#subscores"), notesUl = $("#notes");
 
-      const inputs = mapReportToScorerInput(report, url);
-      renderAiVisibilityWidget('#ai-visibility', inputs);
-    }
+    // Load ?url= param if present
+    const urlParam = new URLSearchParams(location.search).get("url");
+    if (urlParam) inp.value = urlParam;
 
-    // Form submit
-    $('#f').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const raw = $('#url').value.trim();
-      if (!raw) { alert('Enter a URL'); return; }
-      const normalized = ensureScheme(raw);
-      run(normalized).catch(err => {
-        $('#raw').textContent = `Error: ${err.message}`;
-        document.querySelector('#ai-visibility').innerHTML = '<div style="color:#c00">Failed to compute score.</div>';
-      });
+    $("#pp").addEventListener("click", () => {
+      try { raw.textContent = JSON.stringify(JSON.parse(raw.textContent), null, 2); } catch {}
     });
 
-    // If opened with ?url=...
-    const params = new URLSearchParams(location.search);
-    const qsUrl = params.get('url');
-    if (qsUrl) {
-      $('#url').value = qsUrl;
-      run(ensureScheme(qsUrl)).catch(err => {
-        $('#raw').textContent = `Error: ${err.message}`;
-      });
-    }
+    $("#f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const target = inp.value.trim();
+      if (!target) return;
+      scoreOut.textContent = "Computing…";
+      subs.textContent = "—";
+      notesUl.innerHTML = "";
+
+      const endpoint = `/api/friendly?url=${encodeURIComponent(target)}`;
+      const res = await fetch(endpoint);
+      const data = await res.json().catch(() => ({}));
+
+      // Show meta/version
+      const v = data.version ? `API v${data.version}` : "API v?";
+      const live = data.liveOk ? "liveOk:true" : "liveOk:false";
+      meta.textContent = `${v} • ${live}`;
+
+      // Show raw JSON (minified, pretty-print button can format)
+      raw.textContent = JSON.stringify(data);
+
+      // Score
+      const host = toHost(target);
+      const scored = scoreFromReport(data, host);
+      scoreOut.textContent = `${scored.band}/10  (raw ${scored.raw})`;
+      subs.textContent = `Presence ${scored.subscores.presence} • Citations ${scored.subscores.citations} • Answerability ${scored.subscores.answerability} • Technical ${scored.subscores.technical}`;
+
+      // Notes
+      notesUl.innerHTML = "";
+      for (const n of scored.notes) {
+        const li = document.createElement("li"); li.textContent = n; notesUl.appendChild(li);
+      }
+    });
+
+    // Auto-run if ?url= is present
+    if (urlParam) $("#f").dispatchEvent(new Event("submit"));
   </script>
 </body>
 </html>
