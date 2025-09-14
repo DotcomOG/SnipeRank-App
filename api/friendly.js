@@ -1,5 +1,5 @@
 // api/friendly.js
-// Version: 2.0.0 (2025-09-13)
+// Version: 2.0.0 (2025-09-14)
 // Changes:
 // - Added version tracking in output
 // - Live ChatGPT presence check
@@ -85,6 +85,7 @@ function toDomain(u) {
   try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); }
   catch { return ""; }
 }
+
 async function getCitations(openai, host) {
   const { signal, cancel } = abortAfter(5000);
   try {
@@ -134,7 +135,12 @@ export default async function handler(req, res) {
   const base = mockReport(host);
 
   if (!apiKey) {
-    return res.status(200).json({ version: VERSION, liveOk: false, liveError: "Missing OPENAI_API_KEY", ...base });
+    return res.status(200).json({ 
+      version: VERSION, 
+      liveOk: false, 
+      liveError: "Missing OPENAI_API_KEY", 
+      ...base 
+    });
   }
 
   let liveOk = false;
@@ -144,7 +150,7 @@ export default async function handler(req, res) {
 
   try {
     const openai = new OpenAI({ apiKey });
-    await openai.models.list(); // cheap smoke
+    await openai.models.list(); // cheap smoke test
     liveOk = true;
 
     if (host) {
@@ -164,9 +170,6 @@ export default async function handler(req, res) {
   const engines = base.engines.map(e =>
     e.engine === "chatgpt" ? { ...e, mentioned: !!chatgptMentioned } : e
   );
-
-  res.setHeader("X-Friendly-Version", VERSION);
-res.setHeader("X-Friendly-Handler", __filename);
 
   return res
     .status(200)
