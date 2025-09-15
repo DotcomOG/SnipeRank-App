@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- analyze.html - v4.1.0 - AI Visibility Scoring with Detailed Reports -->
-  <!-- Features: Precise scoring, detailed AI analysis, engine explanations -->
-  <!-- Compatible with: /api/ai-score endpoint v2.1.0 -->
+  <!-- analyze.html - v4.3.0 - AI Visibility Score Card Update -->
+  <!-- Features: AI visibility scoring in card, keeps existing report functionality -->
+  <!-- Compatible with: /api/ai-score for card, /api/score for report -->
   <!-- Last updated: September 14, 2025 -->
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SnipeRank - AI Visibility Analysis</title>
+  <title>SnipeRank - AI SEO Analysis</title>
   <style>
     :root{
       --max-width:760px; --pad-v:3vh; --pad-h:2rem;
@@ -47,16 +47,23 @@
     .highlights h4{margin:0 0 .55rem;font-size:1.2rem;font-weight:800}
     .highlights ul{margin:0;padding-left:1rem}
     .highlights li{margin:.45rem 0;line-height:1.5}
+    
+    .engine-status{display:flex;gap:.5rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+    .engine-badge{padding:.4rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600}
+    .engine-mentioned{background:#10b981;color:white}
+    .engine-not-mentioned{background:#ef4444;color:white}
 
     #summary-results .section-title{font-size:1.25rem!important;font-weight:700!important;margin:2rem 0 .6rem!important}
     #summary-results p{line-height:1.68!important;margin:0 0 .9rem!important;font-size:1.05rem!important;white-space:pre-line}
     #summary-results ul{margin:0 0 1.1rem 1.1rem!important;padding-left:.2rem!important;list-style:disc!important}
     #summary-results li{line-height:1.7!important;margin:.6rem 0!important;font-size:1.05rem!important}
 
-    .engine-status{display:flex;gap:.75rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
-    .engine-badge{padding:.4rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600;cursor:help}
-    .engine-mentioned{background:#10b981;color:white}
-    .engine-not-mentioned{background:#ef4444;color:white}
+    .llm-insights{margin:.4rem 0 1.2rem}
+    .llm-row{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem;align-items:start;padding:.8rem 0;border-bottom:1px dashed var(--border)}
+    .llm-row:last-child{border-bottom:0}
+    .llm-logo{display:flex;align-items:center;justify-content:center;min-width:42px;height:32px}
+    .llm-logo img{height:28px;width:auto;display:block;object-fit:contain;max-width:110px}
+    .llm-fallback{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 .75rem;border:1px solid var(--border);border-radius:6px;font-size:.85rem;font-weight:600;color:#333;background:#f8f9fa}
 
     /* Get Full Report Form Section */
     .form-section{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);margin-top:3rem;width:100%}
@@ -130,12 +137,12 @@
   </section>
 
   <section id="summary-results">
-    <p style="text-align:center;color:gray;">Loading AI visibility analysis...</p>
+    <p style="text-align:center;color:gray;">Loading analysis...</p>
   </section>
 
   <!-- Get Full Report Form -->
   <section class="form-section">
-    <h3>Get Your Full AI Visibility Report</h3>
+    <h3>Get Your Full Report</h3>
     <div class="form-container">
       <form id="full-report-form">
         <div class="form-grid">
@@ -156,27 +163,27 @@
     <p>After reviewing your analysis, book a free 30-minute consultation to discuss your specific opportunities and next steps.</p>
     <a href="https://calendly.com/quontora" class="btn-primary" target="_blank" rel="noopener">Schedule Free Consultation</a>
     <div class="consultation-info">
-      <strong>What we'll cover:</strong> Your AI visibility opportunities, implementation timeline, and how to get found by ChatGPT, Claude, Gemini, and other AI platforms.
+      <strong>What we'll cover:</strong> Your AI SEO opportunities, implementation timeline, and how to get found by ChatGPT, Gemini, and other AI platforms.
     </div>
   </section>
 
   <div class="footer">
-    © 2025 SnipeRank by <a href="https://quontora.com" target="_blank" rel="noopener">quontora.com</a>. AI Visibility Scoring v2.0.
+    © 2025 SnipeRank by <a href="https://quontora.com" target="_blank" rel="noopener">quontora.com</a>. AI Visibility v2.0.
   </div>
 
   <!-- Progress Overlay -->
   <div id="progress-overlay" class="overlay">
     <div class="progress-panel">
       <div class="progress-header">
-        <div class="progress-title">Analyzing AI visibility...</div>
+        <div class="progress-title">Analyzing your website...</div>
         <div class="progress-pct" id="progress-pct">0%</div>
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="progress-eta" id="progress-eta">
-        Checking AI engine presence and citations.<br>
-        This typically takes <strong>10-20 seconds</strong>.
+        Performing comprehensive website analysis.<br>
+        This typically takes <strong>15-45 seconds</strong>.
       </div>
     </div>
   </div>
@@ -185,7 +192,7 @@
   <div id="breakdown-modal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">How We Calculate Your AI Visibility Score</h3>
+        <h3 class="modal-title">What goes into your SnipeRank score?</h3>
         <button class="modal-close" id="modal-close">×</button>
       </div>
       <div class="modal-content">
@@ -195,10 +202,10 @@
         Whether major AI systems (ChatGPT, Claude, Gemini, Perplexity) mention your site when answering relevant queries.</p>
         
         <p><strong>🔗 Citation Quality (20 points)</strong><br>
-        The authority and relevance of sources that AI engines cite alongside your content, including high-authority domains (.gov, .edu, major media).</p>
+        The authority and relevance of sources that AI engines cite alongside your content.</p>
         
         <p><strong>📝 Answerability Signals (15 points)</strong><br>
-        Structured data, FAQ schemas, and content organization that helps AI understand and reference your information.</p>
+        Structured data, FAQ schemas, and content organization that helps AI understand your information.</p>
         
         <p><strong>⚙️ Technical Readiness (10 points)</strong><br>
         Core technical factors: indexability, canonical URLs, proper heading structure, and site performance.</p>
@@ -211,148 +218,131 @@
   </div>
 
   <script>
-    // v4.1.0 - AI Visibility Scoring with detailed reports
-    const urlParams = new URLSearchParams(window.location.search);
-    const targetUrl = urlParams.get("url");
+    // v4.3.0 - Updated score card with AI visibility, keeping existing report functionality
+    const LOGO_SOURCES = {
+      ChatGPT: '/img/chatgpt-logo.png',
+      Claude: '/img/claude-logo.png',
+      Gemini: '/img/gemini-logo.png',
+      Copilot: '/img/copilot-logo.png',
+      Perplexity: '/img/perplexity-logo.png',
+    };
+    
+    function logoDivFor(engine){
+      const wrap = document.createElement('div'); 
+      wrap.className = 'llm-logo';
+      const p = LOGO_SOURCES[engine];
+      if (!p) {
+        wrap.innerHTML = `<span class="llm-fallback">${engine}</span>`;
+        return wrap;
+      }
+      const img = document.createElement('img'); 
+      img.alt = `${engine} logo`; 
+      img.src = p;
+      img.onload = () => {wrap.innerHTML = ''; wrap.appendChild(img)};
+      img.onerror = () => {wrap.innerHTML = `<span class="llm-fallback">${engine}</span>`};
+      return wrap;
+    }
+    
+    function transformAIInsights(root){
+      const title = [...root.querySelectorAll('h2,h3,h4,.section-title')].find(n => /ai\s*engine\s*insights?/i.test((n.textContent || '').trim()));
+      if (!title) return;
+      let ul = title.nextElementSibling;
+      while (ul && ul.tagName && ul.tagName.toLowerCase() !== 'ul') ul = ul.nextElementSibling;
+      if (!ul) return;
+      const bullets = [...ul.querySelectorAll('li')].map(li => (li.textContent || '').trim());
+      if (!bullets.length) return;
+      const engines = ['ChatGPT','Claude','Gemini','Copilot','Perplexity'];
+      const box = document.createElement('div'); 
+      box.className = 'llm-insights';
+      engines.forEach((e, i) => {
+        const t = bullets[i]; 
+        if (!t) return; 
+        const row = document.createElement('div'); 
+        row.className = 'llm-row'; 
+        row.appendChild(logoDivFor(e)); 
+        const p = document.createElement('p'); 
+        p.textContent = t; 
+        row.appendChild(p); 
+        box.appendChild(row);
+      });
+      ul.replaceWith(box);
+    }
     
     function renderScoreCard(scoreData, engines){
-      const total = scoreData.rawScore;
-      const banded = scoreData.bandedScore;
-      
+      // Update with AI visibility score
+      const total = scoreData.rawScore || scoreData;
       document.getElementById("scoreNumber").textContent = `${total}/100`;
       document.getElementById("scoreBand").textContent =
-        banded >= 8 ? "Rank: Highly Visible ★★★★☆" : 
-        banded >= 6 ? "Rank: Partially Visible ★★★☆☆" : 
-        banded >= 4 ? "Rank: Needs Work ★★☆☆☆" : 
+        total >= 70 ? "Rank: Highly Visible ★★★★☆" : 
+        total >= 55 ? "Rank: Partially Visible ★★★☆☆" : 
+        total >= 40 ? "Rank: Needs Work ★★☆☆☆" : 
         "Rank: Low Visibility ★☆☆☆☆";
       
       const grid = document.getElementById("pillarsGrid"); 
       grid.innerHTML = "";
-      [
-        ["AI Engine Presence", scoreData.breakdown.presence, 55],
-        ["Citation Quality", scoreData.breakdown.citations, 20],
-        ["Answerability Signals", scoreData.breakdown.answerability, 15],
-        ["Technical Readiness", scoreData.breakdown.technical, 10]
-      ].forEach(([label, val, max]) => {
-        const d = document.createElement("div"); 
-        d.className = "pillar"; 
-        d.innerHTML = `<span class="label">${label}</span><span class="badge">${val}/${max}</span>`; 
-        grid.appendChild(d);
-      });
       
-      // Display engine status
-      const engineStatus = document.getElementById("engineStatus");
-      engineStatus.innerHTML = "";
-      if (engines) {
-        engines.forEach(engine => {
-          const badge = document.createElement("span");
-          badge.className = `engine-badge ${engine.mentioned ? 'engine-mentioned' : 'engine-not-mentioned'}`;
-          badge.textContent = engine.engine.toUpperCase();
-          badge.title = engine.mentioned ? 
-            `${engine.engine} recognizes and may cite your content` : 
-            `${engine.engine} does not currently reference your site`;
-          engineStatus.appendChild(badge);
+      // Check if we have AI visibility data
+      if (scoreData.breakdown) {
+        // New AI visibility pillars
+        [
+          ["AI Engine Presence", scoreData.breakdown.presence, 55],
+          ["Citation Quality", scoreData.breakdown.citations, 20],
+          ["Answerability Signals", scoreData.breakdown.answerability, 15],
+          ["Technical Readiness", scoreData.breakdown.technical, 10]
+        ].forEach(([label, val, max]) => {
+          const d = document.createElement("div"); 
+          d.className = "pillar"; 
+          d.innerHTML = `<span class="label">${label}</span><span class="badge">${Math.round(val)}/${max}</span>`; 
+          grid.appendChild(d);
         });
-      }
-      
-      // Generate highlights
-      const highlights = [];
-      
-      if (scoreData.insights.mentionedEngines === 0) {
-        highlights.push("⚠️ Not mentioned by any AI engines - critical visibility gap");
-      } else if (scoreData.insights.mentionedEngines === 1) {
-        highlights.push(`Mentioned by only ${scoreData.insights.mentionedEngines} AI engine - expand presence`);
-      } else {
-        highlights.push(`✓ Mentioned by ${scoreData.insights.mentionedEngines} AI engines`);
-      }
-      
-      highlights.push(`${scoreData.insights.totalCitations} citations found (${scoreData.insights.highAuthorityCitations} high-authority)`);
-      
-      if (scoreData.insights.cappedReason) {
-        highlights.push(`Score capped: ${scoreData.insights.cappedReason}`);
-      }
-      
-      if (highlights.length) {
-        const ul = document.getElementById("highlightsList"); 
-        ul.innerHTML = ""; 
-        highlights.forEach(h => {
-          const li = document.createElement("li"); 
-          li.textContent = h; 
-          ul.appendChild(li);
-        }); 
-        document.getElementById("highlightsBlock").hidden = false;
-      }
-    }
-    
-    function generateDetailedReport(data) {
-      const score = data.score;
-      const engines = data.data.engines;
-      const citations = data.data.citations || [];
-      
-      // Generate engine analysis with explanations
-      const engineHtml = engines.map(e => `
-        <div style="margin-bottom:1.5rem;padding:1rem;background:#f9f9f9;border-radius:8px">
-          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem">
-            <span class="engine-badge ${e.mentioned ? 'engine-mentioned' : 'engine-not-mentioned'}">
-              ${e.engine.toUpperCase()}
-            </span>
-            <strong>${e.mentioned ? '✓ Visible' : '✗ Not Found'}</strong>
-          </div>
-          <p style="margin:0;color:#666;line-height:1.5">
-            ${e.mentioned ? 
-              `${e.engine} recognizes your content and may cite it when users ask about topics related to your domain.` :
-              `${e.engine} does not currently reference your site. This represents an optimization opportunity.`
-            }
-          </p>
-        </div>
-      `).join('');
-      
-      // Citation analysis
-      const highAuthCitations = citations.filter(c => 
-        c.domain.endsWith('.gov') || c.domain.endsWith('.edu') || 
-        ['nytimes.com', 'washingtonpost.com', 'reuters.com', 'npr.org'].includes(c.domain)
-      );
-      
-      const citationsHtml = citations.length > 0 ? `
-        <ul style="line-height:1.8">
-          ${citations.slice(0, 8).map(c => `
-            <li>
-              <strong>${c.domain}</strong>
-              ${highAuthCitations.includes(c) ? '<span style="color:#10b981;font-weight:bold"> [High Authority]</span>' : ''}
-            </li>
-          `).join('')}
-        </ul>
-      ` : '<p style="color:#ef4444">No external citations found.</p>';
-      
-      return `
-        <div class="section-title">🤖 AI Engine Visibility</div>
-        ${engineHtml}
         
-        <div class="section-title">🔗 Citation Sources</div>
-        ${citationsHtml}
+        // Display engine badges if available
+        if (engines) {
+          const engineStatus = document.getElementById("engineStatus");
+          engineStatus.innerHTML = "";
+          engines.forEach(engine => {
+            const badge = document.createElement("span");
+            badge.className = `engine-badge ${engine.mentioned ? 'engine-mentioned' : 'engine-not-mentioned'}`;
+            badge.textContent = engine.engine.toUpperCase();
+            engineStatus.appendChild(badge);
+          });
+        }
         
-        <div class="section-title">📊 Technical Analysis</div>
-        <p>
-          ${data.data.technical.indexable ? '✓ Site is indexable' : '✗ Indexability issues detected'}<br>
-          ${data.data.technical.hasCanonical ? '✓ Canonical URLs present' : '✗ Missing canonical URLs'}<br>
-          ${data.data.technical.hasTitleAndH1 ? '✓ Proper title and H1 structure' : '✗ Title/H1 issues'}<br>
-          ${data.data.technical.performanceOk ? '✓ Performance acceptable' : '✗ Performance needs improvement'}
-        </p>
+        // Generate highlights based on AI visibility
+        const highlights = [];
+        if (scoreData.insights) {
+          if (scoreData.insights.mentionedEngines === 0) {
+            highlights.push("⚠️ Not mentioned by any AI engines");
+          } else {
+            highlights.push(`✓ Mentioned by ${scoreData.insights.mentionedEngines} AI engine(s)`);
+          }
+          highlights.push(`${scoreData.insights.totalCitations} citations found`);
+          if (scoreData.insights.cappedReason) {
+            highlights.push(scoreData.insights.cappedReason);
+          }
+        }
         
-        <div class="section-title">📈 Recommendations</div>
-        <ul>
-          ${score.insights.mentionedEngines < 2 ? '<li>Expand presence across more AI engines</li>' : ''}
-          ${score.insights.highAuthorityCitations < 3 ? '<li>Build more high-authority citations</li>' : ''}
-          ${!data.data.answerability.hasFAQSchema ? '<li>Implement FAQ schema markup</li>' : ''}
-          ${score.rawScore < 70 ? '<li>Schedule consultation for personalized optimization strategy</li>' : ''}
-        </ul>
-      `;
+        if (highlights.length) {
+          const ul = document.getElementById("highlightsList"); 
+          ul.innerHTML = ""; 
+          highlights.forEach(h => {
+            const li = document.createElement("li"); 
+            li.textContent = h; 
+            ul.appendChild(li);
+          }); 
+          document.getElementById("highlightsBlock").hidden = false;
+        }
+      }
     }
 
-    // Progress functions
+    // Get URL from query params
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetUrl = urlParams.get("url");
+    
+    // Progress simulation with time-based approach
     function startProgress() {
       document.getElementById('progress-overlay').style.display = 'flex';
-      const expectedDuration = 15000;
+      const expectedDuration = 30000; // 30 seconds to reach 95%
       const startTime = Date.now();
       const progressFill = document.getElementById('progress-fill');
       const progressPct = document.getElementById('progress-pct');
@@ -368,6 +358,10 @@
         if (progress >= 95) {
           clearInterval(interval);
         }
+        
+        if (progress > 30) {
+          document.getElementById('progress-eta').innerHTML = 'Processing content structure and AI optimization signals...<br>Almost done!';
+        }
       }, 100);
       
       return interval;
@@ -376,9 +370,11 @@
     function stopProgress() {
       const progressFill = document.getElementById('progress-fill');
       const progressPct = document.getElementById('progress-pct');
+      // Smoothly complete to 100%
       progressFill.style.transition = 'width 0.5s ease';
       progressFill.style.width = '100%';
       progressPct.textContent = '100%';
+      // Give time to see 100% before hiding
       setTimeout(() => {
         document.getElementById('progress-overlay').style.display = 'none';
       }, 800);
@@ -393,6 +389,12 @@
     document.getElementById('modal-close').addEventListener('click', () => {
       document.getElementById('breakdown-modal').style.display = 'none';
     });
+    
+    document.getElementById('breakdown-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('breakdown-modal')) {
+        document.getElementById('breakdown-modal').style.display = 'none';
+      }
+    });
 
     // Copy button
     document.getElementById("copyBtn").addEventListener("click", async () => {
@@ -400,24 +402,12 @@
       const labels = [...document.querySelectorAll('.pillar .label')].map(el => el.textContent.trim());
       const vals = [...document.querySelectorAll('.pillar .badge')].map(el => el.textContent.trim());
       const highlights = [...document.querySelectorAll('#highlightsList li')].map(li => li.textContent.trim());
-      const engines = [...document.querySelectorAll('.engine-badge')].map(el => 
-        `${el.textContent}: ${el.classList.contains('engine-mentioned') ? '✓' : '✗'}`
-      );
-      
       const txt = [
         `Website: ${targetUrl}`,
-        `AI Visibility Score: ${scoreText}`,
-        '', 
-        'AI Engines:',
-        ...engines,
-        '',
-        'Score Breakdown:',
-        ...labels.map((l, i) => `- ${l}: ${vals[i] || ''}`),
-        '',
-        'Key Insights:',
-        ...highlights.map(h => `- ${h}`)
+        `SnipeRank AI Visibility Score: ${scoreText}`,
+        `Pillars:`, ...labels.map((l, i) => `- ${l}: ${vals[i] || ''}`),
+        ``, `Highlights:`, ...highlights.map(h => `- ${h}`)
       ].join("\n");
-      
       try { 
         await navigator.clipboard.writeText(txt);
         const b = document.getElementById("copyBtn"); 
@@ -429,7 +419,7 @@
       }
     });
 
-    // Form submission
+    // Full report form submission
     document.getElementById('full-report-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('name-input').value.trim();
@@ -440,6 +430,7 @@
       
       if (!name || !email || !targetUrl) return;
       
+      // Store user info
       sessionStorage.setItem('sniperank:name', name);
       sessionStorage.setItem('sniperank:email', email);
       sessionStorage.setItem('sniperank:phone', phone);
@@ -447,37 +438,76 @@
       sessionStorage.setItem('sniperank:context', context);
       sessionStorage.setItem('sniperank:url', targetUrl);
       
+      // Navigate to full report
       window.location.href = `full-report.html?url=${encodeURIComponent(targetUrl)}`;
     });
 
-    // Main load function
+    // Load analysis on page load
     document.addEventListener("DOMContentLoaded", async () => {
       if (!targetUrl) {
         document.getElementById("current-url").textContent = "No URL provided";
-        document.getElementById('summary-results').innerHTML = 
-          "<p style='text-align:center;color:red'>No URL provided. Please go back to the homepage.</p>";
+        document.getElementById('summary-results').innerHTML = "<p style='text-align:center;color:red'>No URL provided. Please go back to the homepage.</p>";
         return;
       }
       
       document.getElementById("current-url").textContent = targetUrl;
+      
       const progressTimer = startProgress();
 
+      let apiBase = '';
       try {
-        const r = await fetch(`/api/ai-score?url=${encodeURIComponent(targetUrl)}`);
-        const data = await r.json();
-        
-        renderScoreCard(data.score, data.data.engines);
-        
-        const reportHtml = generateDetailedReport(data);
-        document.getElementById('summary-results').innerHTML = reportHtml;
-        
-        sessionStorage.setItem('sniperank:url', targetUrl);
-        sessionStorage.setItem('sniperank:ai-data', JSON.stringify(data));
-        
+        const probe = await fetch('/api/score?url=' + encodeURIComponent('https://example.com'), {method:'HEAD'});
+        if (!probe.ok) throw 0;
+      } catch { 
+        apiBase = 'https://sniperank-app2.onrender.com'; 
+      }
+
+      // Try to load AI visibility score for the card
+      try {
+        const aiResponse = await fetch(`https://sniperank-app-git-sniperank-v2-dev-quontora.vercel.app/api/ai-score?url=${encodeURIComponent(targetUrl)}`);
+        if (aiResponse.ok) {
+          const aiData = await aiResponse.json();
+          renderScoreCard(aiData.score, aiData.data.engines);
+          
+          // Store AI data
+          sessionStorage.setItem('sniperank:ai-data', JSON.stringify(aiData));
+        }
       } catch (e) {
-        console.error('Error:', e);
-        document.getElementById('summary-results').innerHTML = 
-          '<p style="color:red;text-align:center">Error loading analysis. Please try again.</p>';
+        console.log('AI score not available, using traditional score');
+        // Fall back to traditional score if AI score fails
+        try {
+          const r = await fetch(`${apiBase}/api/score?url=${encodeURIComponent(targetUrl)}`);
+          const j = await r.json();
+          
+          // Convert traditional pillars to match display
+          const mockScore = {
+            rawScore: j.score,
+            breakdown: {
+              presence: j.pillars.access * 2.2,  // Convert from /25 to /55
+              citations: j.pillars.trust * 0.8,   // Convert from /25 to /20
+              answerability: j.pillars.clarity * 0.6,  // Convert from /25 to /15
+              technical: j.pillars.alignment * 0.4  // Convert from /25 to /10
+            }
+          };
+          renderScoreCard(mockScore, null);
+          
+          // Store data for full report
+          sessionStorage.setItem('sniperank:url', targetUrl);
+          sessionStorage.setItem('sniperank:data', JSON.stringify(j));
+        } catch (e) {
+          console.error('Score error:', e);
+        }
+      }
+
+      // Load the detailed report (keeping existing functionality)
+      try {
+        const res = await fetch(`${apiBase}/report.html?report=analyze&url=${encodeURIComponent(targetUrl)}`);
+        const html = await res.text();
+        const host = document.getElementById('summary-results'); 
+        host.innerHTML = html; 
+        transformAIInsights(host);
+      } catch {
+        document.getElementById('summary-results').innerHTML = "<p style='text-align:center;color:red'>Error loading analysis report.</p>";
       } finally {
         clearInterval(progressTimer);
         stopProgress();
