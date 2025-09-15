@@ -184,76 +184,82 @@
     <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
   </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <!-- NEW: Explainer moved ABOVE the analyze box -->
-    <div class="hero-description">
-      <p><strong>AI answers are replacing the 10 blue links.</strong> SnipeRank shows how findable your brand is to AI assistants (ChatGPT, Gemini, Claude) — and exactly what to fix next. Drop a URL to get a simple 1–10 visibility score, a plain-English readout of what’s working, and prioritized fixes you can ship this week.</p>
+ <!-- Hero -->
+<div class="hero">
+  <!-- NEW: Headline copy first -->
+  <div class="hero-description" style="margin-top:0;">
+    <p style="font-size:1.15rem;">
+      <strong>Search is turning into answers.</strong> Instead of ten blue links, people ask AI (ChatGPT, Gemini, Claude) and get one summary. 
+      <strong>SnipeRank shows if those AIs can find, trust, and quote your site</strong> — with a simple 1–10 AI Visibility Score and fixes you can ship this week.
+    </p>
+    <p style="margin-top:.6rem;">
+      Today is <em>AI SEO</em> (be discoverable and understandable to AI). <strong>Next is AO — AI Optimization</strong>: 
+      tuning your pages, entities, and schemas so assistants, agents, and AI overviews choose <em>you</em> as the answer.
+    </p>
+  </div>
+
+  <!-- URL Analyze Form (now second) -->
+  <form id="analyze-form" class="analyze-form" novalidate>
+    <div class="url-input-wrapper">
+      <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
+      <button type="submit" class="analyze-btn">Analyze Website</button>
+    </div>
+    <div id="error-message" class="error" role="alert"></div>
+  </form>
+
+  <!-- Quick Summary Box stays the same -->
+  <div class="summary-box">
+    <h3>🎯 What SnipeRank Does</h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span class="summary-icon">🤖</span>
+        <div class="summary-text">
+          <strong>AI Visibility Score</strong>
+          <span>Your 1–10 readiness for AI-driven answers.</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">📊</span>
+        <div class="summary-text">
+          <strong>Superpowers &amp; Opportunities</strong>
+          <span>What’s already working — and what’s blocking you.</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">⚡</span>
+        <div class="summary-text">
+          <strong>Fast, Actionable Fixes</strong>
+          <span>Plain-English steps you can implement now.</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">🔍</span>
+        <div class="summary-text">
+          <strong>AI Engine Lens</strong>
+          <span>How ChatGPT, Gemini &amp; Claude may interpret your site.</span>
+        </div>
+      </div>
     </div>
 
-    <!-- URL Analyze Form -->
-    <form id="analyze-form" class="analyze-form" novalidate>
-      <div class="url-input-wrapper">
-        <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Analyze Website</button>
-      </div>
-      <div id="error-message" class="error" role="alert"></div>
-    </form>
-
-    <!-- Quick Summary Box -->
-    <div class="summary-box">
-      <h3>🎯 What SnipeRank Does</h3>
-      <div class="summary-grid">
-        <div class="summary-item">
-          <span class="summary-icon">🤖</span>
-          <div class="summary-text">
-            <strong>AI Visibility Score</strong>
-            <span>Your 1–10 readiness for AI-driven search.</span>
-          </div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">📊</span>
-          <div class="summary-text">
-            <strong>Superpowers &amp; Opportunities</strong>
-            <span>See what's working — and what's holding you back.</span>
-          </div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">⚡</span>
-          <div class="summary-text">
-            <strong>Fast, Actionable Fixes</strong>
-            <span>Prioritized next steps you can implement now.</span>
-          </div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">🔍</span>
-          <div class="summary-text">
-            <strong>AI Engine Lens</strong>
-            <span>How ChatGPT, Gemini &amp; Claude may interpret your site.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="quick-links">
-        <a href="#how-it-works">Detailed Overview</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#whitepaper">Technical Whitepaper</a>
-        <a href="#technology">Architecture &amp; Stack</a>
-      </div>
-    </div>
-
-    <!-- Beta Notice -->
-    <div class="beta-notice">
-      <h3>🚀 Beta Release — You're Early</h3>
-      <p>
-        You're seeing the next evolution of SEO: AI SEO and AI Optimization (AO). We're refining scoring and adding
-        features weekly based on real feedback from early users like you.
-      </p>
-      <p><strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal
-        connection for the most complete scan.</p>
+    <div class="quick-links">
+      <a href="#how-it-works">Detailed Overview</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#whitepaper">Technical Whitepaper</a>
+      <a href="#technology">Architecture &amp; Stack</a>
     </div>
   </div>
 
+  <!-- Beta Notice (unchanged) -->
+  <div class="beta-notice">
+    <h3>🚀 Beta Release — You're Early</h3>
+    <p>
+      You’re seeing the next evolution of search: AI SEO now, AO next. We’re refining scoring and adding features weekly based on real feedback.
+    </p>
+    <p>
+      <strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal connection for the most complete scan.
+    </p>
+  </div>
+</div>
   <!-- Main Content -->
   <div class="content">
     <!-- (unchanged sections follow) -->
