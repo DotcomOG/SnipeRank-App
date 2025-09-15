@@ -1,602 +1,338 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.6.1 — COPY-ONLY text refresh; design/JS unchanged; URL placeholder = example.com -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnipeRank — AI-Powered SEO Intelligence Platform</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Visibility Analysis — SnipeRank</title>
   <style>
-    :root {
-      --max-width: 1200px;
-      --content-width: 760px;
-      --pad-v: 3vh;
-      --pad-h: 2rem;
-      --primary: #3182CE;
-      --primary-dark: #2563EB;
-      --accent: #E53E3E;
-      --text-dark: #000;
-      --text-medium: #4a5568;
-      --text-light: #718096;
-      --border: #e2e8f0;
-      --bg-light: #f7fafc;
+  /* 
+    SnipeRank Analyze Styles
+    Version: 2.0.0 (Sept 15, 2025)
+    Change log:
+      - Initial standalone analyze.html styling
+      - Includes score card, engine visibility, citations, tech checklist, recs
+      - Media query: 2-col layout above 900px
+  */
+
+    
+    :root{
+      --ink:#111; --muted:#6b7280; --primary:#2563eb; --accent:#ef4444; --ok:#10b981; --warn:#f59e0b; --bg:#ffffff; --card:#ffffff; --border:#e5e7eb;
+      --max:960px;
     }
-
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family: Helvetica, Arial, sans-serif; background:#fff; color:#000; line-height:1.6; }
-
-    /* Header */
-    header { padding: var(--pad-v) var(--pad-h) 0; max-width: var(--content-width); margin: 0 auto; }
-    h1.logo {
-      font-size: 4rem; font-weight: 700; margin: 0 0 .25em 0; line-height: 1; letter-spacing: -1px;
-      background: linear-gradient(135deg, #000 0%, #3182CE 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; display: inline-block;
-    }
-    h2.tagline { font-size: 1.5rem; font-weight: 400; color:#000; }
-    .powered-by { color:#666; font-size:.9rem; margin-top:.5rem; }
-    .powered-by a { color:#3182CE; text-decoration:none; font-weight:500; }
-
-    /* Hero */
-    .hero { max-width: var(--content-width); margin: 0 auto; padding: 2rem var(--pad-h) 3rem; }
-    .hero-description { font-size:1.1rem; color:var(--text-medium); line-height:1.75; margin-bottom:2rem; }
-    .hero-description p { margin:0; }
-
-    /* Analyze Form (highlighted & FIRST) */
-    .analyze-form {
-      background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 70%);
-      border: 2px solid rgba(49,130,206,.4);
-      border-radius: 14px;
-      padding: 1.25rem;
-      margin: 1.25rem 0 2.25rem;
-      box-shadow: 0 10px 28px rgba(49,130,206,.18), 0 2px 6px rgba(0,0,0,.04);
-    }
-    .url-input-wrapper { display:flex; gap:0.75rem; align-items:stretch; flex-wrap:wrap; }
-    .url-input {
-      flex:1; min-width:260px; font-size:1.1rem; padding:1rem 1.1rem; border:2px solid var(--border);
-      border-radius:10px; background:#fff; transition:border-color .2s, box-shadow .2s;
-    }
-    .url-input:focus {
-      outline:none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(49,130,206,.15);
-    }
-    .analyze-btn {
-      font-size:1.1rem; font-weight:700; padding:1rem 1.5rem; border:none; color:#fff; background:var(--primary);
-      border-radius:10px; cursor:pointer; transition:transform .15s ease, background .2s;
-      white-space:nowrap;
-    }
-    .analyze-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .error { color: var(--primary); font-size:.9rem; margin-top:.5rem; display:none; }
-    .error.show { display:block; }
-
-    /* Quick Summary */
-    .summary-box { background:var(--bg-light); border-radius:12px; padding:2rem; margin-bottom:3rem; }
-    .summary-box h3 { font-size:1.25rem; margin-bottom:1rem; color:var(--text-dark); }
-    .summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-bottom:1.5rem; }
-    .summary-item { display:flex; align-items:flex-start; gap:.75rem; }
-    .summary-icon { font-size:1.25rem; margin-top:.1rem; }
-    .summary-text { flex:1; }
-    .summary-text strong { display:block; font-size:.95rem; color:var(--text-dark); margin-bottom:.25rem; }
-    .summary-text span { font-size:.85rem; color:var(--text-medium); line-height:1.4; }
-
-    /* Quick links — single row, normal weight, smaller font, no clipping */
-    .quick-links {
-      display:grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .quick-links a {
-      text-align:center;
-      color:var(--primary);
-      text-decoration:none;
-      font-size:.78rem;          /* smaller */
-      font-weight:400;           /* normal (not bold) */
-      padding:.45rem .55rem;     /* a bit tighter to prevent clipping */
-      border:1px solid var(--primary);
-      border-radius:6px;
-      transition:all .2s;
-      white-space:nowrap;        /* keep each label on one line */
-      min-width:0;               /* allow grid item to shrink without overflow */
-    }
-    .quick-links a:hover { background:var(--primary); color:#fff; }
-
-    /* Content wrapper */
-    .content { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--pad-h); }
-
-    /* Sections */
-    .section { margin-bottom:4rem; }
-    .section h2 { font-size:2rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-dark); }
-    .section h3 { font-size:1.3rem; font-weight:600; margin:2rem 0 1rem; color:var(--text-dark); }
-    .section p { font-size:1.05rem; line-height:1.8; color:var(--text-medium); margin-bottom:1.5rem; }
-    .section ul { margin:1.5rem 0; padding-left:2rem; }
-    .section li { margin-bottom:.75rem; color:var(--text-medium); line-height:1.7; }
-
-    /* Feature Grid */
-    .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin:2rem 0; }
-    .feature { padding:1.5rem; border-left:3px solid var(--primary); background:var(--bg-light); border-radius:0 8px 8px 0; }
-    .feature h4 { font-size:1.1rem; color:var(--text-dark); margin-bottom:.5rem; }
-    .feature p { font-size:.95rem; color:var(--text-medium); line-height:1.6; margin:0; }
-
-    /* Tech Grid */
-    .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:2rem 0; }
-    .tech-card { background:var(--bg-light); border-radius:10px; padding:1.5rem; border:1px solid var(--border); }
-    .tech-card h4 { font-size:1.1rem; color:var(--text-dark); margin-bottom:.75rem; }
-    .tech-card p { font-size:.9rem; color:var(--text-medium); line-height:1.6; margin-bottom:.75rem; }
-    .tech-list { font-size:.85rem; color:var(--text-light); }
-
-    /* Results */
-    .results { background:var(--bg-light); border-radius:12px; padding:2rem; margin:3rem 0; }
-    .results h2 { font-size:1.5rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-dark); }
-    .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-top:1.5rem; }
-    .stat { text-align:center; }
-    .stat-number { font-size:2.5rem; font-weight:700; color:var(--primary); line-height:1; margin-bottom:.5rem; }
-    .stat-label { font-size:.95rem; color:var(--text-medium); text-transform:uppercase; letter-spacing:.5px; }
-
-    /* Pricing */
-    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:2rem 0 3rem; }
-    .pricing-card { background:#fff; border:2px solid var(--border); border-radius:12px; padding:2rem; position:relative; text-align:center; transition:all .3s ease; }
-    .pricing-card:hover { border-color:var(--primary); transform:translateY(-4px); box-shadow:0 8px 24px rgba(49,130,206,.15); }
-    .pricing-card.featured { border-color:var(--primary); background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); }
-    .pricing-card .badge { position:absolute; top:-12px; right:20px; background:linear-gradient(135deg,var(--primary) 0%,#8B5CF6 100%); color:#fff; padding:4px 12px; border-radius:12px; font-size:.75rem; font-weight:600; }
-    .pricing-card h3 { font-size:1.5rem; margin-bottom:.25rem; color:var(--text-dark); }
-    .pricing-subtitle { font-size:.75rem; color:#718096; margin:0 0 .5rem 0; font-weight:400; }
-    .price { font-size:2.5rem; font-weight:700; color:var(--primary); margin:.5rem 0; }
-    .price-desc { color:var(--text-medium); font-size:.9rem; margin-bottom:1.5rem; }
-    .feature-list { list-style:none; padding:0; margin:0 0 2rem 0; text-align:left; }
-    .feature-list li { padding:.5rem 0; color:var(--text-medium); font-size:.95rem; border-bottom:1px solid var(--border); }
-    .feature-list li:last-child { border-bottom:none; }
-    .btn-pricing { display:inline-block; background:var(--primary); color:#fff; padding:.75rem 2rem; border-radius:8px; text-decoration:none; font-weight:600; transition:all .2s; }
-    .btn-pricing:hover { background:var(--primary-dark); transform:translateY(-2px); }
-
-    /* Early Bird */
-    .early-bird-section {
-      background:linear-gradient(135deg, rgba(49,130,206,.1) 0%, rgba(229,62,62,.1) 100%);
-      border-radius:12px; padding:2rem; text-align:center; margin-top:3rem;
-    }
-    .early-bird-section h3 { font-size:1.5rem; margin-bottom:.5rem; }
-    .newsletter-form { display:flex; gap:1rem; max-width:500px; margin:1.5rem auto; flex-wrap:wrap; justify-content:center; }
-    .newsletter-form input { flex:1; min-width:250px; padding:.75rem 1rem; border:2px solid var(--border); border-radius:8px; font-size:1rem; }
-    .newsletter-form button { padding:.75rem 2rem; background:var(--accent); color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:all .2s; }
-    .newsletter-form button:hover { background:#C53030; transform:translateY(-2px); }
-    .disclaimer { font-size:.85rem; color:var(--text-light); margin-top:1rem; }
-
-    /* Beta Notice */
-    .beta-notice { background:linear-gradient(135deg,#667eea 0%, #764ba2 100%); color:#fff; border-radius:12px; padding:2rem; margin:2rem 0; }
-    .beta-notice h3 { font-size:1.3rem; margin-bottom:1rem; }
-    .beta-notice p { font-size:.95rem; line-height:1.6; opacity:.95; margin-bottom:.75rem; }
-    .beta-notice p:last-child { margin-bottom:0; }
-
-    /* Footer */
-    footer { text-align:center; padding:1rem var(--pad-h); margin-top:3rem; border-top:1px solid var(--border); background:var(--bg-light); }
-    .footer-content { max-width:var(--max-width); margin:0 auto; text-align:center; color:var(--text-light); font-size:.7rem; }
-    .footer-content p { margin:.15rem 0; }
-
-    /* Responsive tweaks */
-    @media (max-width:900px) {
-      .tech-grid { grid-template-columns:1fr; }
-      .pricing-grid { grid-template-columns:1fr; }
-    }
-    @media (max-width:560px) {
-      .quick-links { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-      .quick-links a { flex:0 0 auto; }
-    }
-    @media (max-width:768px) {
-      header { padding:1.5rem 1rem 0; }
-      h1.logo { font-size:3rem; }
-      h2.tagline { font-size:1.1rem; }
-      .hero { padding:1.5rem 1rem; }
-      .url-input-wrapper { flex-direction:column; }
-      .url-input { min-width:100%; }
-      .analyze-btn { width:100%; }
-      .feature-grid { grid-template-columns:1fr; }
-      .section { padding:0 1rem; }
-      .beta-notice { padding:1.5rem 1rem; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    a{color:var(--primary);text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:20px}
+    header{padding:6px 0 10px;border-bottom:1px solid var(--border);margin-bottom:18px}
+    header .meta{font-size:12px;color:var(--muted)}
+    h1{font-size:22px;margin:6px 0}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .topgrid{display:grid;gap:12px;grid-template-columns:1fr}
+    .scoreCard{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}
+    .scoreBox{border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+    .score{font-size:28px;font-weight:800;color:var(--primary);line-height:1}
+    .rank{font-size:12px;color:var(--muted)}
+    .subgrid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .chip{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:999px;padding:4px 8px;margin:2px 4px 0 0}
+    .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 10px;font-weight:600;cursor:pointer}
+    button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .meterRow{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+    .meter{border:1px solid var(--border);border-radius:10px;padding:10px}
+    .meter strong{display:block;font-size:12px;margin-bottom:4px}
+    .meter span{font-size:12px;color:var(--muted)}
+    .pill{display:inline-block;border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:12px;margin-right:6px}
+    .ok{background:#ecfdf5;border-color:#d1fae5;color:#065f46}
+    .bad{background:#fef2f2;border-color:#fee2e2;color:#991b1b}
+    .engines{display:grid;gap:10px;margin-top:8px}
+    .engCard{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+    .engCard .name{font-weight:700;font-size:13px}
+    .engCard .state{font-size:12px}
+    .cols{display:grid;gap:14px;grid-template-columns:1fr}
+    .list{padding-left:18px;margin:6px 0}
+    .list li{margin:4px 0}
+    .muted{color:var(--muted);font-size:12px}
+    footer{border-top:1px solid var(--border);margin-top:24px;padding:14px 0;color:var(--muted);font-size:12px;text-align:center}
+    @media(min-width:900px){.topgrid{grid-template-columns:1.2fr .8fr} .cols{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
-  <!-- Header -->
-  <header>
-    <h1 class="logo">SnipeRank</h1>
-    <h2 class="tagline">AI SEO Analysis Platform</h2>
-    <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="meta">Powered by <a href="https://quontora.com" target="_blank">quontora</a> &middot; <span id="apiVer"></span></div>
+      <h1>AI Visibility Analysis</h1>
+      <div class="muted">Analysis for: <span id="forUrl"></span></div>
+    </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <!-- URL Analyze Form (FIRST element in hero) -->
-    <form id="analyze-form" class="analyze-form" novalidate>
-      <div class="url-input-wrapper">
-        <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Analyze Website</button>
-      </div>
-      <div id="error-message" class="error" role="alert"></div>
-    </form>
-
-    <div class="hero-description" style="margin-top:-0.5rem;">
-      <p>
-        People are asking AI engines for answers — not scrolling pages of links. SnipeRank shows how visible and
-        understandable your site is to AI (ChatGPT, Gemini, Claude) with a clear 1–10 score and plain-English fixes
-        you can act on this week.
-      </p>
-    </div>
-
-    <!-- Quick Summary Box -->
-    <div class="summary-box">
-      <h3>🎯 What SnipeRank Does</h3>
-      <div class="summary-grid">
-        <div class="summary-item">
-          <span class="summary-icon">🤖</span>
-          <div class="summary-text">
-            <strong>AI Visibility Score</strong>
-            <span>Your 1–10 readiness for AI-driven search.</span>
-          </div>
+    <!-- TOP -->
+    <div class="topgrid">
+      <div class="card scoreCard">
+        <div class="scoreBox">
+          <div class="score" id="score">--/100</div>
+          <div class="rank" id="rank">Rank: —</div>
         </div>
-        <div class="summary-item">
-          <span class="summary-icon">📊</span>
-          <div class="summary-text">
-            <strong>Superpowers &amp; Opportunities</strong>
-            <span>See what’s working — and what’s holding you back.</span>
+        <div>
+          <div class="btns">
+            <button id="btnExplain">What goes into this score?</button>
+            <button id="btnCopy" class="primary">Copy Shareable Summary</button>
           </div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">⚡</span>
-          <div class="summary-text">
-            <strong>Fast, Actionable Fixes</strong>
-            <span>Prioritized next steps you can implement now.</span>
+          <div id="explain" class="muted" style="display:none;margin-top:8px">
+            Score blends: AI Engine Presence, Citation Quality, Answerability Signals, and Technical Readiness.
+            We weight semantic/answerability higher when AI engines reference your brand.
           </div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">🔍</span>
-          <div class="summary-text">
-            <strong>AI Engine Lens</strong>
-            <span>How ChatGPT, Gemini &amp; Claude may interpret your site.</span>
+          <div class="meterRow" style="margin-top:8px">
+            <div class="meter"><strong>AI Engine Presence</strong><span id="mPresence">—</span></div>
+            <div class="meter"><strong>Citation Quality</strong><span id="mCites">—</span></div>
+            <div class="meter"><strong>Answerability Signals</strong><span id="mAnswer">—</span></div>
+            <div class="meter"><strong>Technical Readiness</strong><span id="mTech">—</span></div>
           </div>
+          <div style="margin-top:8px" id="highlights" class="muted"></div>
         </div>
       </div>
 
-      <!-- Four nav buttons -->
-      <div class="quick-links">
-        <a href="#how-it-works">Detailed Overview</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#whitepaper">Technical Whitepaper</a>
-        <a href="#technology">Architecture &amp; Stack</a>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">Engines</div>
+        <div class="engines" id="engines"></div>
       </div>
     </div>
 
-    <!-- Beta Notice -->
-    <div class="beta-notice">
-      <h3>🚀 Beta Release — You’re Early</h3>
-      <p>
-        You’re seeing the next evolution of SEO: AI SEO and AI Optimization (AO). We’re refining scoring and adding
-        features weekly based on real feedback from early users like you.
-      </p>
-      <p>
-        <strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal
-        connection for the most complete scan.
-      </p>
+    <!-- BOTTOM COLUMNS -->
+    <div class="cols" style="margin-top:12px">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">🔗 Citation Sources</div>
+        <ul class="list" id="citList"></ul>
+        <div id="citEmpty" class="muted" style="display:none">No external citations detected.</div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">📊 Technical Analysis</div>
+        <ul class="list" id="techList"></ul>
+      </div>
     </div>
+
+    <div class="card" style="margin-top:12px">
+      <div style="font-weight:700;margin-bottom:8px">🧾 Recommendations</div>
+      <ul class="list" id="recs"></ul>
+    </div>
+
+    <footer>© <span id="y"></span> SnipeRank • AI SEO</footer>
   </div>
 
-  <!-- Main Content -->
-  <div class="content">
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="section">
-      <h2>How SnipeRank Works</h2>
-      <p>
-        Traditional SEO was built for keyword-matching search. Today’s AI engines evaluate entities, context, and trust.
-        SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO), and where to improve your
-        machine-readability and credibility signals (AI Optimization).
-      </p>
+<script>
+(function(){
+  // ---------- Utilities ----------
+  const $ = (id)=>document.getElementById(id);
+  const urlParams = new URLSearchParams(location.search);
+  const inputUrl = (urlParams.get('url') || '').trim();
+  $('forUrl').textContent = inputUrl || '—';
+  $('y').textContent = new Date().getFullYear();
+  $('btnExplain').onclick = () => {
+    const el = $('explain'); el.style.display = (el.style.display==='none'?'block':'none');
+  };
+  $('btnCopy').onclick = copySummary;
 
-      <h3>The SnipeRank Process</h3>
-      <div class="feature-grid">
-        <div class="feature">
-          <h4>1. Intelligent Crawling</h4>
-          <p>We navigate like a human, respect robots.txt and rate limits, and map your structure and content hierarchy.</p>
-        </div>
-        <div class="feature">
-          <h4>2. Content Extraction</h4>
-          <p>We identify topics, entities, and relationships so AI can grasp who you are and what you offer.</p>
-        </div>
-        <div class="feature">
-          <h4>3. AI Perception Modeling</h4>
-          <p>We simulate how AI engines interpret your pages to assess semantic clarity and topical authority.</p>
-        </div>
-        <div class="feature">
-          <h4>4. Technical Analysis</h4>
-          <p>We check Core Web Vitals, mobile readiness, accessibility, and technical SEO that affect AI crawlability.</p>
-        </div>
-        <div class="feature">
-          <h4>5. Competitive Intelligence</h4>
-          <p>We benchmark against leaders to reveal gaps and quick wins in content and structure.</p>
-        </div>
-        <div class="feature">
-          <h4>6. Expert Analysis &amp; Consultation</h4>
-          <p>You receive a clear report with prioritized fixes — plus a free consult to plan the fastest path to impact.</p>
-        </div>
-      </div>
+  // If no URL passed, bounce back to home.
+  if(!inputUrl){ location.replace('./'); return; }
 
-      <h3>Key Differentiators</h3>
-      <ul>
-        <li><strong>AI-First:</strong> Built to reflect how ChatGPT, Gemini, and Claude parse and rank information.</li>
-        <li><strong>Semantic Understanding:</strong> Beyond keywords — entities, intent, and context that AI trusts.</li>
-        <li><strong>Explainable Scoring:</strong> A simple 1–10 score with strengths, issues, and next steps.</li>
-        <li><strong>Holistic Signals:</strong> Technical SEO, content quality, and credibility in one pass.</li>
-        <li><strong>Future-Ready:</strong> Designed for assistants, voice, and multimodal search experiences.</li>
-      </ul>
-    </section>
+  // Try common API paths. Keep analyze.html (not test.html).
+  const API_PATHS = [
+    '/api/friendly',
+    '/api/visibility',
+    '/api/report',
+    '/api/v2/friendly',
+    '/api/v1/friendly'
+  ];
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="section">
-      <h2>Pricing</h2>
-      <p style="text-align:center; color: var(--text-medium); margin-bottom:2rem;">
-        <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
-        Join now to lock in early-bird discounts when paid plans launch.
-      </p>
+  const CONTROLLER = new AbortController();
+  const TIMEOUT_MS = 18000;
 
-      <div class="pricing-grid">
-        <!-- Free Plan -->
-        <div class="pricing-card">
-          <h3>Free</h3>
-          <p class="pricing-subtitle">Launch Beta</p>
-          <p class="price">$0</p>
-          <p class="price-desc">Unlimited during launch</p>
-          <ul class="feature-list">
-            <li>✓ Core SnipeRank score</li>
-            <li>✓ Key insights &amp; opportunities</li>
-            <li>✓ Shareable summary</li>
-            <li>✓ Single page analysis</li>
-            <li>✓ Limited support</li>
-          </ul>
-          <a href="/analyze.html" class="btn-pricing">Try Free Now</a>
-        </div>
+  function withTimeout(promise, ms=TIMEOUT_MS){
+    const t = setTimeout(()=>CONTROLLER.abort(), ms);
+    return promise.finally(()=>clearTimeout(t));
+  }
 
-        <!-- Starter Plan -->
-        <div class="pricing-card featured">
-          <div class="badge">Coming Soon</div>
-          <h3>Starter</h3>
-          <p class="price">TBD</p>
-          <p class="price-desc">For small sites &amp; solo marketers</p>
-          <ul class="feature-list">
-            <li>✓ Full detailed reports</li>
-            <li>✓ Up to 50 pages crawled</li>
-            <li>✓ AI visibility insights</li>
-            <li>✓ Step-by-step fixes</li>
-            <li>✓ Email support</li>
-          </ul>
-          <a href="#newsletter" class="btn-pricing">Get Early Access</a>
-        </div>
+  function tryEndpoints(paths){
+    return paths.reduce((chain, path)=> {
+      return chain.catch(()=> fetch(path + '?url=' + encodeURIComponent(inputUrl) + '&liveOk=true', {signal: CONTROLLER.signal})
+        .then(r=> r.ok ? r.json() : Promise.reject(new Error('HTTP '+r.status)))
+      );
+    }, Promise.reject());
+  }
 
-        <!-- Pro Plan -->
-        <div class="pricing-card">
-          <h3>Pro</h3>
-          <p class="pricing-subtitle">Agencies</p>
-          <p class="price">TBD</p>
-          <p class="price-desc">For agencies &amp; consultants</p>
-          <ul class="feature-list">
-            <li>✓ Up to 300 pages crawled</li>
-            <li>✓ Multiple projects</li>
-            <li>✓ White-label reports</li>
-            <li>✓ API access</li>
-            <li>✓ Priority support</li>
-          </ul>
-          <a href="#newsletter" class="btn-pricing">Join Waitlist</a>
-        </div>
-      </div>
-
-      <!-- Early Bird Signup -->
-      <div class="early-bird-section" id="newsletter">
-        <h3>🚀 Get Early-Bird Pricing</h3>
-        <p>Join the list for founding-member discounts when paid plans launch.</p>
-        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
-          <input type="email" placeholder="you@company.com" required>
-          <button type="submit">Notify Me</button>
-        </form>
-        <p class="disclaimer">We’ll only email about SnipeRank updates. Unsubscribe anytime.</p>
-      </div>
-    </section>
-
-    <!-- Whitepaper Section -->
-    <section id="whitepaper" class="section">
-      <h2>Technical Whitepaper</h2>
-
-      <h3>Executive Summary</h3>
-      <p>
-        SnipeRank moves beyond keyword-centric SEO to AI-aware analysis. We model how modern AI systems interpret
-        entities, context, and authority — and translate that into an explainable score with actionable recommendations.
-      </p>
-
-      <h3>The Challenge: SEO in the Age of AI</h3>
-      <p>
-        Search is becoming answers. AI engines use transformer models (e.g., BERT-family, GPT-class) to understand content,
-        not just match keywords. This requires evaluating semantic clarity, entity coverage, and credibility — the core of AI SEO.
-      </p>
-
-      <h3>Our Solution: Multi-Modal AI Analysis</h3>
-      <p>
-        SnipeRank uses an ensemble to assess readiness for AI-driven discovery:
-      </p>
-      <ul>
-        <li><strong>Semantic Embeddings:</strong> Measure topical coherence and intent alignment.</li>
-        <li><strong>Entity Recognition &amp; Knowledge Graphs:</strong> Map who/what/where so AI can recommend you correctly.</li>
-        <li><strong>Transformer-Based Scoring:</strong> Estimate perceived quality and authority from an AI lens.</li>
-        <li><strong>Behavioral Simulation:</strong> Highlight UX patterns that influence inclusion in answers.</li>
-      </ul>
-
-      <h3>Technical Architecture</h3>
-      <p>Our platform uses a microservices design for scale and reliability:</p>
-      <div class="tech-grid">
-        <div class="tech-card">
-          <h4>🕷️ Distributed Crawling Layer</h4>
-          <p>Kubernetes-orchestrated crawler pods with intelligent rate limiting and retries.</p>
-          <div class="tech-list">Technologies: Go, Kubernetes, Redis, Kafka</div>
-        </div>
-        <div class="tech-card">
-          <h4>🧠 AI Processing Pipeline</h4>
-          <p>GPU-accelerated inference for transformer-class models.</p>
-          <div class="tech-list">Technologies: Python, PyTorch, CUDA, TensorRT</div>
-        </div>
-        <div class="tech-card">
-          <h4>💾 Data Storage &amp; Processing</h4>
-          <p>Distributed storage with real-time stream processing.</p>
-          <div class="tech-list">Technologies: Apache Spark, Cassandra, PostgreSQL, S3</div>
-        </div>
-      </div>
-
-      <h3>Scoring Methodology</h3>
-      <p>Our proprietary SnipeRank Score blends:</p>
-      <ul>
-        <li>Semantic Coherence (topics &amp; intent)</li>
-        <li>Technical Excellence (speed, crawlability)</li>
-        <li>Content Authority (expertise &amp; trust)</li>
-        <li>User Experience (accessibility &amp; clarity)</li>
-        <li>AI Readability (entities, schema, structure)</li>
-      </ul>
-
-      <h3>Privacy &amp; Security</h3>
-      <p>
-        We don’t store sensitive data. Analysis is ephemeral; results are encrypted in transit and at rest.
-      </p>
-    </section>
-
-    <!-- Technology Stack Section -->
-    <section id="technology" class="section">
-      <h2>Technology Stack &amp; Implementation</h2>
-      <p>
-        SnipeRank combines distributed systems, NLP, and web tech to deliver fast, reliable insights for teams that
-        don’t have an SEO department — with outputs designed for marketers and comms leaders.
-      </p>
-
-      <h3>Core Technologies</h3>
-      <div class="tech-grid">
-        <div class="tech-card">
-          <h4>🔧 Backend Infrastructure</h4>
-          <p>High-performance, distributed backend built for reliability and scale.</p>
-          <div class="tech-list">
-            <strong>Languages:</strong> Go, Python, Rust<br>
-            <strong>Frameworks:</strong> FastAPI, Gin, Actix<br>
-            <strong>Infrastructure:</strong> Docker, Kubernetes, Terraform
-          </div>
-        </div>
-
-        <div class="tech-card">
-          <h4>🤖 Machine Learning Stack</h4>
-          <p>Real-time inference and batch evaluation for semantic and entity analysis.</p>
-          <div class="tech-list">
-            <strong>Frameworks:</strong> PyTorch, Transformers, spaCy<br>
-            <strong>Models:</strong> BERT, RoBERTa, custom transformers<br>
-            <strong>Optimization:</strong> ONNX, TensorRT, quantization
-          </div>
-        </div>
-
-        <div class="tech-card">
-          <h4>📊 Data Processing</h4>
-          <p>Stream and batch pipelines for scalable crawling and scoring.</p>
-          <div class="tech-list">
-            <strong>Streaming:</strong> Apache Kafka, Redis Streams<br>
-            <strong>Batch:</strong> Apache Spark, Dask<br>
-            <strong>Storage:</strong> PostgreSQL, Cassandra, S3
-          </div>
-        </div>
-
-        <div class="tech-card">
-          <h4>🌐 Frontend &amp; Visualization</h4>
-          <p>Responsive interfaces and shareable summaries for rapid stakeholder buy-in.</p>
-          <div class="tech-list">
-            <strong>Framework:</strong> React, Next.js<br>
-            <strong>Visualization:</strong> D3.js, Chart.js<br>
-            <strong>Styling:</strong> Tailwind CSS, Framer Motion
-          </div>
-        </div>
-
-        <div class="tech-card">
-          <h4>🔒 Security &amp; Monitoring</h4>
-          <p>Enterprise-grade security and observability.</p>
-          <div class="tech-list">
-            <strong>Security:</strong> OAuth 2.0, JWT, Vault<br>
-            <strong>Monitoring:</strong> Prometheus, Grafana<br>
-            <strong>Logging:</strong> ELK Stack, Jaeger
-          </div>
-        </div>
-
-        <div class="tech-card">
-          <h4>☁️ Cloud &amp; DevOps</h4>
-          <p>Automated CI/CD and multi-cloud deployment.</p>
-          <div class="tech-list">
-            <strong>Providers:</strong> AWS, GCP, Cloudflare<br>
-            <strong>CI/CD:</strong> GitHub Actions, ArgoCD<br>
-            <strong>IaC:</strong> Terraform, Helm Charts
-          </div>
-        </div>
-      </div>
-
-      <h3>Engineering Achievements</h3>
-      <ul>
-        <li><strong>Sub-second inference:</strong> Optimized models for fast feedback.</li>
-        <li><strong>Horizontal scalability:</strong> Auto-scales to handle demand spikes.</li>
-        <li><strong>High uptime:</strong> Redundant systems and failover.</li>
-        <li><strong>Real-time processing:</strong> Stream architecture for live analysis.</li>
-        <li><strong>Global delivery:</strong> Edge acceleration for low-latency results.</li>
-      </ul>
-    </section>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <p>&copy; 2025 SnipeRank. All rights reserved. Last updated <span id="update-date"></span>.</p>
-      <p>A product of <a href="https://quontora.com" target="_blank" style="color: var(--primary); text-decoration: none;">Quontora</a></p>
-    </div>
-  </footer>
-
-  <script>
-    // Set dynamic date in footer
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const now = new Date();
-    document.getElementById('update-date').textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
-
-    function isValidURL(input) {
-      const pattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
-      return pattern.test(input);
+  function scoreTo100(data){
+    // Accept 0–100 or 0–10 input
+    if(typeof data.score === 'number'){
+      return data.score <= 10 ? Math.round(data.score*10) : Math.round(data.score);
     }
+    if(typeof data.score_10 === 'number') return Math.round(data.score_10*10);
+    if(typeof data.score_100 === 'number') return Math.round(data.score_100);
+    return null;
+  }
 
-    // Analyze form handler
-    const analyzeForm = document.getElementById("analyze-form");
-    if (analyzeForm) {
-      analyzeForm.addEventListener("submit", function(e) {
-        e.preventDefault();
-        const urlInput = document.getElementById("url");
-        let url = (urlInput.value || "").trim();
-        const errorDiv = document.getElementById("error-message");
-        errorDiv.classList.remove('show');
+  function pct(val, max){
+    if(val==null) return '—';
+    if(max) return `${val}/${max}`;
+    return `${val}`;
+  }
 
-        if (!isValidURL(url)) {
-          errorDiv.textContent = "Please enter a valid domain (e.g., example.com)";
-          errorDiv.classList.add('show');
-          return;
-        }
-        if (!/^https?:\/\//i.test(url)) {
-          url = "https://" + url;
-        }
-        window.location.href = "analyze.html?url=" + encodeURIComponent(url);
-      });
+  function hostFrom(u){
+    try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u.replace(/^https?:\/\//,'').replace(/\/.*/,''); }
+  }
+
+  function rankLabel(s){
+    if(s>=85) return 'Excellent Visibility ★★★★★';
+    if(s>=70) return 'High Visibility ★★★★☆';
+    if(s>=55) return 'Moderate Visibility ★★★☆☆';
+    if(s>=40) return 'Low Visibility ★★☆☆☆';
+    return 'Very Low Visibility ★☆☆☆☆';
+  }
+
+  function render(data){
+    const s = scoreTo100(data) ?? 0;
+    $('score').textContent = `${s}/100`;
+    $('rank').textContent  = 'Rank: ' + rankLabel(s);
+
+    // API version if provided
+    $('apiVer').textContent = data.api_version ? `API v${data.api_version}` : '';
+
+    // Components (fall back if fields are named differently)
+    const comp = data.components || {};
+    $('mPresence').textContent = pct(comp.ai_engine_presence?.value ?? data.ai_presence, comp.ai_engine_presence?.max);
+    $('mCites').textContent    = pct(comp.citation_quality?.value ?? data.citation_quality, comp.citation_quality?.max);
+    $('mAnswer').textContent   = pct(comp.answerability?.value ?? data.answerability, comp.answerability?.max);
+    $('mTech').textContent     = pct(comp.technical?.value ?? data.technical_readiness, comp.technical?.max);
+
+    // Highlights
+    const highs = [];
+    if(Array.isArray(data.engines)){
+      const found = data.engines.filter(e=>e.visible).map(e=>e.name);
+      const missing = data.engines.filter(e=>!e.visible).map(e=>e.name);
+      if(found.length) highs.push(`Mentioned by ${found.length} AI engine${found.length>1?'s':''}: ${found.join(', ')}`);
+      if(missing.length) highs.push(`Not referenced by: ${missing.join(', ')}`);
     }
+    if(typeof data.citations_found === 'number') highs.push(`${data.citations_found} citations found`);
+    $('highlights').textContent = highs.join(' • ');
 
-    // Newsletter form handler
-    function handleNewsletterSubmit(event) {
-      event.preventDefault();
-      alert("Thanks for joining our early-bird list! We'll notify you when paid plans launch.");
-      event.target.reset();
-    }
-
-    // Smooth scrolling
-    document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+    // Engines
+    const engines = normalizeEngines(data);
+    const engWrap = $('engines'); engWrap.innerHTML='';
+    engines.forEach(e=>{
+      const div = document.createElement('div');
+      div.className='engCard';
+      div.innerHTML = `
+        <div><span class="name">${e.label}</span></div>
+        <div class="state ${e.visible?'ok':'bad'} pill">${e.visible?('✓ Visible'):('✗ Not Found')}</div>
+      `;
+      engWrap.appendChild(div);
     });
-  </script>
+
+    // Citations
+    const citWrap = $('citList'); citWrap.innerHTML='';
+    const cites = uniqueCitations(data).slice(0,12);
+    if(cites.length===0){ $('citEmpty').style.display='block'; }
+    cites.forEach(c=>{
+      const li=document.createElement('li'); li.textContent=c; citWrap.appendChild(li);
+    });
+
+    // Technical checklist
+    const tech = normalizeTech(data);
+    const tUL = $('techList'); tUL.innerHTML='';
+    tech.forEach(t=>{
+      const li=document.createElement('li'); li.innerHTML = (t.ok?'✓ ':'✗ ') + t.text;
+      tUL.appendChild(li);
+    });
+
+    // Recommendations (data-driven where possible)
+    const recs = buildRecs({engines, citesCount:cites.length, tech});
+    const rUL = $('recs'); rUL.innerHTML='';
+    recs.forEach(r=>{ const li=document.createElement('li'); li.textContent=r; rUL.appendChild(li); });
+  }
+
+  function normalizeEngines(data){
+    // Support array [{name:'chatgpt', visible:true}, ...] OR booleans on root
+    const map = [
+      {key:'chatgpt', label:'CHATGPT'},
+      {key:'claude',  label:'CLAUDE'},
+      {key:'gemini',  label:'GEMINI'},
+      {key:'perplexity', label:'PERPLEXITY'}
+    ];
+    if(Array.isArray(data.engines)){
+      return map.map(m=>{
+        const e = data.engines.find(x=> (x.key||x.name||'').toLowerCase()===m.key);
+        return {label:m.label, visible:!!(e && (e.visible||e.status==='visible'||e.found))};
+      });
+    }
+    return map.map(m=>({label:m.label, visible: !!(data[m.key]||data[m.key+'_visible'])}));
+  }
+
+  function uniqueCitations(data){
+    const arr = [];
+    if(Array.isArray(data.citations)){
+      data.citations.forEach(c=>{
+        if(typeof c==='string'){ arr.push(hostFrom(c)); }
+        else if(c && (c.url||c.domain)){ arr.push(hostFrom(c.url||c.domain)); }
+      });
+    }
+    // Fallback: maybe `sources` or `links`
+    if(arr.length===0 && Array.isArray(data.sources)){ data.sources.forEach(s=>arr.push(hostFrom(s))); }
+    return Array.from(new Set(arr)).filter(Boolean);
+  }
+
+  function normalizeTech(data){
+    const checks = [];
+    const t = data.technical || data.technical_analysis || {};
+    const flags = {
+      indexable: t.indexable ?? data.indexable,
+      canonicals: t.canonicals ?? t.canonical_present ?? data.canonical_present,
+      headings: t.headings ?? t.title_h1_ok ?? data.title_h1_ok,
+      performance: t.performance_ok ?? t.performance ?? data.performance_ok
+    };
+    checks.push({ok:!!flags.indexable,  text:'Site is indexable'});
+    checks.push({ok:!!flags.canonicals, text:'Canonical URLs present'});
+    checks.push({ok:!!flags.headings,   text:'Proper title and H1 structure'});
+    checks.push({ok:!!flags.performance,text:'Performance acceptable'});
+    return checks;
+  }
+
+  function buildRecs({engines, citesCount, tech}){
+    const recs=[];
+    const visibleCount = engines.filter(e=>e.visible).length;
+    if(visibleCount<engines.length) recs.push('Expand presence across more AI engines');
+    if(citesCount<5) recs.push('Build more high-authority citations');
+    if(!tech.some(t=>/schema|faq/i.test(t.text))) recs.push('Implement FAQ schema markup');
+    if(!tech.every(t=>t.ok)) recs.push('Address technical items that affect crawlability and clarity');
+    recs.push('Schedule a consultation for a personalized AI optimization plan');
+    return recs;
+  }
+
+  function copySummary(){
+    const txt = [
+      `AI Visibility for ${inputUrl}`,
+      $('score').textContent + ' — ' + $('rank').textContent.replace('Rank: ',''),
+      'Presence: ' + $('mPresence').textContent,
+      'Citations: ' + $('mCites').textContent,
+      'Answerability: ' + $('mAnswer').textContent,
+      'Technical: ' + $('mTech').textContent
+    ].join('\n');
+    navigator.clipboard.writeText(txt).then(()=> {
+      $('btnCopy').textContent='Copied!';
+      setTimeout(()=>{ $('btnCopy').textContent='Copy Shareable Summary'; },1200);
+    });
+  }
+
+  // Fetch & render
+  withTimeout( tryEndpoints(API_PATHS) )
+    .then(render)
+    .catch(()=> {
+      $('score').textContent = '--/100';
+      $('rank').textContent  = 'Rank: Unable to fetch';
+      $('highlights').textContent = 'Could not load report. Check API path or CORS.';
+      $('engines').innerHTML = '<div class="muted">No engine data</div>';
+      $('citEmpty').style.display='block';
+      $('techList').innerHTML = '<li>—</li>';
+      $('recs').innerHTML = '<li>Verify backend endpoint at /api/friendly (or adjust API_PATHS in analyze.html)</li>';
+    });
+})();
+</script>
 </body>
 </html>
