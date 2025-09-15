@@ -267,73 +267,76 @@
       });
       ul.replaceWith(box);
     }
-    
-    function renderScoreCard(scoreData, engines){
-      // Update with AI visibility score
-      const total = scoreData.rawScore || scoreData;
-      document.getElementById("scoreNumber").textContent = `${total}/100`;
-      document.getElementById("scoreBand").textContent =
-        total >= 70 ? "Rank: Highly Visible ★★★★☆" : 
-        total >= 55 ? "Rank: Partially Visible ★★★☆☆" : 
-        total >= 40 ? "Rank: Needs Work ★★☆☆☆" : 
-        "Rank: Low Visibility ★☆☆☆☆";
-      
-      const grid = document.getElementById("pillarsGrid"); 
-      grid.innerHTML = "";
-      
-      // Check if we have AI visibility data
-      if (scoreData.breakdown) {
-        // New AI visibility pillars
-        [
-          ["AI Engine Presence", scoreData.breakdown.presence, 55],
-          ["Citation Quality", scoreData.breakdown.citations, 20],
-          ["Answerability Signals", scoreData.breakdown.answerability, 15],
-          ["Technical Readiness", scoreData.breakdown.technical, 10]
-        ].forEach(([label, val, max]) => {
-          const d = document.createElement("div"); 
-          d.className = "pillar"; 
-          d.innerHTML = `<span class="label">${label}</span><span class="badge">${Math.round(val)}/${max}</span>`; 
-          grid.appendChild(d);
-        });
-        
-        // Display engine badges if available
-        if (engines) {
-          const engineStatus = document.getElementById("engineStatus");
-          engineStatus.innerHTML = "";
-          engines.forEach(engine => {
-            const badge = document.createElement("span");
-            badge.className = `engine-badge ${engine.mentioned ? 'engine-mentioned' : 'engine-not-mentioned'}`;
-            badge.textContent = engine.engine.toUpperCase();
-            engineStatus.appendChild(badge);
-          });
-        }
-        
-        // Generate highlights based on AI visibility
-        const highlights = [];
-        if (scoreData.insights) {
-          if (scoreData.insights.mentionedEngines === 0) {
-            highlights.push("⚠️ Not mentioned by any AI engines");
-          } else {
-            highlights.push(`✓ Mentioned by ${scoreData.insights.mentionedEngines} AI engine(s)`);
-          }
-          highlights.push(`${scoreData.insights.totalCitations} citations found`);
-          if (scoreData.insights.cappedReason) {
-            highlights.push(scoreData.insights.cappedReason);
-          }
-        }
-        
-        if (highlights.length) {
-          const ul = document.getElementById("highlightsList"); 
-          ul.innerHTML = ""; 
-          highlights.forEach(h => {
-            const li = document.createElement("li"); 
-            li.textContent = h; 
-            ul.appendChild(li);
-          }); 
-          document.getElementById("highlightsBlock").hidden = false;
-        }
-      }
-    }
+
+<script>
+function renderScoreCard(scoreData, engines){
+  // Total score + band
+  const total = (typeof scoreData === 'number') ? scoreData : (scoreData.rawScore || 0);
+  document.getElementById("scoreNumber").textContent = `${total}/100`;
+  document.getElementById("scoreBand").textContent =
+    total >= 70 ? "Rank: Highly Visible ★★★★☆" :
+    total >= 55 ? "Rank: Partially Visible ★★★☆☆" :
+    total >= 40 ? "Rank: Needs Work ★★☆☆☆" :
+    "Rank: Low Visibility ★☆☆☆☆";
+
+  // Pillars
+  const grid = document.getElementById("pillarsGrid");
+  grid.innerHTML = "";
+  if (scoreData && scoreData.breakdown) {
+    [
+      ["AI Engine Presence", scoreData.breakdown.presence, 55],
+      ["Citation Quality",  scoreData.breakdown.citations, 20],
+      ["Answerability Signals", scoreData.breakdown.answerability, 15],
+      ["Technical Readiness", scoreData.breakdown.technical, 10]
+    ].forEach(([label, val, max]) => {
+      const d = document.createElement("div");
+      d.className = "pillar";
+      d.innerHTML = `<span class="label">${label}</span><span class="badge">${Math.round(val || 0)}/${max}</span>`;
+      grid.appendChild(d);
+    });
+  }
+
+  // Engine badges
+  const engineStatus = document.getElementById("engineStatus");
+  engineStatus.innerHTML = "";
+  let mentionedCount = 0;
+  if (Array.isArray(engines) && engines.length) {
+    engines.forEach(engine => {
+      const badge = document.createElement("span");
+      const on = !!engine.mentioned;
+      if (on) mentionedCount += 1;
+      badge.className = `engine-badge ${on ? 'engine-mentioned' : 'engine-not-mentioned'}`;
+      badge.textContent = (engine.engine || "").toUpperCase();
+      engineStatus.appendChild(badge);
+    });
+  }
+
+  // Highlights — always show at least 2-3 lines
+  const hl = [];
+  const insights = scoreData && scoreData.insights ? scoreData.insights : {};
+  const totalCitations = (insights.totalCitations != null)
+    ? insights.totalCitations
+    : (scoreData && scoreData.breakdown && typeof scoreData.breakdown.citations === 'number'
+        ? Math.round(scoreData.breakdown.citations) // heuristic proxy
+        : 0);
+
+  const capReason = insights.cappedReason ||
+    (mentionedCount === 0 ? "Score capped: no AI engines currently reference your site." : "");
+
+  if (mentionedCount > 0) {
+    hl.push(`✓ Mentioned by ${mentionedCount} AI engine${mentionedCount === 1 ? "" : "s"}`);
+  } else {
+    hl.push("⚠️ Not mentioned by any major AI engines yet");
+  }
+  hl.push(`${totalCitations} citations detected${totalCitations ? "" : " (expand external mentions)"}`);
+  if (capReason) hl.push(capReason);
+
+  const ul = document.getElementById("highlightsList");
+  ul.innerHTML = "";
+  hl.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  document.getElementById("highlightsBlock").hidden = hl.length === 0;
+}
+</script>
 
     // Get URL from query params
     const urlParams = new URLSearchParams(window.location.search);
