@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.7.0 — Layout updates per spec: lede above form; empty URL placeholder; quick-links 3x2 centered; pricing merged with use-cases; whitepaper & tech stack as accordions; beta box moved to bottom; contact link added. -->
+<!-- SnipeRank Index Page v24.8.0 — Lede w/ personality; Pricing = horizontal stacked rows; Contact section pops; keeps prior layout decisions -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -38,18 +38,25 @@
     /* Hero */
     .hero { max-width: var(--content-width); margin: 0 auto; padding: 2rem var(--pad-h) 3rem; }
 
-    /* Lede paragraph (moved above form) */
+    /* Lede paragraph (personality) */
     .hero-description {
-      font-size:1.25rem;            /* larger */
-      line-height:1.85;
-      color:#0f172a;                /* slightly darker for lede */
       margin: 0 0 1.25rem;
-      max-width: 52ch;              /* tighter column for easier scanning */
-      border-left: 4px solid rgba(49,130,206,.35);
-      padding-left: .85rem;
+      max-width: 60ch;
+    }
+    .hero-description .lede {
+      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+      line-height: 1.9;
+      color:#0b1220;
+      font-weight: 600;
+      letter-spacing:.1px;
+    }
+    .hero-description .lede em {
+      font-style: normal;
+      color: var(--primary);
+      font-weight: 800;
     }
 
-    /* Analyze Form (highlighted) */
+    /* Analyze Form */
     .analyze-form {
       background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 70%);
       border: 2px solid rgba(49,130,206,.4);
@@ -63,14 +70,10 @@
       flex:1; min-width:260px; font-size:1.1rem; padding:1rem 1.1rem; border:2px solid var(--border);
       border-radius:10px; background:#fff; transition:border-color .2s, box-shadow .2s;
     }
-    .url-input:focus {
-      outline:none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(49,130,206,.15);
-    }
+    .url-input:focus { outline:none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(49,130,206,.15); }
     .analyze-btn {
       font-size:1.1rem; font-weight:700; padding:1rem 1.5rem; border:none; color:#fff; background:var(--primary);
-      border-radius:10px; cursor:pointer; transition:transform .15s ease, background .2s;
-      white-space:nowrap;
+      border-radius:10px; cursor:pointer; transition:transform .15s ease, background .2s; white-space:nowrap;
     }
     .analyze-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .error { color: var(--primary); font-size:.9rem; margin-top:.5rem; display:none; }
@@ -86,35 +89,21 @@
     .summary-text strong { display:block; font-size:.95rem; color:var(--text-dark); margin-bottom:.25rem; }
     .summary-text span { font-size:.85rem; color:var(--text-medium); line-height:1.4; }
 
-    /* Quick links — centered 3x2 grid with spacers */
+    /* Quick links — centered 3x2 with spacers */
     .quick-links {
       display:grid;
-      grid-template-columns: repeat(3, minmax(0,1fr)); /* 3 columns */
+      grid-template-columns: repeat(3, minmax(0,1fr));
       gap: .6rem .5rem;
       margin-top: 1.5rem;
       justify-items: center;
     }
     .quick-links a, .quick-links .quick-spacer {
-      width:100%;
-      text-align:center;
-      color:var(--primary);
-      text-decoration:none;
-      font-size:.78rem;
-      font-weight:400;
-      padding:.45rem .55rem;
-      border:1px solid var(--primary);
-      border-radius:6px;
-      transition:all .2s;
-      white-space:nowrap;
-      min-width:0;
+      width:100%; text-align:center; color:var(--primary); text-decoration:none;
+      font-size:.78rem; font-weight:400; padding:.45rem .55rem; border:1px solid var(--primary);
+      border-radius:6px; transition:all .2s; white-space:nowrap; min-width:0;
     }
     .quick-links a:hover { background:var(--primary); color:#fff; }
-    .quick-links .quick-spacer {
-      border-color: transparent;
-      color: transparent;
-      pointer-events:none;
-      background: transparent;
-    }
+    .quick-links .quick-spacer { border-color: transparent; color: transparent; pointer-events:none; background: transparent; }
 
     /* Content wrapper */
     .content { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--pad-h); }
@@ -141,23 +130,32 @@
     .stat-number { font-size:2.5rem; font-weight:700; color:var(--primary); line-height:1; margin-bottom:.5rem; }
     .stat-label { font-size:.95rem; color:var(--text-medium); text-transform:uppercase; letter-spacing:.5px; }
 
-    /* Pricing (merged with "who needs what") */
-    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:2rem 0 3rem; }
-    .pricing-card { background:#fff; border:2px solid var(--border); border-radius:12px; padding:2rem; position:relative; text-align:left; transition:all .3s ease; }
-    .pricing-card:hover { border-color:var(--primary); transform:translateY(-4px); box-shadow:0 8px 24px rgba(49,130,206,.15); }
-    .pricing-card.featured { border-color:var(--primary); background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); }
-    .pricing-card .badge { position:absolute; top:-12px; right:20px; background:linear-gradient(135deg,var(--primary) 0%,#8B5CF6 100%); color:#fff; padding:4px 12px; border-radius:12px; font-size:.75rem; font-weight:600; }
-    .pricing-card h3 { font-size:1.5rem; margin-bottom:.25rem; color:var(--text-dark); }
-    .pricing-subtitle { font-size:.75rem; color:#718096; margin:0 0 .5rem 0; font-weight:400; }
-    .price { font-size:2.1rem; font-weight:700; color:var(--primary); margin:.35rem 0 .75rem; }
-    .price-desc { color:var(--text-medium); font-size:.9rem; margin-bottom:1rem; }
-    .feature-list { list-style:none; padding:0; margin:0 0 1.25rem 0; text-align:left; }
-    .feature-list li { padding:.45rem 0; color:var(--text-medium); font-size:.95rem; border-bottom:1px solid var(--border); }
+    /* Pricing — horizontal stacked rows */
+    .pricing-stack { display:flex; flex-direction:column; gap:1rem; margin:2rem 0 2.5rem; }
+    .plan-row {
+      display:flex; gap:1.25rem; align-items:stretch;
+      border:2px solid var(--border); border-radius:14px; background:#fff;
+      padding:1.1rem; transition:box-shadow .2s, border-color .2s;
+    }
+    .plan-row:hover { border-color:var(--primary); box-shadow:0 8px 24px rgba(49,130,206,.12); }
+    .plan-badge {
+      min-width:110px; border-right:1px dashed var(--border); padding-right:1rem; display:flex; flex-direction:column; justify-content:center; gap:.3rem;
+    }
+    .plan-badge h3 { margin:0; font-size:1.35rem; }
+    .plan-badge .price { font-size:1.4rem; font-weight:800; color:var(--primary); }
+    .plan-badge .subtitle { font-size:.8rem; color:#718096; }
+    .plan-body { flex:1; display:grid; grid-template-columns: 1.1fr .9fr; gap:1rem; }
+    .plan-col { background:var(--bg-light); border:1px dashed var(--border); border-radius:10px; padding:.85rem 1rem; }
+    .feature-list { list-style:none; padding:0; margin:0; }
+    .feature-list li { padding:.4rem 0; border-bottom:1px solid var(--border); color:var(--text-medium); font-size:.95rem; }
     .feature-list li:last-child { border-bottom:none; }
-    .use-case { background:var(--bg-light); border:1px dashed var(--border); border-radius:8px; padding:.9rem; font-size:.95rem; color:var(--text-medium); margin-top:.75rem; }
+    .use-case { font-size:.95rem; color:var(--text-medium); }
     .use-case strong { color:#1f2937; }
-    .btn-pricing { display:inline-block; background:var(--primary); color:#fff; padding:.7rem 1.25rem; border-radius:8px; text-decoration:none; font-weight:600; transition:all .2s; }
-    .btn-pricing:hover { background:var(--primary-dark); transform:translateY(-2px); }
+    .plan-cta { display:flex; align-items:center; gap:.6rem; }
+    .btn-pricing { display:inline-block; background:var(--primary); color:#fff; padding:.7rem 1.2rem; border-radius:10px; text-decoration:none; font-weight:700; }
+    .badge-pill { display:inline-block; padding:.25rem .55rem; border:1px solid var(--primary); color:var(--primary); border-radius:999px; font-size:.75rem; font-weight:700; }
+
+    .plan-row.featured { border-color:var(--primary); background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); }
 
     /* Early Bird */
     .early-bird-section {
@@ -171,7 +169,7 @@
     .newsletter-form button:hover { background:#C53030; transform:translateY(-2px); }
     .disclaimer { font-size:.85rem; color:var(--text-light); margin-top:1rem; }
 
-    /* Beta Notice — moved to bottom */
+    /* Beta Notice — bottom */
     .beta-notice { background:linear-gradient(135deg,#667eea 0%, #764ba2 100%); color:#fff; border-radius:12px; padding:2rem; margin:2rem 0; }
     .beta-notice h3 { font-size:1.3rem; margin-bottom:1rem; }
     .beta-notice p { font-size:.95rem; line-height:1.6; opacity:.95; margin-bottom:.75rem; }
@@ -189,6 +187,26 @@
     details.sr-accordion[open] > summary span.chev { transform:rotate(180deg); }
     details.sr-accordion .accordion-body { padding:0 1.1rem 1.1rem; }
 
+    /* Contact — POP */
+    .contact-pop {
+      background: radial-gradient(1200px 300px at 50% -20%, #e6f1ff 0%, #ffffff 55%), linear-gradient(135deg, #1a73e8 0%, #6a5cff 100%);
+      color:#0b1220;
+      border-radius:16px;
+      border:1px solid #d7e3ff;
+      padding: 1.4rem;
+      display:grid; gap:1rem; grid-template-columns: 1fr auto; align-items:center;
+      box-shadow:0 16px 48px rgba(26,115,232,.22);
+    }
+    .contact-pop h3 { margin:0; font-size:1.5rem; color:#0b1220 }
+    .contact-pop p { margin:.25rem 0 0; color:#1b2b55 }
+    .contact-actions { display:flex; gap:.6rem; align-items:center; }
+    .btn-primary {
+      display:inline-block; background:#111; color:#fff; border:none; border-radius:999px; padding:.85rem 1.25rem; font-weight:800; text-decoration:none;
+    }
+    .btn-secondary {
+      display:inline-block; background:#fff; color:#111; border:1px solid #111; border-radius:999px; padding:.75rem 1.1rem; font-weight:800; text-decoration:none;
+    }
+
     /* Footer */
     footer { text-align:center; padding:1rem var(--pad-h); margin-top:3rem; border-top:1px solid var(--border); background:var(--bg-light); }
     .footer-content { max-width:var(--max-width); margin:0 auto; text-align:center; color:var(--text-light); font-size:.8rem; }
@@ -196,11 +214,16 @@
 
     /* Responsive tweaks */
     @media (max-width:900px) {
-      .tech-grid { grid-template-columns:1fr; }
-      .pricing-grid { grid-template-columns:1fr; }
+      .plan-body { grid-template-columns:1fr; }
+    }
+    @media (max-width:680px) {
+      .plan-row { flex-direction:column; }
+      .plan-badge { border-right:0; border-bottom:1px dashed var(--border); padding-bottom:.8rem; min-width:unset; }
+      .contact-pop { grid-template-columns: 1fr; text-align:center; }
+      .contact-actions { justify-content:center; flex-wrap:wrap; }
     }
     @media (max-width:560px) {
-      .quick-links { grid-template-columns: repeat(2, minmax(0,1fr)); } /* gracefully degrade on very small screens */
+      .quick-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width:768px) {
       header { padding:1.5rem 1rem 0; }
@@ -226,19 +249,18 @@
 
   <!-- Hero -->
   <div class="hero">
-    <!-- Lede moved ABOVE form; text unchanged -->
+    <!-- Lede with personality -->
     <div class="hero-description">
-      <p>
-        People are asking AI engines for answers — not scrolling pages of links. SnipeRank shows how visible and
-        understandable your site is to AI (ChatGPT, Gemini, Claude) with a clear 1–10 score and plain-English fixes
-        you can act on this week.
+      <p class="lede">
+        Search is turning into <em>answers</em>. Instead of scrolling ten blue links, people ask AI and move on.
+        SnipeRank shows if AI can actually understand, cite, and recommend your site — with a clean 1–10 score and
+        no-nonsense fixes you can ship this week.
       </p>
     </div>
 
-    <!-- URL Analyze Form -->
+    <!-- URL Analyze Form (placeholder intentionally blank) -->
     <form id="analyze-form" class="analyze-form" novalidate>
       <div class="url-input-wrapper">
-        <!-- placeholder intentionally blank per request -->
         <input id="url" type="text" class="url-input" placeholder="" aria-label="Website URL" />
         <button type="submit" class="analyze-btn">Analyze Website</button>
       </div>
@@ -340,74 +362,103 @@
       </ul>
     </section>
 
-    <!-- Pricing (merged with "who needs what") -->
+    <!-- Pricing (horizontal stacked rows + use-cases) -->
     <section id="pricing" class="section">
       <h2>Pricing</h2>
-      <p style="text-align:center; color: var(--text-medium); margin-bottom:2rem;">
+      <p style="text-align:center; color: var(--text-medium); margin-bottom:1.25rem;">
         <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
         Join now to lock in early-bird discounts when paid plans launch.
       </p>
 
-      <div class="pricing-grid">
-        <!-- Free Plan -->
-        <div class="pricing-card">
-          <h3>Free</h3>
-          <p class="pricing-subtitle">Launch Beta</p>
-          <p class="price">$0</p>
-          <p class="price-desc">Unlimited during launch</p>
-          <ul class="feature-list">
-            <li>✓ Core SnipeRank score</li>
-            <li>✓ Key insights &amp; opportunities</li>
-            <li>✓ Shareable summary</li>
-            <li>✓ Single page analysis</li>
-            <li>✓ Limited support</li>
-          </ul>
-          <div class="use-case">
-            <strong>Best for: Founder-led sites & solo projects.</strong><br>
-            Early-stage teams need a clear read on whether homepage and “about” content make sense to AI. The Free scan surfaces blockers — missing metadata, vague headlines, unclear entities — with fixes you can apply now.
+      <div class="pricing-stack">
+        <!-- Free -->
+        <article class="plan-row" aria-label="Free plan">
+          <div class="plan-badge">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <div class="subtitle">Launch Beta</div>
+            <div class="plan-cta" style="margin-top:.6rem">
+              <a href="/analyze.html" class="btn-pricing">Try Free Now</a>
+              <span class="badge-pill">Unlimited (launch)</span>
+            </div>
           </div>
-          <a href="/analyze.html" class="btn-pricing" style="margin-top:1rem">Try Free Now</a>
-        </div>
+          <div class="plan-body">
+            <div class="plan-col">
+              <ul class="feature-list">
+                <li>✓ Core SnipeRank score</li>
+                <li>✓ Key insights &amp; opportunities</li>
+                <li>✓ Shareable summary</li>
+                <li>✓ Single page analysis</li>
+                <li>✓ Limited support</li>
+              </ul>
+            </div>
+            <div class="plan-col">
+              <div class="use-case">
+                <strong>Best for: Founder-led sites & solo projects.</strong><br>
+                Early-stage teams need a clear read on whether homepage and “about” content make sense to AI. The Free scan surfaces blockers — missing metadata, vague headlines, unclear entities — with fixes you can apply now.
+              </div>
+            </div>
+          </div>
+        </article>
 
-        <!-- Studio Plan (previously "Starter") -->
-        <div class="pricing-card featured">
-          <div class="badge">Coming Soon</div>
-          <h3>Studio</h3>
-          <p class="price">TBD</p>
-          <p class="price-desc">For small sites &amp; growing brands</p>
-          <ul class="feature-list">
-            <li>✓ Full detailed reports</li>
-            <li>✓ Up to 50 pages crawled</li>
-            <li>✓ AI visibility insights</li>
-            <li>✓ Step-by-step fixes</li>
-            <li>✓ Email support</li>
-          </ul>
-          <div class="use-case">
-            <strong>Best for: Creative studios & growing brands.</strong><br>
-            Manage 10–50 pages (portfolio, services, blog)? Studio shows where messaging fragments, which entities need clarification, and which pages are strong candidates for AI-driven answers — turning scattered assets into a coherent signal AI can trust.
+        <!-- Studio (featured) -->
+        <article class="plan-row featured" aria-label="Studio plan">
+          <div class="plan-badge">
+            <h3>Studio</h3>
+            <div class="price">TBD</div>
+            <div class="subtitle">For small sites &amp; growing brands</div>
+            <div class="plan-cta" style="margin-top:.6rem">
+              <a href="#newsletter" class="btn-pricing">Get Early Access</a>
+              <span class="badge-pill">Coming Soon</span>
+            </div>
           </div>
-          <a href="#newsletter" class="btn-pricing" style="margin-top:1rem">Get Early Access</a>
-        </div>
+          <div class="plan-body">
+            <div class="plan-col">
+              <ul class="feature-list">
+                <li>✓ Full detailed reports</li>
+                <li>✓ Up to 50 pages crawled</li>
+                <li>✓ AI visibility insights</li>
+                <li>✓ Step-by-step fixes</li>
+                <li>✓ Email support</li>
+              </ul>
+            </div>
+            <div class="plan-col">
+              <div class="use-case">
+                <strong>Best for: Creative studios & growing brands.</strong><br>
+                Manage 10–50 pages (portfolio, services, blog)? Studio shows where messaging fragments, which entities need clarification, and which pages are strong candidates for AI-driven answers — turning scattered assets into a coherent signal AI can trust.
+              </div>
+            </div>
+          </div>
+        </article>
 
-        <!-- Enterprise Plan (previously "Pro") -->
-        <div class="pricing-card">
-          <h3>Enterprise</h3>
-          <p class="pricing-subtitle">Agencies &amp; Complex Sites</p>
-          <p class="price">TBD</p>
-          <p class="price-desc">For agencies &amp; consultants</p>
-          <ul class="feature-list">
-            <li>✓ Up to 300 pages crawled</li>
-            <li>✓ Multiple projects</li>
-            <li>✓ White-label reports</li>
-            <li>✓ API access</li>
-            <li>✓ Priority support</li>
-          </ul>
-          <div class="use-case">
-            <strong>Best for: Knowledge-heavy organizations.</strong><br>
-            Hundreds of pages (docs, policies, KBs)? Enterprise identifies content gaps at scale and exposes technical barriers that block AI visibility — critical if omission from AI answers equals invisibility in your market.
+        <!-- Enterprise -->
+        <article class="plan-row" aria-label="Enterprise plan">
+          <div class="plan-badge">
+            <h3>Enterprise</h3>
+            <div class="price">TBD</div>
+            <div class="subtitle">Agencies &amp; Complex Sites</div>
+            <div class="plan-cta" style="margin-top:.6rem">
+              <a href="#newsletter" class="btn-pricing">Join Waitlist</a>
+            </div>
           </div>
-          <a href="#newsletter" class="btn-pricing" style="margin-top:1rem">Join Waitlist</a>
-        </div>
+          <div class="plan-body">
+            <div class="plan-col">
+              <ul class="feature-list">
+                <li>✓ Up to 300 pages crawled</li>
+                <li>✓ Multiple projects</li>
+                <li>✓ White-label reports</li>
+                <li>✓ API access</li>
+                <li>✓ Priority support</li>
+              </ul>
+            </div>
+            <div class="plan-col">
+              <div class="use-case">
+                <strong>Best for: Knowledge-heavy organizations.</strong><br>
+                Hundreds of pages (docs, policies, KBs)? Enterprise identifies content gaps at scale and exposes technical barriers that block AI visibility — critical if omission from AI answers equals invisibility in your market.
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
       <!-- Early Bird Signup -->
@@ -554,7 +605,7 @@
       </details>
     </section>
 
-    <!-- Beta Notice moved to bottom -->
+    <!-- Beta Notice at bottom -->
     <div class="beta-notice">
       <h3>🚀 Beta Release — You’re Early</h3>
       <p>
@@ -567,10 +618,18 @@
       </p>
     </div>
 
-    <!-- Contact -->
+    <!-- Contact Us — POP -->
     <section class="section" id="contact">
-      <h2>Contact Us</h2>
-      <p>Questions, feedback, or partnership ideas? Email us at <a href="mailto:hi@quontora.com">hi@quontora.com</a>.</p>
+      <div class="contact-pop">
+        <div>
+          <h3>Have a tricky site or a big idea?</h3>
+          <p>We love weird edge cases, complex stacks, and ambitious goals. Let’s make your brand visible to AI.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-primary" href="mailto:hi@quontora.com?subject=SnipeRank%20Inquiry">Email hi@quontora.com</a>
+          <a class="btn-secondary" href="https://calendly.com/quontora" target="_blank" rel="noopener">Book a 30-min call</a>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -623,7 +682,7 @@
     }
 
     // Smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
