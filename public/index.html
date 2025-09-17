@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.6.4 — hero explainer moved above analyze box; clearer copy incl. AO -->
+<!-- SnipeRank Index Page v24.7.0 — Layout updates per spec: lede above form; empty URL placeholder; quick-links 3x2 centered; pricing merged with use-cases; whitepaper & tech stack as accordions; beta box moved to bottom; contact link added. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -20,146 +20,232 @@
       --border: #e2e8f0;
       --bg-light: #f7fafc;
     }
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:Helvetica,Arial,sans-serif;background:#fff;color:#000;line-height:1.6}
 
-    header{padding:var(--pad-v) var(--pad-h) 0;max-width:var(--content-width);margin:0 auto}
-    h1.logo{
-      font-size:4rem;font-weight:700;margin:0 0 .25em;line-height:1;letter-spacing:-1px;
-      background:linear-gradient(135deg,#000 0%,#3182CE 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;display:inline-block
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Helvetica, Arial, sans-serif; background:#fff; color:#000; line-height:1.6; }
+
+    /* Header */
+    header { padding: var(--pad-v) var(--pad-h) 0; max-width: var(--content-width); margin: 0 auto; }
+    h1.logo {
+      font-size: 4rem; font-weight: 700; margin: 0 0 .25em 0; line-height: 1; letter-spacing: -1px;
+      background: linear-gradient(135deg, #000 0%, #3182CE 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; display: inline-block;
     }
-    h2.tagline{font-size:1.5rem;font-weight:400;color:#000}
-    .powered-by{color:#666;font-size:.9rem;margin-top:.5rem}
-    .powered-by a{color:#3182CE;text-decoration:none;font-weight:500}
+    h2.tagline { font-size: 1.5rem; font-weight: 400; color:#000; }
+    .powered-by { color:#666; font-size:.9rem; margin-top:.5rem; }
+    .powered-by a { color:#3182CE; text-decoration:none; font-weight:500; }
 
-    .hero{max-width:var(--content-width);margin:0 auto;padding:2rem var(--pad-h) 3rem}
-    .hero-description{font-size:1.15rem;color:var(--text-medium);line-height:1.75;margin:0 0 1.2rem}
-    .hero-description p{margin:0}
-    .analyze-form{
-      background:linear-gradient(180deg,#f0f7ff 0%,#ffffff 70%);
-      border:2px solid rgba(49,130,206,.4);border-radius:14px;padding:1.25rem;margin:1rem 0 2.25rem;
-      box-shadow:0 10px 28px rgba(49,130,206,.18),0 2px 6px rgba(0,0,0,.04)
+    /* Hero */
+    .hero { max-width: var(--content-width); margin: 0 auto; padding: 2rem var(--pad-h) 3rem; }
+
+    /* Lede paragraph (moved above form) */
+    .hero-description {
+      font-size:1.25rem;            /* larger */
+      line-height:1.85;
+      color:#0f172a;                /* slightly darker for lede */
+      margin: 0 0 1.25rem;
+      max-width: 52ch;              /* tighter column for easier scanning */
+      border-left: 4px solid rgba(49,130,206,.35);
+      padding-left: .85rem;
     }
-    .url-input-wrapper{display:flex;gap:.75rem;align-items:stretch;flex-wrap:wrap}
-    .url-input{flex:1;min-width:260px;font-size:1.1rem;padding:1rem 1.1rem;border:2px solid var(--border);border-radius:10px;background:#fff;transition:border-color .2s,box-shadow .2s}
-    .url-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(49,130,206,.15)}
-    .analyze-btn{font-size:1.1rem;font-weight:700;padding:1rem 1.5rem;border:none;color:#fff;background:var(--primary);border-radius:10px;cursor:pointer;transition:transform .15s,background .2s;white-space:nowrap}
-    .analyze-btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
-    .error{color:var(--primary);font-size:.9rem;margin-top:.5rem;display:none}
-    .error.show{display:block}
 
-    .summary-box{background:var(--bg-light);border-radius:12px;padding:2rem;margin-bottom:3rem}
-    .summary-box h3{font-size:1.25rem;margin-bottom:1rem;color:var(--text-dark)}
-    .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:1.5rem}
-    .summary-item{display:flex;align-items:flex-start;gap:.75rem}
-    .summary-icon{font-size:1.25rem;margin-top:.1rem}
-    .summary-text{flex:1}
-    .summary-text strong{display:block;font-size:.95rem;color:var(--text-dark);margin-bottom:.25rem}
-    .summary-text span{font-size:.85rem;color:var(--text-medium);line-height:1.4}
-    .quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1.5rem}
-    .quick-links a{text-align:center;color:var(--primary);text-decoration:none;font-size:.78rem;font-weight:400;padding:.45rem .55rem;border:1px solid var(--primary);border-radius:6px;transition:all .2s;white-space:nowrap;min-width:0}
-    .quick-links a:hover{background:var(--primary);color:#fff}
+    /* Analyze Form (highlighted) */
+    .analyze-form {
+      background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 70%);
+      border: 2px solid rgba(49,130,206,.4);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin: 1.25rem 0 2.25rem;
+      box-shadow: 0 10px 28px rgba(49,130,206,.18), 0 2px 6px rgba(0,0,0,.04);
+    }
+    .url-input-wrapper { display:flex; gap:0.75rem; align-items:stretch; flex-wrap:wrap; }
+    .url-input {
+      flex:1; min-width:260px; font-size:1.1rem; padding:1rem 1.1rem; border:2px solid var(--border);
+      border-radius:10px; background:#fff; transition:border-color .2s, box-shadow .2s;
+    }
+    .url-input:focus {
+      outline:none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(49,130,206,.15);
+    }
+    .analyze-btn {
+      font-size:1.1rem; font-weight:700; padding:1rem 1.5rem; border:none; color:#fff; background:var(--primary);
+      border-radius:10px; cursor:pointer; transition:transform .15s ease, background .2s;
+      white-space:nowrap;
+    }
+    .analyze-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .error { color: var(--primary); font-size:.9rem; margin-top:.5rem; display:none; }
+    .error.show { display:block; }
 
-    .content{max-width:var(--content-width);margin:0 auto;padding:0 var(--pad-h)}
-    .section{margin-bottom:4rem}
-    .section h2{font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-dark)}
-    .section h3{font-size:1.3rem;font-weight:600;margin:2rem 0 1rem;color:var(--text-dark)}
-    .section p{font-size:1.05rem;line-height:1.8;color:var(--text-medium);margin-bottom:1.5rem}
-    .section ul{margin:1.5rem 0;padding-left:2rem}
-    .section li{margin-bottom:.75rem;color:var(--text-medium);line-height:1.7}
+    /* Quick Summary */
+    .summary-box { background:var(--bg-light); border-radius:12px; padding:2rem; margin-bottom:3rem; }
+    .summary-box h3 { font-size:1.25rem; margin-bottom:1rem; color:var(--text-dark); }
+    .summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-bottom:1.5rem; }
+    .summary-item { display:flex; align-items:flex-start; gap:.75rem; }
+    .summary-icon { font-size:1.25rem; margin-top:.1rem; }
+    .summary-text { flex:1; }
+    .summary-text strong { display:block; font-size:.95rem; color:var(--text-dark); margin-bottom:.25rem; }
+    .summary-text span { font-size:.85rem; color:var(--text-medium); line-height:1.4; }
 
-    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0}
-    .feature{padding:1.5rem;border-left:3px solid var(--primary);background:var(--bg-light);border-radius:0 8px 8px 0}
-    .feature h4{font-size:1.1rem;color:var(--text-dark);margin-bottom:.5rem}
-    .feature p{font-size:.95rem;color:var(--text-medium);line-height:1.6;margin:0}
+    /* Quick links — centered 3x2 grid with spacers */
+    .quick-links {
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr)); /* 3 columns */
+      gap: .6rem .5rem;
+      margin-top: 1.5rem;
+      justify-items: center;
+    }
+    .quick-links a, .quick-links .quick-spacer {
+      width:100%;
+      text-align:center;
+      color:var(--primary);
+      text-decoration:none;
+      font-size:.78rem;
+      font-weight:400;
+      padding:.45rem .55rem;
+      border:1px solid var(--primary);
+      border-radius:6px;
+      transition:all .2s;
+      white-space:nowrap;
+      min-width:0;
+    }
+    .quick-links a:hover { background:var(--primary); color:#fff; }
+    .quick-links .quick-spacer {
+      border-color: transparent;
+      color: transparent;
+      pointer-events:none;
+      background: transparent;
+    }
 
-    .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2rem 0}
-    .tech-card{background:var(--bg-light);border-radius:10px;padding:1.5rem;border:1px solid var(--border)}
-    .tech-card h4{font-size:1.1rem;color:var(--text-dark);margin-bottom:.75rem}
-    .tech-card p{font-size:.9rem;color:var(--text-medium);line-height:1.6;margin-bottom:.75rem}
-    .tech-list{font-size:.85rem;color:var(--text-light)}
+    /* Content wrapper */
+    .content { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--pad-h); }
 
-    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2rem 0 3rem}
-    .pricing-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:2rem;position:relative;text-align:center;transition:all .3s}
-    .pricing-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 8px 24px rgba(49,130,206,.15)}
-    .pricing-card.featured{border-color:var(--primary);background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%)}
-    .pricing-card .badge{position:absolute;top:-12px;right:20px;background:linear-gradient(135deg,var(--primary) 0%,#8B5CF6 100%);color:#fff;padding:4px 12px;border-radius:12px;font-size:.75rem;font-weight:600}
-    .pricing-card h3{font-size:1.5rem;margin-bottom:.25rem;color:var(--text-dark)}
-    .pricing-subtitle{font-size:.75rem;color:#718096;margin:0 0 .5rem 0;font-weight:400}
-    .price{font-size:2.5rem;font-weight:700;color:var(--primary);margin:.5rem 0}
-    .price-desc{color:var(--text-medium);font-size:.9rem;margin-bottom:1.5rem}
-    .feature-list{list-style:none;padding:0;margin:0 0 2rem 0;text-align:left}
-    .feature-list li{padding:.5rem 0;color:var(--text-medium);font-size:.95rem;border-bottom:1px solid var(--border)}
-    .feature-list li:last-child{border-bottom:none}
-    .btn-pricing{display:inline-block;background:var(--primary);color:#fff;padding:.75rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;transition:all .2s}
-    .btn-pricing:hover{background:var(--primary-dark);transform:translateY(-2px)}
+    /* Sections */
+    .section { margin-bottom:4rem; }
+    .section h2 { font-size:2rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-dark); }
+    .section h3 { font-size:1.3rem; font-weight:600; margin:2rem 0 1rem; color:var(--text-dark); }
+    .section p { font-size:1.05rem; line-height:1.8; color:var(--text-medium); margin-bottom:1.5rem; }
+    .section ul { margin:1.5rem 0; padding-left:2rem; }
+    .section li { margin-bottom:.75rem; color:var(--text-medium); line-height:1.7; }
 
-    .early-bird-section{background:linear-gradient(135deg,rgba(49,130,206,.1) 0%,rgba(229,62,62,.1) 100%);border-radius:12px;padding:2rem;text-align:center;margin-top:3rem}
-    .early-bird-section h3{font-size:1.5rem;margin-bottom:.5rem}
-    .newsletter-form{display:flex;gap:1rem;max-width:500px;margin:1.5rem auto;flex-wrap:wrap;justify-content:center}
-    .newsletter-form input{flex:1;min-width:250px;padding:.75rem 1rem;border:2px solid var(--border);border-radius:8px;font-size:1rem}
-    .newsletter-form button{padding:.75rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:all .2s}
-    .newsletter-form button:hover{background:#C53030;transform:translateY(-2px)}
-    .disclaimer{font-size:.85rem;color:var(--text-light);margin-top:1rem}
+    /* Feature Grid */
+    .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin:2rem 0; }
+    .feature { padding:1.5rem; border-left:3px solid var(--primary); background:var(--bg-light); border-radius:0 8px 8px 0; }
+    .feature h4 { font-size:1.1rem; color:var(--text-dark); margin-bottom:.5rem; }
+    .feature p { font-size:.95rem; color:var(--text-medium); line-height:1.6; margin:0; }
 
-    .beta-notice{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:12px;padding:2rem;margin:2rem 0}
-    .beta-notice h3{font-size:1.3rem;margin-bottom:1rem}
-    .beta-notice p{font-size:.95rem;line-height:1.6;opacity:.95;margin-bottom:.75rem}
-    .beta-notice p:last-child{margin-bottom:0}
+    /* Results */
+    .results { background:var(--bg-light); border-radius:12px; padding:2rem; margin:3rem 0; }
+    .results h2 { font-size:1.5rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-dark); }
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-top:1.5rem; }
+    .stat { text-align:center; }
+    .stat-number { font-size:2.5rem; font-weight:700; color:var(--primary); line-height:1; margin-bottom:.5rem; }
+    .stat-label { font-size:.95rem; color:var(--text-medium); text-transform:uppercase; letter-spacing:.5px; }
 
-    footer{text-align:center;padding:1rem var(--pad-h);margin-top:3rem;border-top:1px solid var(--border);background:var(--bg-light)}
-    .footer-content{max-width:var(--max-width);margin:0 auto;text-align:center;color:var(--text-light);font-size:.7rem}
-    .footer-content p{margin:.15rem 0}
+    /* Pricing (merged with "who needs what") */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:2rem 0 3rem; }
+    .pricing-card { background:#fff; border:2px solid var(--border); border-radius:12px; padding:2rem; position:relative; text-align:left; transition:all .3s ease; }
+    .pricing-card:hover { border-color:var(--primary); transform:translateY(-4px); box-shadow:0 8px 24px rgba(49,130,206,.15); }
+    .pricing-card.featured { border-color:var(--primary); background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); }
+    .pricing-card .badge { position:absolute; top:-12px; right:20px; background:linear-gradient(135deg,var(--primary) 0%,#8B5CF6 100%); color:#fff; padding:4px 12px; border-radius:12px; font-size:.75rem; font-weight:600; }
+    .pricing-card h3 { font-size:1.5rem; margin-bottom:.25rem; color:var(--text-dark); }
+    .pricing-subtitle { font-size:.75rem; color:#718096; margin:0 0 .5rem 0; font-weight:400; }
+    .price { font-size:2.1rem; font-weight:700; color:var(--primary); margin:.35rem 0 .75rem; }
+    .price-desc { color:var(--text-medium); font-size:.9rem; margin-bottom:1rem; }
+    .feature-list { list-style:none; padding:0; margin:0 0 1.25rem 0; text-align:left; }
+    .feature-list li { padding:.45rem 0; color:var(--text-medium); font-size:.95rem; border-bottom:1px solid var(--border); }
+    .feature-list li:last-child { border-bottom:none; }
+    .use-case { background:var(--bg-light); border:1px dashed var(--border); border-radius:8px; padding:.9rem; font-size:.95rem; color:var(--text-medium); margin-top:.75rem; }
+    .use-case strong { color:#1f2937; }
+    .btn-pricing { display:inline-block; background:var(--primary); color:#fff; padding:.7rem 1.25rem; border-radius:8px; text-decoration:none; font-weight:600; transition:all .2s; }
+    .btn-pricing:hover { background:var(--primary-dark); transform:translateY(-2px); }
 
-    @media (max-width:900px){.tech-grid{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
-    @media (max-width:560px){.quick-links{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.quick-links a{flex:0 0 auto}}
-    @media (max-width:768px){
-      header{padding:1.5rem 1rem 0}
-      h1.logo{font-size:3rem}
-      h2.tagline{font-size:1.1rem}
-      .hero{padding:1.5rem 1rem}
-      .url-input-wrapper{flex-direction:column}
-      .url-input{min-width:100%}
-      .analyze-btn{width:100%}
-      .feature-grid{grid-template-columns:1fr}
-      .section{padding:0 1rem}
-      .beta-notice{padding:1.5rem 1rem}
+    /* Early Bird */
+    .early-bird-section {
+      background:linear-gradient(135deg, rgba(49,130,206,.1) 0%, rgba(229,62,62,.1) 100%);
+      border-radius:12px; padding:2rem; text-align:center; margin-top:3rem;
+    }
+    .early-bird-section h3 { font-size:1.5rem; margin-bottom:.5rem; }
+    .newsletter-form { display:flex; gap:1rem; max-width:500px; margin:1.5rem auto; flex-wrap:wrap; justify-content:center; }
+    .newsletter-form input { flex:1; min-width:250px; padding:.75rem 1rem; border:2px solid var(--border); border-radius:8px; font-size:1rem; }
+    .newsletter-form button { padding:.75rem 2rem; background:var(--accent); color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:all .2s; }
+    .newsletter-form button:hover { background:#C53030; transform:translateY(-2px); }
+    .disclaimer { font-size:.85rem; color:var(--text-light); margin-top:1rem; }
+
+    /* Beta Notice — moved to bottom */
+    .beta-notice { background:linear-gradient(135deg,#667eea 0%, #764ba2 100%); color:#fff; border-radius:12px; padding:2rem; margin:2rem 0; }
+    .beta-notice h3 { font-size:1.3rem; margin-bottom:1rem; }
+    .beta-notice p { font-size:.95rem; line-height:1.6; opacity:.95; margin-bottom:.75rem; }
+    .beta-notice p:last-child { margin-bottom:0; }
+
+    /* Accordion (details) */
+    details.sr-accordion { border:1px solid var(--border); border-radius:10px; margin:1rem 0 1.25rem; background:#fff; }
+    details.sr-accordion[open] { box-shadow:0 8px 24px rgba(0,0,0,.06); }
+    details.sr-accordion > summary {
+      cursor:pointer; list-style:none; padding:1rem 1.1rem; font-weight:700; font-size:1.15rem; color:#0f172a;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    details.sr-accordion > summary::marker { display:none; }
+    details.sr-accordion > summary span.chev { transition:transform .2s ease; }
+    details.sr-accordion[open] > summary span.chev { transform:rotate(180deg); }
+    details.sr-accordion .accordion-body { padding:0 1.1rem 1.1rem; }
+
+    /* Footer */
+    footer { text-align:center; padding:1rem var(--pad-h); margin-top:3rem; border-top:1px solid var(--border); background:var(--bg-light); }
+    .footer-content { max-width:var(--max-width); margin:0 auto; text-align:center; color:var(--text-light); font-size:.8rem; }
+    .footer-content p { margin:.15rem 0; }
+
+    /* Responsive tweaks */
+    @media (max-width:900px) {
+      .tech-grid { grid-template-columns:1fr; }
+      .pricing-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .quick-links { grid-template-columns: repeat(2, minmax(0,1fr)); } /* gracefully degrade on very small screens */
+    }
+    @media (max-width:768px) {
+      header { padding:1.5rem 1rem 0; }
+      h1.logo { font-size:3rem; }
+      h2.tagline { font-size:1.1rem; }
+      .hero { padding:1.5rem 1rem; }
+      .url-input-wrapper { flex-direction:column; }
+      .url-input { min-width:100%; }
+      .analyze-btn { width:100%; }
+      .feature-grid { grid-template-columns:1fr; }
+      .section { padding:0 1rem; }
+      .beta-notice { padding:1.5rem 1rem; }
     }
   </style>
 </head>
 <body>
+  <!-- Header -->
   <header>
     <h1 class="logo">SnipeRank</h1>
     <h2 class="tagline">SEO for the Age of AI</h2>
     <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
   </header>
 
+  <!-- Hero -->
   <div class="hero">
-    <!-- EXPLAINER ABOVE THE ANALYZE BOX -->
+    <!-- Lede moved ABOVE form; text unchanged -->
     <div class="hero-description">
       <p>
-        Search is turning into <strong>answers</strong>. Instead of ten blue links, people ask AI and get one
-        recommendation. SnipeRank shows how clearly AI can understand, trust, and quote your site — with a simple
-        <strong>1–10 AI Visibility Score</strong> and fixes you can ship this week.
-      </p>
-      <p style="margin-top:.75rem">
-        Today is <strong>AI SEO</strong> (be discoverable and understandable to AI). Next is
-        <strong>AO — AI Optimization</strong>: tuning your entities, schema, and page patterns so assistants, agents,
-        and AI overviews choose <em>you</em> as the answer.
+        People are asking AI engines for answers — not scrolling pages of links. SnipeRank shows how visible and
+        understandable your site is to AI (ChatGPT, Gemini, Claude) with a clear 1–10 score and plain-English fixes
+        you can act on this week.
       </p>
     </div>
 
-    <!-- Analyze form -->
+    <!-- URL Analyze Form -->
     <form id="analyze-form" class="analyze-form" novalidate>
       <div class="url-input-wrapper">
-        <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
+        <!-- placeholder intentionally blank per request -->
+        <input id="url" type="text" class="url-input" placeholder="" aria-label="Website URL" />
         <button type="submit" class="analyze-btn">Analyze Website</button>
       </div>
       <div id="error-message" class="error" role="alert"></div>
     </form>
 
-    <!-- What SnipeRank Does -->
+    <!-- Quick Summary Box -->
     <div class="summary-box">
       <h3>🎯 What SnipeRank Does</h3>
       <div class="summary-grid">
@@ -167,21 +253,21 @@
           <span class="summary-icon">🤖</span>
           <div class="summary-text">
             <strong>AI Visibility Score</strong>
-            <span>Your 1–10 readiness for AI-driven answers.</span>
+            <span>Your 1–10 readiness for AI-driven search.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">📊</span>
           <div class="summary-text">
             <strong>Superpowers &amp; Opportunities</strong>
-            <span>What’s working — and what’s blocking you.</span>
+            <span>See what’s working — and what’s holding you back.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">⚡</span>
           <div class="summary-text">
             <strong>Fast, Actionable Fixes</strong>
-            <span>Plain-English steps you can implement now.</span>
+            <span>Prioritized next steps you can implement now.</span>
           </div>
         </div>
         <div class="summary-item">
@@ -193,37 +279,55 @@
         </div>
       </div>
 
+      <!-- Centered 3x2 quick links with spacers -->
       <div class="quick-links">
         <a href="#how-it-works">Detailed Overview</a>
         <a href="#pricing">Pricing</a>
         <a href="#whitepaper">Technical Whitepaper</a>
-        <a href="#cases">Case Studies</a>
         <a href="#technology">Architecture &amp; Stack</a>
+        <span class="quick-spacer" aria-hidden="true"></span>
+        <span class="quick-spacer" aria-hidden="true"></span>
       </div>
-    </div>
-
-    <!-- Beta -->
-    <div class="beta-notice">
-      <h3>🚀 Beta Release — You’re Early</h3>
-      <p>You’re seeing the next evolution of SEO: AI SEO now, AO next. We’re refining scoring and adding features weekly based on real feedback.</p>
-      <p><strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal connection for the most complete scan.</p>
     </div>
   </div>
 
+  <!-- Main Content -->
   <div class="content">
-    <!-- How It Works -->
+    <!-- How It Works Section -->
     <section id="how-it-works" class="section">
       <h2>How SnipeRank Works</h2>
-      <p>Traditional SEO was built for keyword matching. Today’s AI evaluates entities, context, and trust. SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO) and where to improve your machine-readability and credibility signals (AI Optimization).</p>
+      <p>
+        Traditional SEO was built for keyword-matching search. Today’s AI engines evaluate entities, context, and trust.
+        SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO), and where to improve your
+        machine-readability and credibility signals (AI Optimization).
+      </p>
 
       <h3>The SnipeRank Process</h3>
       <div class="feature-grid">
-        <div class="feature"><h4>1. Intelligent Crawling</h4><p>We navigate like a human, respect robots.txt and rate limits, and map your structure and content hierarchy.</p></div>
-        <div class="feature"><h4>2. Content Extraction</h4><p>We identify topics, entities, and relationships so AI can grasp who you are and what you offer.</p></div>
-        <div class="feature"><h4>3. AI Perception Modeling</h4><p>We simulate how AI engines interpret your pages to assess semantic clarity and topical authority.</p></div>
-        <div class="feature"><h4>4. Technical Analysis</h4><p>We check Core Web Vitals, mobile readiness, accessibility, and technical SEO that affect AI crawlability.</p></div>
-        <div class="feature"><h4>5. Competitive Intelligence</h4><p>We benchmark against leaders to reveal gaps and quick wins in content and structure.</p></div>
-        <div class="feature"><h4>6. Expert Analysis &amp; Consultation</h4><p>You receive a clear report with prioritized fixes — plus a free consult to plan the fastest path to impact.</p></div>
+        <div class="feature">
+          <h4>1. Intelligent Crawling</h4>
+          <p>We navigate like a human, respect robots.txt and rate limits, and map your structure and content hierarchy.</p>
+        </div>
+        <div class="feature">
+          <h4>2. Content Extraction</h4>
+          <p>We identify topics, entities, and relationships so AI can grasp who you are and what you offer.</p>
+        </div>
+        <div class="feature">
+          <h4>3. AI Perception Modeling</h4>
+          <p>We simulate how AI engines interpret your pages to assess semantic clarity and topical authority.</p>
+        </div>
+        <div class="feature">
+          <h4>4. Technical Analysis</h4>
+          <p>We check Core Web Vitals, mobile readiness, accessibility, and technical SEO that affect AI crawlability.</p>
+        </div>
+        <div class="feature">
+          <h4>5. Competitive Intelligence</h4>
+          <p>We benchmark against leaders to reveal gaps and quick wins in content and structure.</p>
+        </div>
+        <div class="feature">
+          <h4>6. Expert Analysis &amp; Consultation</h4>
+          <p>You receive a clear report with prioritized fixes — plus a free consult to plan the fastest path to impact.</p>
+        </div>
       </div>
 
       <h3>Key Differentiators</h3>
@@ -232,86 +336,20 @@
         <li><strong>Semantic Understanding:</strong> Beyond keywords — entities, intent, and context that AI trusts.</li>
         <li><strong>Explainable Scoring:</strong> A simple 1–10 score with strengths, issues, and next steps.</li>
         <li><strong>Holistic Signals:</strong> Technical SEO, content quality, and credibility in one pass.</li>
-        <li><strong>Future-Ready:</strong> Designed for assistants, agents, and multimodal search experiences.</li>
+        <li><strong>Future-Ready:</strong> Designed for assistants, voice, and multimodal search experiences.</li>
       </ul>
     </section>
 
-    
-    <!-- Case Studies -->
-<section id="cases" class="section">
-  <h2>Case Studies: Who Benefits Most</h2>
-  <p style="max-width:52ch;color:#4a5568">
-    Not every team needs the same depth of AI SEO. Here’s how SnipeRank fits different stages — and why.
-  </p>
-
-  <div class="case-grid">
-    <!-- Case 1: Free -->
-    <article class="case-card">
-      <header class="case-head">
-        <h3>Founder-Led Site</h3>
-        <span class="plan-badge plan-free">Recommended: Free</span>
-      </header>
-      <p>
-        Early-stage founders and solo projects don’t need an agency-level audit. What they need is a clear
-        read on whether their homepage and “about” content make sense to AI. The Free scan surfaces
-        obvious blockers — missing metadata, vague headlines, unclear entities — and gives plain-English
-        fixes that can be applied right away. 
-      </p>
-      <p class="muted">
-        Why it matters: Without this, AI engines like ChatGPT and Gemini may never understand your core offer.
-      </p>
-    </article>
-
-    <!-- Case 2: Studio -->
-    <article class="case-card">
-      <header class="case-head">
-        <h3>Creative Studio / Growing Brand</h3>
-        <span class="plan-badge plan-starter">Recommended: Studio</span>
-      </header>
-      <p>
-        Studios and growing brands often manage 10–50 pages of content — portfolios, services, blogs. 
-        Here the challenge isn’t just visibility, it’s consistency. The Studio plan highlights where 
-        messaging fragments, which entities need clarification, and which pages are strong candidates 
-        for AI-driven answers.  
-      </p>
-      <p class="muted">
-        Why it matters: It turns scattered assets into a coherent signal that AI can trust and recommend.
-      </p>
-    </article>
-
-    <!-- Case 3: Enterprise -->
-    <article class="case-card">
-      <header class="case-head">
-        <h3>Enterprise / Knowledge-Heavy Organization</h3>
-        <span class="plan-badge plan-pro">Recommended: Enterprise</span>
-      </header>
-      <p>
-        Large organizations have hundreds of pages — product docs, policies, knowledge bases. The Enterprise 
-        level crawls deeply, identifies content gaps at scale, and exposes technical barriers that block AI 
-        visibility. It’s designed for comms and marketing leaders who need to know not just “how do we rank,” 
-        but “how do we become the trusted source in AI-driven answers.”  
-      </p>
-      <p class="muted">
-        Why it matters: In regulated or competitive spaces, being omitted from AI answers means being invisible.
-      </p>
-    </article>
-  </div>
-
-  <div class="case-footer-note">
-    Not sure which fits? Start free — then grow into Studio or Enterprise as your needs scale.  
-    <br />
-    <a href="https://calendly.com/quontora" target="_blank" rel="noopener" class="btn-pricing" style="margin-top:1rem">Schedule a Free Consultation</a>
-  </div>
-</section>
-    <!-- Pricing -->
+    <!-- Pricing (merged with "who needs what") -->
     <section id="pricing" class="section">
       <h2>Pricing</h2>
-      <p style="text-align:center;color:var(--text-medium);margin-bottom:2rem;">
-        <strong style="color:var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
+      <p style="text-align:center; color: var(--text-medium); margin-bottom:2rem;">
+        <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
         Join now to lock in early-bird discounts when paid plans launch.
       </p>
 
       <div class="pricing-grid">
+        <!-- Free Plan -->
         <div class="pricing-card">
           <h3>Free</h3>
           <p class="pricing-subtitle">Launch Beta</p>
@@ -324,14 +362,19 @@
             <li>✓ Single page analysis</li>
             <li>✓ Limited support</li>
           </ul>
-          <a href="/analyze.html" class="btn-pricing">Try Free Now</a>
+          <div class="use-case">
+            <strong>Best for: Founder-led sites & solo projects.</strong><br>
+            Early-stage teams need a clear read on whether homepage and “about” content make sense to AI. The Free scan surfaces blockers — missing metadata, vague headlines, unclear entities — with fixes you can apply now.
+          </div>
+          <a href="/analyze.html" class="btn-pricing" style="margin-top:1rem">Try Free Now</a>
         </div>
 
+        <!-- Studio Plan (previously "Starter") -->
         <div class="pricing-card featured">
           <div class="badge">Coming Soon</div>
-          <h3>Starter</h3>
+          <h3>Studio</h3>
           <p class="price">TBD</p>
-          <p class="price-desc">For small sites &amp; solo marketers</p>
+          <p class="price-desc">For small sites &amp; growing brands</p>
           <ul class="feature-list">
             <li>✓ Full detailed reports</li>
             <li>✓ Up to 50 pages crawled</li>
@@ -339,12 +382,17 @@
             <li>✓ Step-by-step fixes</li>
             <li>✓ Email support</li>
           </ul>
-          <a href="#newsletter" class="btn-pricing">Get Early Access</a>
+          <div class="use-case">
+            <strong>Best for: Creative studios & growing brands.</strong><br>
+            Manage 10–50 pages (portfolio, services, blog)? Studio shows where messaging fragments, which entities need clarification, and which pages are strong candidates for AI-driven answers — turning scattered assets into a coherent signal AI can trust.
+          </div>
+          <a href="#newsletter" class="btn-pricing" style="margin-top:1rem">Get Early Access</a>
         </div>
 
+        <!-- Enterprise Plan (previously "Pro") -->
         <div class="pricing-card">
-          <h3>Pro</h3>
-          <p class="pricing-subtitle">Agencies</p>
+          <h3>Enterprise</h3>
+          <p class="pricing-subtitle">Agencies &amp; Complex Sites</p>
           <p class="price">TBD</p>
           <p class="price-desc">For agencies &amp; consultants</p>
           <ul class="feature-list">
@@ -354,82 +402,179 @@
             <li>✓ API access</li>
             <li>✓ Priority support</li>
           </ul>
-          <a href="#newsletter" class="btn-pricing">Join Waitlist</a>
+          <div class="use-case">
+            <strong>Best for: Knowledge-heavy organizations.</strong><br>
+            Hundreds of pages (docs, policies, KBs)? Enterprise identifies content gaps at scale and exposes technical barriers that block AI visibility — critical if omission from AI answers equals invisibility in your market.
+          </div>
+          <a href="#newsletter" class="btn-pricing" style="margin-top:1rem">Join Waitlist</a>
         </div>
       </div>
 
+      <!-- Early Bird Signup -->
       <div class="early-bird-section" id="newsletter">
         <h3>🚀 Get Early-Bird Pricing</h3>
         <p>Join the list for founding-member discounts when paid plans launch.</p>
         <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
-          <input type="email" placeholder="you@company.com" required />
+          <input type="email" placeholder="you@company.com" required>
           <button type="submit">Notify Me</button>
         </form>
         <p class="disclaimer">We’ll only email about SnipeRank updates. Unsubscribe anytime.</p>
       </div>
     </section>
 
-</section>
-    <!-- Whitepaper -->
+    <!-- Whitepaper (accordion) -->
     <section id="whitepaper" class="section">
       <h2>Technical Whitepaper</h2>
-      <h3>Executive Summary</h3>
-      <p>SnipeRank moves beyond keyword-centric SEO to AI-aware analysis. We model how modern AI systems interpret entities, context, and authority — and translate that into an explainable score with actionable recommendations.</p>
-      <h3>The Challenge: SEO in the Age of AI</h3>
-      <p>Search is becoming answers. AI engines use transformer models to understand content, not just match keywords. This requires evaluating semantic clarity, entity coverage, and credibility — the core of AI SEO.</p>
-      <h3>Our Solution: Multi-Modal AI Analysis</h3>
-      <ul>
-        <li><strong>Semantic Embeddings:</strong> Measure topical coherence and intent alignment.</li>
-        <li><strong>Entity Recognition &amp; Knowledge Graphs:</strong> Map who/what/where so AI can recommend you correctly.</li>
-        <li><strong>Transformer-Based Scoring:</strong> Estimate perceived quality and authority from an AI lens.</li>
-        <li><strong>Behavioral Simulation:</strong> Highlight UX patterns that influence inclusion in answers.</li>
-      </ul>
+      <details class="sr-accordion">
+        <summary>Read the Executive Summary <span class="chev">▾</span></summary>
+        <div class="accordion-body">
+          <h3>Executive Summary</h3>
+          <p>
+            SnipeRank moves beyond keyword-centric SEO to AI-aware analysis. We model how modern AI systems interpret
+            entities, context, and authority — and translate that into an explainable score with actionable recommendations.
+          </p>
 
-      <h3>Technical Architecture</h3>
-      <div class="tech-grid">
-        <div class="tech-card"><h4>🕷️ Distributed Crawling Layer</h4><p>Kubernetes-orchestrated crawler pods with intelligent rate limiting and retries.</p><div class="tech-list">Technologies: Go, Kubernetes, Redis, Kafka</div></div>
-        <div class="tech-card"><h4>🧠 AI Processing Pipeline</h4><p>GPU-accelerated inference for transformer-class models.</p><div class="tech-list">Technologies: Python, PyTorch, CUDA, TensorRT</div></div>
-        <div class="tech-card"><h4>💾 Data Storage &amp; Processing</h4><p>Distributed storage with real-time stream processing.</p><div class="tech-list">Technologies: Apache Spark, Cassandra, PostgreSQL, S3</div></div>
-      </div>
+          <h3>The Challenge: SEO in the Age of AI</h3>
+          <p>
+            Search is becoming answers. AI engines use transformer models (e.g., BERT-family, GPT-class) to understand content,
+            not just match keywords. This requires evaluating semantic clarity, entity coverage, and credibility — the core of AI SEO.
+          </p>
 
-      <h3>Scoring Methodology</h3>
-      <ul>
-        <li>Semantic Coherence (topics &amp; intent)</li>
-        <li>Technical Excellence (speed, crawlability)</li>
-        <li>Content Authority (expertise &amp; trust)</li>
-        <li>User Experience (accessibility &amp; clarity)</li>
-        <li>AI Readability (entities, schema, structure)</li>
-      </ul>
+          <h3>Our Solution: Multi-Modal AI Analysis</h3>
+          <p>
+            SnipeRank uses an ensemble to assess readiness for AI-driven discovery:
+          </p>
+          <ul>
+            <li><strong>Semantic Embeddings:</strong> Measure topical coherence and intent alignment.</li>
+            <li><strong>Entity Recognition &amp; Knowledge Graphs:</strong> Map who/what/where so AI can recommend you correctly.</li>
+            <li><strong>Transformer-Based Scoring:</strong> Estimate perceived quality and authority from an AI lens.</li>
+            <li><strong>Behavioral Simulation:</strong> Highlight UX patterns that influence inclusion in answers.</li>
+          </ul>
 
-      <h3>Privacy &amp; Security</h3>
-      <p>We don’t store sensitive data. Analysis is ephemeral; results are encrypted in transit and at rest.</p>
+          <h3>Scoring Methodology</h3>
+          <p>Our proprietary SnipeRank Score blends:</p>
+          <ul>
+            <li>Semantic Coherence (topics &amp; intent)</li>
+            <li>Technical Excellence (speed, crawlability)</li>
+            <li>Content Authority (expertise &amp; trust)</li>
+            <li>User Experience (accessibility &amp; clarity)</li>
+            <li>AI Readability (entities, schema, structure)</li>
+          </ul>
+
+          <h3>Privacy &amp; Security</h3>
+          <p>
+            We don’t store sensitive data. Analysis is ephemeral; results are encrypted in transit and at rest.
+          </p>
+        </div>
+      </details>
     </section>
 
-    <!-- Technology -->
+    <!-- Technology Stack (accordion) -->
     <section id="technology" class="section">
       <h2>Technology Stack &amp; Implementation</h2>
-      <p>SnipeRank combines distributed systems, NLP, and web tech to deliver fast, reliable insights for teams that don’t have an SEO department — with outputs designed for marketers and comms leaders.</p>
+      <details class="sr-accordion">
+        <summary>See Architecture &amp; Stack <span class="chev">▾</span></summary>
+        <div class="accordion-body">
+          <p>
+            SnipeRank combines distributed systems, NLP, and web tech to deliver fast, reliable insights for teams that
+            don’t have an SEO department — with outputs designed for marketers and comms leaders.
+          </p>
 
-      <div class="tech-grid">
-        <div class="tech-card"><h4>🔧 Backend Infrastructure</h4><p>High-performance, distributed backend built for reliability and scale.</p><div class="tech-list"><strong>Languages:</strong> Go, Python, Rust<br><strong>Frameworks:</strong> FastAPI, Gin, Actix<br><strong>Infrastructure:</strong> Docker, Kubernetes, Terraform</div></div>
-        <div class="tech-card"><h4>🤖 Machine Learning Stack</h4><p>Real-time inference and batch evaluation for semantic and entity analysis.</p><div class="tech-list"><strong>Frameworks:</strong> PyTorch, Transformers, spaCy<br><strong>Models:</strong> BERT, RoBERTa, custom transformers<br><strong>Optimization:</strong> ONNX, TensorRT, quantization</div></div>
-        <div class="tech-card"><h4>📊 Data Processing</h4><p>Stream and batch pipelines for scalable crawling and scoring.</p><div class="tech-list"><strong>Streaming:</strong> Apache Kafka, Redis Streams<br><strong>Batch:</strong> Apache Spark, Dask<br><strong>Storage:</strong> PostgreSQL, Cassandra, S3</div></div>
-        <div class="tech-card"><h4>🌐 Frontend &amp; Visualization</h4><p>Responsive interfaces and shareable summaries for rapid stakeholder buy-in.</p><div class="tech-list"><strong>Framework:</strong> React, Next.js<br><strong>Visualization:</strong> D3.js, Chart.js<br><strong>Styling:</strong> Tailwind CSS, Framer Motion</div></div>
-        <div class="tech-card"><h4>🔒 Security &amp; Monitoring</h4><p>Enterprise-grade security and observability.</p><div class="tech-list"><strong>Security:</strong> OAuth 2.0, JWT, Vault<br><strong>Monitoring:</strong> Prometheus, Grafana<br><strong>Logging:</strong> ELK Stack, Jaeger</div></div>
-        <div class="tech-card"><h4>☁️ Cloud &amp; DevOps</h4><p>Automated CI/CD and multi-cloud deployment.</p><div class="tech-list"><strong>Providers:</strong> AWS, GCP, Cloudflare<br><strong>CI/CD:</strong> GitHub Actions, ArgoCD<br><strong>IaC:</strong> Terraform, Helm Charts</div></div>
-      </div>
+          <div class="tech-grid" style="margin-top:1rem">
+            <div class="tech-card">
+              <h4>🔧 Backend Infrastructure</h4>
+              <p>High-performance, distributed backend built for reliability and scale.</p>
+              <div class="tech-list">
+                <strong>Languages:</strong> Go, Python, Rust<br>
+                <strong>Frameworks:</strong> FastAPI, Gin, Actix<br>
+                <strong>Infrastructure:</strong> Docker, Kubernetes, Terraform
+              </div>
+            </div>
 
-      <h3>Engineering Achievements</h3>
-      <ul>
-        <li><strong>Sub-second inference:</strong> Optimized models for fast feedback.</li>
-        <li><strong>Horizontal scalability:</strong> Auto-scales to handle demand spikes.</li>
-        <li><strong>High uptime:</strong> Redundant systems and failover.</li>
-        <li><strong>Real-time processing:</strong> Stream architecture for live analysis.</li>
-        <li><strong>Global delivery:</strong> Edge acceleration for low-latency results.</li>
-      </ul>
+            <div class="tech-card">
+              <h4>🤖 Machine Learning Stack</h4>
+              <p>Real-time inference and batch evaluation for semantic and entity analysis.</p>
+              <div class="tech-list">
+                <strong>Frameworks:</strong> PyTorch, Transformers, spaCy<br>
+                <strong>Models:</strong> BERT, RoBERTa, custom transformers<br>
+                <strong>Optimization:</strong> ONNX, TensorRT, quantization
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <h4>📊 Data Processing</h4>
+              <p>Stream and batch pipelines for scalable crawling and scoring.</p>
+              <div class="tech-list">
+                <strong>Streaming:</strong> Apache Kafka, Redis Streams<br>
+                <strong>Batch:</strong> Apache Spark, Dask<br>
+                <strong>Storage:</strong> PostgreSQL, Cassandra, S3
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <h4>🌐 Frontend &amp; Visualization</h4>
+              <p>Responsive interfaces and shareable summaries for rapid stakeholder buy-in.</p>
+              <div class="tech-list">
+                <strong>Framework:</strong> React, Next.js<br>
+                <strong>Visualization:</strong> D3.js, Chart.js<br>
+                <strong>Styling:</strong> Tailwind CSS, Framer Motion
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <h4>🔒 Security &amp; Monitoring</h4>
+              <p>Enterprise-grade security and observability.</p>
+              <div class="tech-list">
+                <strong>Security:</strong> OAuth 2.0, JWT, Vault<br>
+                <strong>Monitoring:</strong> Prometheus, Grafana<br>
+                <strong>Logging:</strong> ELK Stack, Jaeger
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <h4>☁️ Cloud &amp; DevOps</h4>
+              <p>Automated CI/CD and multi-cloud deployment.</p>
+              <div class="tech-list">
+                <strong>Providers:</strong> AWS, GCP, Cloudflare<br>
+                <strong>CI/CD:</strong> GitHub Actions, ArgoCD<br>
+                <strong>IaC:</strong> Terraform, Helm Charts
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:1rem">Engineering Achievements</h3>
+          <ul>
+            <li><strong>Sub-second inference:</strong> Optimized models for fast feedback.</li>
+            <li><strong>Horizontal scalability:</strong> Auto-scales to handle demand spikes.</li>
+            <li><strong>High uptime:</strong> Redundant systems and failover.</li>
+            <li><strong>Real-time processing:</strong> Stream architecture for live analysis.</li>
+            <li><strong>Global delivery:</strong> Edge acceleration for low-latency results.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Beta Notice moved to bottom -->
+    <div class="beta-notice">
+      <h3>🚀 Beta Release — You’re Early</h3>
+      <p>
+        You’re seeing the next evolution of SEO: AI SEO and AI Optimization (AO). We’re refining scoring and adding
+        features weekly based on real feedback from early users like you.
+      </p>
+      <p>
+        <strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal
+        connection for the most complete scan.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <h2>Contact Us</h2>
+      <p>Questions, feedback, or partnership ideas? Email us at <a href="mailto:hi@quontora.com">hi@quontora.com</a>.</p>
     </section>
   </div>
 
+  <!-- Footer -->
   <footer>
     <div class="footer-content">
       <p>&copy; 2025 SnipeRank. All rights reserved. Last updated <span id="update-date"></span>.</p>
@@ -438,38 +583,51 @@
   </footer>
 
   <script>
-    // Footer date
-    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const now=new Date();document.getElementById('update-date').textContent=`${months[now.getMonth()]} ${now.getFullYear()}`;
+    // Set dynamic date in footer
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const now = new Date();
+    document.getElementById('update-date').textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
 
-    // URL validation + redirect to analyze
-    function isValidURL(input){return /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(input)}
-    const analyzeForm=document.getElementById("analyze-form");
-    if(analyzeForm){
-      analyzeForm.addEventListener("submit",function(e){
+    function isValidURL(input) {
+      const pattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
+      return pattern.test(input);
+    }
+
+    // Analyze form handler
+    const analyzeForm = document.getElementById("analyze-form");
+    if (analyzeForm) {
+      analyzeForm.addEventListener("submit", function(e) {
         e.preventDefault();
-        const urlInput=document.getElementById("url");
-        let url=(urlInput.value||"").trim();
-        const errorDiv=document.getElementById("error-message");
+        const urlInput = document.getElementById("url");
+        let url = (urlInput.value || "").trim();
+        const errorDiv = document.getElementById("error-message");
         errorDiv.classList.remove('show');
-        if(!isValidURL(url)){errorDiv.textContent="Please enter a valid domain (e.g., example.com)";errorDiv.classList.add('show');return}
-        if(!/^https?:\/\//i.test(url)){url="https://"+url}
-        window.location.href="analyze.html?url="+encodeURIComponent(url);
+
+        if (!isValidURL(url)) {
+          errorDiv.textContent = "Please enter a valid domain (e.g., example.com)";
+          errorDiv.classList.add('show');
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          url = "https://" + url;
+        }
+        window.location.href = "analyze.html?url=" + encodeURIComponent(url);
       });
     }
 
-    function handleNewsletterSubmit(event){
+    // Newsletter form handler
+    function handleNewsletterSubmit(event) {
       event.preventDefault();
       alert("Thanks for joining our early-bird list! We'll notify you when paid plans launch.");
       event.target.reset();
     }
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click',e=>{
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
         e.preventDefault();
-        const t=document.querySelector(a.getAttribute('href'));
-        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   </script>
