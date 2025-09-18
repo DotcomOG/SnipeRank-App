@@ -7,7 +7,7 @@
   <title>SnipeRank — SEO for the Age of AI</title>
   <style>
     :root{
-      --max-width:1200px; --content-width:760px; --pad-v:3vh; --pad-h:2rem;
+      --max-width:1600px; --content-width:1200px; --pad-v:3vh; --pad-h:2rem;
       --primary:#3182CE; --primary-dark:#2563EB; --accent:#E53E3E;
       --text-dark:#000; --text-medium:#4a5568; --text-light:#718096;
       --border:#e2e8f0; --bg-light:#f7fafc;
@@ -41,11 +41,12 @@
     .analyze-form{
       background:linear-gradient(180deg,#f0f7ff 0%,#ffffff 70%);
       border:2px solid rgba(49,130,206,.4);border-radius:14px;padding:1.25rem;margin:1.25rem 0 2.25rem;
-      box-shadow:0 10px 28px rgba(49,130,206,.18), 0 2px 6px rgba(0,0,0,.04)
+      box-shadow:0 10px 28px rgba(49,130,206,.18), 0 2px 6px rgba(0,0,0,.04);
+      max-width:700px;margin-left:auto;margin-right:auto;
     }
-    .url-input-wrapper{display:flex;gap:.75rem;align-items:stretch;flex-wrap:wrap}
+    .url-input-wrapper{display:flex;gap:.75rem;align-items:stretch;justify-content:center;}
     .url-input{
-      flex:1;min-width:260px;font-size:1.1rem;padding:1rem 1.1rem;border:2px solid var(--border);
+      width:350px;font-size:1.1rem;padding:1rem 1.1rem;border:2px solid var(--border);
       border-radius:10px;background:#fff;transition:border-color .2s, box-shadow .2s
     }
     .url-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(49,130,206,.15)}
@@ -67,16 +68,15 @@
     .summary-text strong{display:block;font-size:.95rem;color:var(--text-dark);margin-bottom:.25rem}
     .summary-text span{font-size:.85rem;color:var(--text-medium);line-height:1.4}
 
-    /* Quick links — centered 3x2 with spacers */
+    /* Quick links — properly spaced horizontal navigation */
     .quick-links{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem .5rem;margin-top:1.5rem;justify-items:center
+      display:flex;gap:1.5rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap;
     }
-    .quick-links a,.quick-links .quick-spacer{
-      width:100%;text-align:center;color:var(--primary);text-decoration:none;font-size:.78rem;font-weight:400;
-      padding:.45rem .55rem;border:1px solid var(--primary);border-radius:6px;transition:all .2s;white-space:nowrap;min-width:0
+    .quick-links a{
+      color:var(--primary);text-decoration:none;font-size:.85rem;font-weight:500;
+      padding:.6rem 1.2rem;border:1px solid var(--primary);border-radius:6px;transition:all .2s;white-space:nowrap;
     }
     .quick-links a:hover{background:var(--primary);color:#fff}
-    .quick-links .quick-spacer{border-color:transparent;color:transparent;pointer-events:none;background:transparent}
 
     /* Content wrapper */
     .content{max-width:var(--content-width);margin:0 auto;padding:0 var(--pad-h)}
@@ -155,19 +155,20 @@
     /* Responsive tweaks */
     @media (max-width:900px){.contact-pop{grid-template-columns:1fr;text-align:center}.contact-actions{justify-content:center;flex-wrap:wrap}}
     @media (max-width:680px){.plan-row{flex-direction:column}.plan-badge{border-right:0;border-bottom:1px dashed var(--border);padding-bottom:.8rem;min-width:unset}}
-    @media (max-width:560px){.quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:768px){
       header{padding:1.5rem 1rem 0}
       h1.logo{font-size:3rem}
       h2.tagline{font-size:1.1rem}
       .hero{padding:1.5rem 1rem}
       .url-input-wrapper{flex-direction:column}
-      .url-input{min-width:100%}
+      .url-input{width:100%}
       .analyze-btn{width:100%}
       .feature-grid{grid-template-columns:1fr}
       .section{padding:0 1rem}
       .beta-notice{padding:1.5rem 1rem}
+      .quick-links{gap:1rem}
     }
+    @media (max-width:560px){.quick-links{flex-direction:column;align-items:center}.quick-links a{width:200px}}
   </style>
 </head>
 <body>
@@ -189,15 +190,6 @@
       </p>
     </div>
 
-    <!-- URL Analyze Form (empty placeholder by request) -->
-    <form id="analyze-form" class="analyze-form" novalidate>
-      <div class="url-input-wrapper">
-        <input id="url" type="text" class="url-input" placeholder="" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Analyze Website</button>
-      </div>
-      <div id="error-message" class="error" role="alert"></div>
-    </form>
-
     <!-- Summary -->
     <div class="summary-box">
       <h3>🎯 What SnipeRank Does</h3>
@@ -208,7 +200,7 @@
         </div>
         <div class="summary-item">
           <span class="summary-icon">📊</span>
-          <div class="summary-text"><strong>Superpowers &amp; Opportunities</strong><span>See what’s working — and what’s holding you back.</span></div>
+          <div class="summary-text"><strong>Superpowers &amp; Opportunities</strong><span>See what's working — and what's holding you back.</span></div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">⚡</span>
@@ -220,16 +212,23 @@
         </div>
       </div>
 
-      <!-- Centered 3×2 quick links -->
+      <!-- Properly spaced horizontal navigation -->
       <div class="quick-links">
         <a href="#how-it-works">Detailed Overview</a>
         <a href="#pricing">Pricing</a>
         <a href="#whitepaper">Technical Whitepaper</a>
         <a href="#technology">Architecture &amp; Stack</a>
-        <span class="quick-spacer" aria-hidden="true"></span>
-        <span class="quick-spacer" aria-hidden="true"></span>
       </div>
     </div>
+
+    <!-- URL Analyze Form -->
+    <form id="analyze-form" class="analyze-form" novalidate>
+      <div class="url-input-wrapper">
+        <input id="url" type="text" class="url-input" placeholder="" aria-label="Website URL" />
+        <button type="submit" class="analyze-btn">Analyze Website</button>
+      </div>
+      <div id="error-message" class="error" role="alert"></div>
+    </form>
   </div>
 
   <!-- Main Content -->
@@ -238,7 +237,7 @@
     <section id="how-it-works" class="section">
       <h2>How SnipeRank Works</h2>
       <p>
-        Traditional SEO was built for keyword-matching search. Today’s AI engines evaluate entities, context, and trust.
+        Traditional SEO was built for keyword-matching search. Today's AI engines evaluate entities, context, and trust.
         SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO), and where to improve your
         machine-readability and credibility signals (AI Optimization).
       </p>
@@ -266,13 +265,14 @@
 <!-- SnipeRank Pricing Section -->
 <style>
     .pricing-container {
-        max-width: 1200px;
+        max-width: 1600px;
+        width: 100%;
         margin: 0 auto;
         min-width: 320px;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         color: #333;
         line-height: 1.6;
-        padding: 20px 20px 40px 20px;
+        padding: 20px 40px 40px 40px;
     }
 
     /* Beta Banner */
@@ -552,6 +552,10 @@
             height: auto;
             min-height: 60px;
         }
+
+        .pricing-container {
+            padding: 20px 20px 40px 20px;
+        }
     }
 
     @media (max-width: 640px) {
@@ -561,7 +565,7 @@
     }
 </style>
 
-<section class="pricing-container">
+<section id="pricing" class="pricing-container">
     <!-- Beta Banner -->
     <div class="beta-banner">
         🧪 <strong>Currently in Beta:</strong> Studio features are available for free testing. Starter version coming soon.
@@ -858,7 +862,7 @@
           </ul>
 
           <h3>Privacy &amp; Security</h3>
-          <p>We don’t store sensitive data. Analysis is ephemeral; results are encrypted in transit and at rest.</p>
+          <p>We don't store sensitive data. Analysis is ephemeral; results are encrypted in transit and at rest.</p>
         </div>
       </details>
     </section>
@@ -869,7 +873,7 @@
       <details class="sr-accordion">
         <summary>Open Architecture &amp; Tech Stack <span class="chev">▾</span></summary>
         <div class="accordion-body">
-          <p>SnipeRank combines distributed systems, NLP, and web tech to deliver fast, reliable insights for teams that don’t have an SEO department — with outputs designed for marketers and comms leaders.</p>
+          <p>SnipeRank combines distributed systems, NLP, and web tech to deliver fast, reliable insights for teams that don't have an SEO department — with outputs designed for marketers and comms leaders.</p>
 
           <div class="feature-grid" style="margin-top:1rem">
             <div class="feature"><h4>🔧 Backend Infrastructure</h4><p>Languages: Go, Python, Rust · Frameworks: FastAPI, Gin, Actix · Infra: Docker, Kubernetes, Terraform</p></div>
@@ -894,8 +898,8 @@
 
     <!-- Beta at bottom -->
     <div class="beta-notice">
-      <h3>🚀 Beta Release — You’re Early</h3>
-      <p>You’re seeing the next evolution of SEO: AI SEO and AI Optimization (AO). We’re refining scoring and adding features weekly based on real feedback from early users like you.</p>
+      <h3>🚀 Beta Release — You're Early</h3>
+      <p>You're seeing the next evolution of SEO: AI SEO and AI Optimization (AO). We're refining scoring and adding features weekly based on real feedback from early users like you.</p>
       <p><strong>Note:</strong> Some corporate networks block crawlers. If results look limited, try a personal connection for the most complete scan.</p>
     </div>
 
@@ -904,7 +908,7 @@
       <div class="contact-pop">
         <div>
           <h3>Have a tricky site or a big idea?</h3>
-          <p>We love weird edge cases, complex stacks, and ambitious goals. Let’s make your brand visible to AI.</p>
+          <p>We love weird edge cases, complex stacks, and ambitious goals. Let's make your brand visible to AI.</p>
         </div>
         <div class="contact-actions">
           <a class="btn-primary" href="mailto:hi@quontora.com?subject=SnipeRank%20Inquiry">Email hi@quontora.com</a>
