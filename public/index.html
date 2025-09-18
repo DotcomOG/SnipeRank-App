@@ -263,118 +263,570 @@
       </ul>
     </section>
 
-<!-- ===== PRICING (Webflow-style) ===== -->
+<!-- SnipeRank Pricing Section -->
 <style>
-  :root{
-    --pr-border:#e5e7eb; --pr-ink:#0f172a; --pr-muted:#64748b; --pr-accent:#2563eb; --pr-bg:#fff; --pr-pill:#f1f5f9;
-  }
-  .pricing-wrap{max-width:1100px;margin:28px auto;}
-  .pricing-banner{font-size:.95rem;color:#0f172a;background:#fffbe6;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;text-align:center;margin:0 0 16px}
-  .plans-rail{border:1px solid var(--pr-border);border-radius:12px;overflow:hidden}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--pr-bg)}
-  .plan{display:flex;flex-direction:column;padding:22px 22px 20px;min-height:620px;background:#fff}
-  .plan + .plan{border-left:1px solid var(--pr-border)} /* single divider; no column gap */
+    .pricing-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        min-width: 320px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px 20px 40px 20px;
+    }
 
-  .plan h3{margin:0 0 6px;font-size:1.1rem;color:var(--pr-ink);font-weight:800;letter-spacing:.1px}
-  .plan .desc{margin:0 0 14px;color:var(--pr-muted);font-size:.95rem;line-height:1.5}
+    /* Beta Banner */
+    .beta-banner {
+        background: #fffbe6;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin-bottom: 40px;
+        text-align: center;
+        font-size: 15px;
+        color: #333;
+    }
 
-  /* price sits directly under name/desc */
-  .plan .price{font-size:1.35rem;font-weight:800;color:var(--pr-ink);margin:0 0 14px}
+    .beta-banner strong {
+        font-weight: 600;
+    }
 
-  /* feature list uses full column width (no indents) */
-  .plan .features{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--pr-border)}
-  .plan .features li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--pr-border);color:var(--pr-ink);font-size:.95rem;line-height:1.45}
-  .plan .features li .tick{font-weight:800;flex:0 0 auto}
+    /* Pricing Cards - Updated for perfect alignment */
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+    }
 
-  /* footer pinned to bottom so buttons align */
-  .plan .cta{margin-top:auto;display:flex;flex-direction:column;gap:10px}
-  .plan .btn{display:inline-block;text-align:center;border-radius:8px;padding:12px 14px;font-weight:700;text-decoration:none}
-  .plan .btn.primary{background:var(--pr-accent);color:#fff;border:1px solid var(--pr-accent)}
-  .plan .btn.ghost{background:#fff;color:var(--pr-ink);border:1px solid var(--pr-border)}
-  .plan .fine{font-size:.8rem;color:var(--pr-muted);text-align:center}
+    .pricing-card {
+        padding: 32px;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        /* Remove min-height to let grid control it */
+    }
 
-  /* small screens: stack but keep same look */
-  @media (max-width:900px){
-    .plan{min-height:unset}
-    .plans{grid-template-columns:1fr}
-    .plan + .plan{border-left:none;border-top:1px solid var(--pr-border)}
-  }
+    .pricing-card:last-child {
+        border-right: none;
+    }
+
+    /* Fixed height sections for perfect alignment */
+    .plan-header {
+        height: 120px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .plan-name {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #111;
+    }
+
+    .plan-description {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    /* Use case text - fixed height for alignment */
+    .use-case {
+        font-size: 13px;
+        color: #333;
+        font-style: italic;
+        margin-bottom: 24px;
+        line-height: 1.5;
+        height: 60px;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    /* Pricing section - fixed height */
+    .plan-price {
+        height: 80px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .price-amount {
+        font-size: 48px;
+        font-weight: 400;
+        color: #111;
+        line-height: 1;
+    }
+
+    .price-period {
+        font-size: 20px;
+        color: #666;
+        font-weight: 400;
+    }
+
+    .price-billing {
+        font-size: 13px;
+        color: #333;
+        margin-top: 8px;
+    }
+
+    .tbd-price {
+        font-size: 36px;
+        font-weight: 500;
+        color: #111;
+        margin-bottom: 12px;
+    }
+
+    /* CTA section - fixed height for button alignment */
+    .cta-section {
+        height: 72px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cta-button {
+        width: 100%;
+        padding: 12px 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        box-sizing: border-box;
+    }
+
+    .cta-button:hover {
+        background: #1d4ed8;
+    }
+
+    .cta-button.secondary {
+        background: white;
+        color: #2563eb;
+        border: 2px solid #2563eb;
+    }
+
+    .cta-button.secondary:hover {
+        background: #f0f9ff;
+    }
+
+    .cta-button.disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .cta-button.disabled:hover {
+        background: #9ca3af;
+    }
+
+    .cta-note {
+        text-align: center;
+        font-size: 13px;
+        color: #999;
+        margin-top: 8px;
+    }
+
+    /* Feature Sections - flex grow to fill remaining space */
+    .features-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .feature-section {
+        margin-bottom: 32px;
+    }
+
+    .feature-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    .feature-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .feature-icon {
+        margin-right: 12px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .check {
+        color: #16a34a;
+        font-size: 16px;
+    }
+
+    .not-included {
+        color: #d1d5db;
+        font-size: 16px;
+    }
+
+    .highlight {
+        font-weight: 600;
+        color: #111;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) and (min-width: 769px) {
+        .pricing-card {
+            padding: 24px;
+        }
+        
+        .price-amount {
+            font-size: 40px;
+        }
+        
+        .plan-header {
+            height: 100px;
+        }
+
+        .use-case {
+            height: 50px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .pricing-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pricing-card {
+            border-right: none;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .pricing-card:last-child {
+            border-bottom: none;
+        }
+
+        .plan-header {
+            height: auto;
+            min-height: 80px;
+        }
+
+        .use-case {
+            height: auto;
+            min-height: 40px;
+        }
+
+        .plan-price {
+            height: auto;
+            min-height: 60px;
+        }
+
+        .cta-section {
+            height: auto;
+            min-height: 60px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .price-amount {
+            font-size: 36px;
+        }
+    }
 </style>
 
-<section class="pricing-wrap" id="pricing">
-  <div class="pricing-banner">🧪 <strong>While in Beta testing:</strong> SnipeRank is FREE while we refine the scoring model.</div>
-
-  <div class="plans-rail">
-    <div class="plans">
-      <!-- Starter -->
-      <div class="plan" aria-label="Starter plan">
-        <h3>Starter</h3>
-        <p class="desc">Get started building, experimenting, and prototyping with AI.</p>
-        <p class="price">Free</p>
-
-        <ul class="features">
-          <li><span class="tick">✓</span><span>Founder-led sites & solo projects. Quick read on whether homepage and “about” content make sense to AI.</span></li>
-          <li><span class="tick">✓</span><span>Core SnipeRank score</span></li>
-          <li><span class="tick">✓</span><span>Key insights & opportunities</span></li>
-          <li><span class="tick">✓</span><span>Shareable summary</span></li>
-          <li><span class="tick">✓</span><span><strong>Single-page scan</strong> (homepage only)</span></li>
-          <li><span class="tick">✓</span><span>Full report access</span></li>
-          <li><span class="tick">✓</span><span>Limited support</span></li>
-        </ul>
-
-        <div class="cta">
-          <a class="btn primary" href="/analyze.html">Start for FREE</a>
-          <div class="fine">Free during beta</div>
-        </div>
-      </div>
-
-      <!-- Studio -->
-      <div class="plan" aria-label="Studio plan">
-        <h3>Studio</h3>
-        <p class="desc">For creative studios & growing brands.</p>
-        <p class="price">TBD</p>
-
-        <ul class="features">
-          <li><span class="tick">✓</span><span>For sites with 10–50 pages (portfolio, services, blog). Shows where messaging needs clarification & which pages are strong candidates for AI-driven answers.</span></li>
-          <li><span class="tick">✓</span><span><strong>Includes Starter, plus:</strong></span></li>
-          <li><span class="tick">✓</span><span>Full detailed reports</span></li>
-          <li><span class="tick">✓</span><span>Up to 50 pages crawled</span></li>
-          <li><span class="tick">✓</span><span>AI visibility insights</span></li>
-          <li><span class="tick">✓</span><span>Step-by-step fixes</span></li>
-          <li><span class="tick">✓</span><span>Email support</span></li>
-        </ul>
-
-        <div class="cta">
-          <a class="btn primary" href="#newsletter">Get Early Access</a>
-          <div class="fine">Early-access pricing soon</div>
-        </div>
-      </div>
-
-      <!-- Enterprise -->
-      <div class="plan" aria-label="Enterprise plan">
-        <h3>Enterprise</h3>
-        <p class="desc">For knowledge-heavy organizations & complex sites.</p>
-        <p class="price">TBD</p>
-
-        <ul class="features">
-          <li><span class="tick">✓</span><span>For agencies & complex sites with 100+ pages. Uncovers deep structural issues, evaluates authority signals, and provides the scale & integrations needed for ongoing AI visibility.</span></li>
-          <li><span class="tick">✓</span><span><strong>Includes Studio, plus:</strong></span></li>
-          <li><span class="tick">✓</span><span>Up to 300 pages crawled</span></li>
-          <li><span class="tick">✓</span><span>Multiple projects</span></li>
-          <li><span class="tick">✓</span><span>White-label reports</span></li>
-          <li><span class="tick">✓</span><span>API access</span></li>
-          <li><span class="tick">✓</span><span>Priority support</span></li>
-        </ul>
-
-        <div class="cta">
-          <a class="btn primary" href="#newsletter">Join Waitlist</a>
-          <div class="fine">Contact us for pilot options</div>
-        </div>
-      </div>
+<section class="pricing-container">
+    <!-- Beta Banner -->
+    <div class="beta-banner">
+        🧪 <strong>Currently in Beta:</strong> Studio features are available for free testing. Starter version coming soon.
     </div>
-  </div>
+
+    <!-- Pricing Grid -->
+    <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <div class="pricing-card">
+            <div class="plan-header">
+                <h3 class="plan-name">Starter</h3>
+                <p class="plan-description">Get started building, experimenting, and prototyping with AI.</p>
+            </div>
+            
+            <div class="use-case">Coming soon: Perfect for founder-led sites & solo projects. Quick read on whether your homepage content makes sense to AI.</div>
+            
+            <div class="plan-price">
+                <div class="tbd-price">Free</div>
+                <div class="price-billing">Coming soon</div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="#" class="cta-button disabled">Coming Soon</a>
+            </div>
+            
+            <div class="features-content">
+                <div class="feature-section">
+                    <div class="section-title">ANALYSIS</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Homepage analysis</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Core SnipeRank score</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Key insights & opportunities</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Shareable summary report</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Basic AI readiness check</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="section-title">SUPPORT</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Community support</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Knowledge base access</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Studio Plan -->
+        <div class="pricing-card">
+            <div class="plan-header">
+                <h3 class="plan-name">Studio</h3>
+                <p class="plan-description">For creative studios & growing brands ready to optimize for AI.</p>
+            </div>
+            
+            <div class="use-case">Currently free in beta: Ideal for sites with 10-50 pages. Discover which pages are strong AI candidates and where messaging needs work.</div>
+            
+            <div class="plan-price">
+                <div class="tbd-price">Free</div>
+                <div class="price-billing">Beta version • TBD pricing later</div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="/analyze.html" class="cta-button">Try Free Beta</a>
+            </div>
+            
+            <div class="features-content">
+                <div class="feature-section">
+                    <div class="section-title">ANALYSIS</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span><span class="highlight">Everything in Starter, plus:</span></span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Up to 50 pages deep crawl</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Detailed page-by-page analysis</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>AI visibility heatmap</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Content optimization suggestions</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Step-by-step improvement guide</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Competitor comparison (3 sites)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Monthly rescans</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="section-title">FEATURES</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Priority processing</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Export reports (PDF/CSV)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Team sharing (3 users)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="section-title">SUPPORT</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Email support</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Onboarding session</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+            <div class="plan-header">
+                <h3 class="plan-name">Enterprise</h3>
+                <p class="plan-description">For agencies & complex sites requiring deep AI optimization.</p>
+            </div>
+            
+            <div class="use-case">Built for sites with 100+ pages. Uncover structural issues, evaluate authority signals, and track AI performance at scale.</div>
+            
+            <div class="plan-price">
+                <div class="tbd-price">Custom</div>
+                <div class="price-billing">Contact us for pricing</div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="#newsletter" class="cta-button">Contact us</a>
+            </div>
+            
+            <div class="features-content">
+                <div class="feature-section">
+                    <div class="section-title">ANALYSIS</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span><span class="highlight">Everything in Studio, plus:</span></span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Up to 500 pages deep crawl</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Advanced technical SEO audit</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Entity & topic modeling</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Unlimited competitor tracking</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Custom AI model training</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Weekly automated rescans</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Historical trend analysis</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="section-title">FEATURES</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>White-label reports</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>API access</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Unlimited team members</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Multiple workspaces</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>SSO & advanced security</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="section-title">SUPPORT</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Dedicated account manager</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Priority phone support</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon check">✓</span>
+                            <span>Custom training sessions</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
-<!-- ===== /PRICING ===== -->
+    
+
     
     <!-- Whitepaper (accordion; label applies to whole section) -->
     <section id="whitepaper" class="section">
