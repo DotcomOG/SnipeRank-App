@@ -262,161 +262,82 @@
         <li><strong>Future-Ready:</strong> Designed for assistants, voice, and multimodal search experiences.</li>
       </ul>
     </section>
-<!-- ===== Pricing (3 equal columns, buttons pinned to bottom) ===== -->
-<style>
-  /* --- Pricing 3-up grid --- */
-  .pricing-grid-3{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:1.25rem;
-    margin:2rem 0 3rem;
-  }
-  .plan{
-    display:flex;                 /* make equal-height, vertical stack */
-    flex-direction:column;
-    border:2px solid #e2e8f0;
-    border-radius:14px;
-    background:#fff;
-    padding:1.25rem;
-    min-height:520px;             /* ensures equal height on tall content */
-    transition:border-color .2s, box-shadow .2s;
-  }
-  .plan:hover{border-color:#3182CE; box-shadow:0 10px 28px rgba(49,130,206,.12)}
-  .plan.featured{background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); border-color:#3182CE}
 
-  .plan-audience{                 /* header line at the very top */
-    font-size:.9rem;
-    font-weight:800;
-    color:#0b1220;
-    letter-spacing:.2px;
-    text-transform:none;
-    margin-bottom:.4rem;
-  }
-  .plan-title{font-size:1.35rem;font-weight:800;margin:.15rem 0 .35rem 0;color:#111}
-  .plan-sub{font-size:.85rem;color:#718096;margin-bottom:.85rem}
-
-  .plan-body{                      /* grows, so footer sits at bottom */
-    flex:1;
-    background:#f7fafc;
-    border:1px dashed #e2e8f0;
-    border-radius:10px;
-    padding:1rem;
-  }
-  .plan-body p{margin:0 0 .6rem 0; color:#334155; font-size:.96rem; line-height:1.55}
-  .plan-body ul{margin:.35rem 0 0 1.15rem; padding:0; list-style:disc}
-  .plan-body li{margin:.3rem 0; color:#4a5568; font-size:.95rem}
-
-  .plan-footer{                    /* pinned to bottom */
-    margin-top:1rem;
-    display:flex;
-    flex-direction:column;
-    gap:.55rem;
-  }
-  .price{font-size:1.75rem;font-weight:900;color:#3182CE;line-height:1}
-  .price-sub{font-size:.85rem;color:#718096}
-  .btn-plan{
-    display:inline-block;
-    text-align:center;
-    background:#3182CE;
-    color:#fff;
-    padding:.8rem 1.1rem;
-    border-radius:10px;
-    font-weight:800;
-    text-decoration:none;
-    transition:transform .15s ease, background .2s;
-  }
-  .btn-plan:hover{background:#2563EB; transform:translateY(-1px)}
-  .pill{display:inline-block;border:1px solid #3182CE;color:#3182CE;border-radius:999px;padding:.25rem .6rem;font-size:.75rem;font-weight:800}
-
-  @media (max-width:900px){
-    .pricing-grid-3{grid-template-columns:1fr}
-    .plan{min-height:unset}
-  }
-</style>
-
+<!-- Pricing Section -->
 <section id="pricing" class="section">
   <h2>Pricing</h2>
-  <p style="text-align:center;color:#4a5568;margin-bottom:1.25rem;">
-    <strong style="color:#3182CE;">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
+  <p style="text-align:center; color: var(--text-medium); margin-bottom:2rem;">
+    <strong style="color: var(--primary);">🎉 Launch Week Special:</strong> SnipeRank is currently FREE while we refine the scoring model.
     Join now to lock in early-bird discounts when paid plans launch.
   </p>
 
-  <div class="pricing-grid-3">
-    <!-- Free -->
-    <article class="plan" aria-label="Free plan">
-      <h3 class="plan-title">Free</h3>
-      <div class="plan-audience">Founder-led sites &amp; solo projects</div>
-      <div class="plan-sub">Launch Beta</div>
+  <div class="pricing-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:stretch;">
 
-      <div class="plan-body">
+    <!-- Free Plan -->
+    <div class="pricing-card">
+      <h3>Free</h3>
+      <p class="pricing-subtitle">Founder-led sites & solo projects</p>
+      <p class="price">$0</p>
+      <p class="price-desc">Unlimited during launch</p>
+      <div class="feature-list">
         <p><strong>Who it’s for:</strong> Early-stage teams that need a clear read on whether homepage and “about” content make sense to AI.</p>
         <ul>
-          <li>Core SnipeRank score</li>
-          <li>Key insights &amp; opportunities</li>
-          <li>Shareable summary</li>
-          <li>Single page analysis</li>
-          <li>Limited support</li>
+          <li>✓ Core SnipeRank score</li>
+          <li>✓ Key insights & opportunities</li>
+          <li>✓ Shareable summary</li>
+          <li>✓ Single page analysis</li>
+          <li>✓ Limited support</li>
         </ul>
       </div>
-
-      <div class="plan-footer">
-        <div class="price">$0</div>
-        <div class="price-sub">Unlimited during launch</div>
-        <a href="/analyze.html" class="btn-plan">Try Free Now</a>
-        <span class="pill">Unlimited (launch)</span>
+      <div style="margin-top:auto;">
+        <a href="/analyze.html" class="btn-pricing">Try Free Now</a>
       </div>
-    </article>
+    </div>
 
-    <!-- Studio (featured) -->
-    <article class="plan featured" aria-label="Studio plan">
-      <h3 class="plan-title">Studio</h3>
-      <div class="plan-audience">Creative studios &amp; growing brands</div>
-      <div class="plan-sub">For small sites &amp; growing brands</div>
-
-      <div class="plan-body">
+    <!-- Studio Plan (most popular) -->
+    <div class="pricing-card featured">
+      <div class="badge">Most Popular</div>
+      <h3>Studio</h3>
+      <p class="pricing-subtitle">Creative studios & growing brands</p>
+      <p class="price">TBD</p>
+      <p class="price-desc">Early access pricing soon</p>
+      <div class="feature-list">
         <p><strong>Includes Free, plus:</strong></p>
         <ul>
-          <li>Full detailed reports</li>
-          <li>Up to 50 pages crawled</li>
-          <li>AI visibility insights</li>
-          <li>Step-by-step fixes</li>
-          <li>Email support</li>
+          <li>✓ Full detailed reports</li>
+          <li>✓ Up to 50 pages crawled</li>
+          <li>✓ AI visibility insights</li>
+          <li>✓ Step-by-step fixes</li>
+          <li>✓ Email support</li>
         </ul>
       </div>
-
-      <div class="plan-footer">
-        <div class="price">TBD</div>
-        <div class="price-sub">Early access pricing soon</div>
-        <a href="#newsletter" class="btn-plan">Get Early Access</a>
-        <span class="pill">Coming Soon</span>
+      <div style="margin-top:auto;">
+        <a href="#newsletter" class="btn-pricing">Get Early Access</a>
       </div>
-    </article>
+    </div>
 
-    <!-- Enterprise -->
-    <article class="plan" aria-label="Enterprise plan">
-      <h3 class="plan-title">Enterprise</h3>
-      <div class="plan-audience">Knowledge-heavy organizations</div>
-      <div class="plan-sub">Agencies &amp; complex sites</div>
-
-      <div class="plan-body">
+    <!-- Enterprise Plan -->
+    <div class="pricing-card">
+      <h3>Enterprise</h3>
+      <p class="pricing-subtitle">Knowledge-heavy organizations</p>
+      <p class="price">TBD</p>
+      <p class="price-desc">Contact us for pilot options</p>
+      <div class="feature-list">
         <p><strong>Includes Studio, plus:</strong></p>
         <ul>
-          <li>Up to 300 pages crawled</li>
-          <li>Multiple projects</li>
-          <li>White-label reports</li>
-          <li>API access</li>
-          <li>Priority support</li>
+          <li>✓ Up to 300 pages crawled</li>
+          <li>✓ Multiple projects</li>
+          <li>✓ White-label reports</li>
+          <li>✓ API access</li>
+          <li>✓ Priority support</li>
         </ul>
       </div>
-
-      <div class="plan-footer">
-        <div class="price">TBD</div>
-        <div class="price-sub">Contact us for pilot options</div>
-        <a href="#newsletter" class="btn-plan">Join Waitlist</a>
+      <div style="margin-top:auto;">
+        <a href="#contact" class="btn-pricing">Join Waitlist</a>
       </div>
-    </article>
+    </div>
   </div>
-</section>
+</section>    
 
     <!-- Whitepaper (accordion; label applies to whole section) -->
     <section id="whitepaper" class="section">
