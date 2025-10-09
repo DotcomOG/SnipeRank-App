@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.6 — fix nav buttons weight/size/clipping; URL placeholder = example.com -->
+<!-- SnipeRank Index Page v24.7 — Oct 9, 2025 11:20 ET
+     Change: analyze form handler now redirects to same-origin /full-report.html with ?url=...
+     (removes hardcoded prod domain to fix dev env issues) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -576,25 +578,28 @@
       return pattern.test(input);
     }
 
-    // Analyze form handler
+    // Analyze form handler (UPDATED v24.7)
     const analyzeForm = document.getElementById("analyze-form");
     if (analyzeForm) {
       analyzeForm.addEventListener("submit", function(e) {
         e.preventDefault();
         const urlInput = document.getElementById("url");
-        let url = (urlInput.value || "").trim();
+        let raw = (urlInput.value || "").trim();
         const errorDiv = document.getElementById("error-message");
         errorDiv.classList.remove('show');
 
-        if (!isValidURL(url)) {
+        if (!isValidURL(raw)) {
           errorDiv.textContent = "Please enter a valid domain (e.g., example.com)";
           errorDiv.classList.add('show');
           return;
         }
-        if (!/^https?:\/\//i.test(url)) {
-          url = "https://" + url;
-        }
-        window.location.href = "analyze.html?url=" + encodeURIComponent(url);
+        // Normalize to https:// if protocol missing
+        if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+
+        // DEV-SAFE redirect: stay on current origin, no hardcoded prod domain
+        const dest = new URL('/full-report.html', window.location.origin);
+        dest.searchParams.set('url', raw);
+        window.location.href = dest.toString();
       });
     }
 
