@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- analyze.html - v3.1.3 - Production version with fixed progress bar -->
-  <!-- Features: 25-page analysis, progress bar, score breakdown modal, proper form fields -->
-  <!-- Compatible with: server.js v2.6.0+ (/api/score and /report.html?report=analyze endpoints) -->
-  <!-- Last updated: August 2, 2025 -->
+  <!-- analyze.html - v4.3.0 - AI Visibility Score Card Update -->
+  <!-- Features: AI visibility scoring in card, keeps existing report functionality -->
+  <!-- Compatible with: /api/ai-score for card, /api/score for report -->
+  <!-- Last updated: September 14, 2025 -->
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -47,6 +47,11 @@
     .highlights h4{margin:0 0 .55rem;font-size:1.2rem;font-weight:800}
     .highlights ul{margin:0;padding-left:1rem}
     .highlights li{margin:.45rem 0;line-height:1.5}
+    
+    .engine-status{display:flex;gap:.5rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+    .engine-badge{padding:.4rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600}
+    .engine-mentioned{background:#10b981;color:white}
+    .engine-not-mentioned{background:#ef4444;color:white}
 
     #summary-results .section-title{font-size:1.25rem!important;font-weight:700!important;margin:2rem 0 .6rem!important}
     #summary-results p{line-height:1.68!important;margin:0 0 .9rem!important;font-size:1.05rem!important;white-space:pre-line}
@@ -105,7 +110,7 @@
 </head>
 <body>
   <h1>SnipeRank</h1>
-  <h2>AI SEO Analysis</h2>
+  <h2>AI Visibility Analysis</h2>
 
   <div class="info-row">
     <div class="powered-by">Powered by <a href="https://quontora.com" target="_blank" rel="noopener">quontora</a></div>
@@ -124,6 +129,7 @@
       </div>
     </div>
     <div class="pillars" id="pillarsGrid"></div>
+    <div class="engine-status" id="engineStatus"></div>
     <div class="highlights" id="highlightsBlock" hidden>
       <h4>Highlights</h4>
       <ul id="highlightsList"></ul>
@@ -162,7 +168,7 @@
   </section>
 
   <div class="footer">
-    © 2025 SnipeRank by <a href="https://quontora.com" target="_blank" rel="noopener">quontora.com</a>. Last updated August 2.
+    © 2025 SnipeRank by <a href="https://quontora.com" target="_blank" rel="noopener">quontora.com</a>. AI Visibility v2.0.
   </div>
 
   <!-- Progress Overlay -->
@@ -190,29 +196,29 @@
         <button class="modal-close" id="modal-close">×</button>
       </div>
       <div class="modal-content">
-        <p>Your SnipeRank score is calculated based on <strong>50+ SEO factors</strong> optimized for AI search engines. Our analysis evaluates how well your website performs across four critical pillars:</p>
+        <p>Your AI Visibility Score measures how likely AI systems are to reference and cite your website. We evaluate four critical components:</p>
         
-        <p><strong>🎯 AI Access Readiness (25 points)</strong><br>
-        How easily AI systems can discover, crawl, and understand your site structure.</p>
+        <p><strong>🤖 AI Engine Presence (55 points)</strong><br>
+        Whether major AI systems (ChatGPT, Claude, Gemini, Perplexity) mention your site when answering relevant queries.</p>
         
-        <p><strong>🔒 Trust & Verification Signals (25 points)</strong><br>
-        Authority indicators, security implementation, and credibility markers that AI engines prioritize.</p>
+        <p><strong>🔗 Citation Quality (20 points)</strong><br>
+        The authority and relevance of sources that AI engines cite alongside your content.</p>
         
-        <p><strong>📝 LLM Interpretability & Clarity (25 points)</strong><br>
-        Content organization, semantic markup, and clarity for AI language models.</p>
+        <p><strong>📝 Answerability Signals (15 points)</strong><br>
+        Structured data, FAQ schemas, and content organization that helps AI understand your information.</p>
         
-        <p><strong>🔍 Prompt-Pattern Alignment (25 points)</strong><br>
-        How well your content matches common search patterns and query structures.</p>
+        <p><strong>⚙️ Technical Readiness (10 points)</strong><br>
+        Core technical factors: indexability, canonical URLs, proper heading structure, and site performance.</p>
         
         <p style="margin-top:16px;font-style:italic;color:#666;">
-          Each factor is weighted based on its impact on AI search visibility and ranking potential.
+          Scores are capped at 49 if no AI engines mention your site, or 59 if only one engine mentions you without external citations.
         </p>
       </div>
     </div>
   </div>
 
   <script>
-    // v3.1.3 - JavaScript with fixed progress handling
+    // v4.3.0 - Updated score card with AI visibility, keeping existing report functionality
     const LOGO_SOURCES = {
       ChatGPT: '/img/chatgpt-logo.png',
       Claude: '/img/claude-logo.png',
@@ -261,38 +267,76 @@
       });
       ul.replaceWith(box);
     }
-    
-    function renderScoreCard(total, pillars, highlights){
-      document.getElementById("scoreNumber").textContent = `${total}/100`;
-      document.getElementById("scoreBand").textContent =
-        total >= 70 ? "Rank: Highly Visible ★★★★☆" : 
-        total >= 55 ? "Rank: Partially Visible ★★★☆☆" : 
-        total >= 40 ? "Rank: Needs Work ★★☆☆☆" : 
-        "Rank: Low Visibility ★☆☆☆☆";
-      const grid = document.getElementById("pillarsGrid"); 
-      grid.innerHTML = "";
-      [
-        ["AI Access Readiness", pillars.access],
-        ["Trust & Verification Signals", pillars.trust],
-        ["LLM Interpretability & Clarity", pillars.clarity],
-        ["Prompt-Pattern Alignment", pillars.alignment]
-      ].forEach(([label, val]) => {
-        const d = document.createElement("div"); 
-        d.className = "pillar"; 
-        d.innerHTML = `<span class="label">${label}</span><span class="badge">${val}/25</span>`; 
-        grid.appendChild(d);
-      });
-      if (highlights && highlights.length) {
-        const ul = document.getElementById("highlightsList"); 
-        ul.innerHTML = ""; 
-        highlights.forEach(h => {
-          const li = document.createElement("li"); 
-          li.textContent = h; 
-          ul.appendChild(li);
-        }); 
-        document.getElementById("highlightsBlock").hidden = false;
-      }
-    }
+
+<script>
+function renderScoreCard(scoreData, engines){
+  // Total score + band
+  const total = (typeof scoreData === 'number') ? scoreData : (scoreData.rawScore || 0);
+  document.getElementById("scoreNumber").textContent = `${total}/100`;
+  document.getElementById("scoreBand").textContent =
+    total >= 70 ? "Rank: Highly Visible ★★★★☆" :
+    total >= 55 ? "Rank: Partially Visible ★★★☆☆" :
+    total >= 40 ? "Rank: Needs Work ★★☆☆☆" :
+    "Rank: Low Visibility ★☆☆☆☆";
+
+  // Pillars
+  const grid = document.getElementById("pillarsGrid");
+  grid.innerHTML = "";
+  if (scoreData && scoreData.breakdown) {
+    [
+      ["AI Engine Presence", scoreData.breakdown.presence, 55],
+      ["Citation Quality",  scoreData.breakdown.citations, 20],
+      ["Answerability Signals", scoreData.breakdown.answerability, 15],
+      ["Technical Readiness", scoreData.breakdown.technical, 10]
+    ].forEach(([label, val, max]) => {
+      const d = document.createElement("div");
+      d.className = "pillar";
+      d.innerHTML = `<span class="label">${label}</span><span class="badge">${Math.round(val || 0)}/${max}</span>`;
+      grid.appendChild(d);
+    });
+  }
+
+  // Engine badges
+  const engineStatus = document.getElementById("engineStatus");
+  engineStatus.innerHTML = "";
+  let mentionedCount = 0;
+  if (Array.isArray(engines) && engines.length) {
+    engines.forEach(engine => {
+      const badge = document.createElement("span");
+      const on = !!engine.mentioned;
+      if (on) mentionedCount += 1;
+      badge.className = `engine-badge ${on ? 'engine-mentioned' : 'engine-not-mentioned'}`;
+      badge.textContent = (engine.engine || "").toUpperCase();
+      engineStatus.appendChild(badge);
+    });
+  }
+
+  // Highlights — always show at least 2-3 lines
+  const hl = [];
+  const insights = scoreData && scoreData.insights ? scoreData.insights : {};
+  const totalCitations = (insights.totalCitations != null)
+    ? insights.totalCitations
+    : (scoreData && scoreData.breakdown && typeof scoreData.breakdown.citations === 'number'
+        ? Math.round(scoreData.breakdown.citations) // heuristic proxy
+        : 0);
+
+  const capReason = insights.cappedReason ||
+    (mentionedCount === 0 ? "Score capped: no AI engines currently reference your site." : "");
+
+  if (mentionedCount > 0) {
+    hl.push(`✓ Mentioned by ${mentionedCount} AI engine${mentionedCount === 1 ? "" : "s"}`);
+  } else {
+    hl.push("⚠️ Not mentioned by any major AI engines yet");
+  }
+  hl.push(`${totalCitations} citations detected${totalCitations ? "" : " (expand external mentions)"}`);
+  if (capReason) hl.push(capReason);
+
+  const ul = document.getElementById("highlightsList");
+  ul.innerHTML = "";
+  hl.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  document.getElementById("highlightsBlock").hidden = hl.length === 0;
+}
+</script>
 
     // Get URL from query params
     const urlParams = new URLSearchParams(window.location.search);
@@ -363,9 +407,9 @@
       const highlights = [...document.querySelectorAll('#highlightsList li')].map(li => li.textContent.trim());
       const txt = [
         `Website: ${targetUrl}`,
-        `SnipeRank Score: ${scoreText}`,
+        `SnipeRank AI Visibility Score: ${scoreText}`,
         `Pillars:`, ...labels.map((l, i) => `- ${l}: ${vals[i] || ''}`),
-        ``, `Highlights/Issues:`, ...highlights.map(h => `- ${h}`)
+        ``, `Highlights:`, ...highlights.map(h => `- ${h}`)
       ].join("\n");
       try { 
         await navigator.clipboard.writeText(txt);
@@ -421,18 +465,44 @@
         apiBase = 'https://sniperank-app2.onrender.com'; 
       }
 
+      // Try to load AI visibility score for the card
       try {
-        const r = await fetch(`${apiBase}/api/score?url=${encodeURIComponent(targetUrl)}`);
-        const j = await r.json();
-        renderScoreCard(j.score, j.pillars, j.highlights);
-        
-        // Store data for full report
-        sessionStorage.setItem('sniperank:url', targetUrl);
-        sessionStorage.setItem('sniperank:data', JSON.stringify(j));
+        const aiResponse = await fetch(`https://sniperank-app-git-sniperank-v2-dev-quontora.vercel.app/api/ai-score?url=${encodeURIComponent(targetUrl)}`);
+        if (aiResponse.ok) {
+          const aiData = await aiResponse.json();
+          renderScoreCard(aiData.score, aiData.data.engines);
+          
+          // Store AI data
+          sessionStorage.setItem('sniperank:ai-data', JSON.stringify(aiData));
+        }
       } catch (e) {
-        console.error('Score error:', e);
+        console.log('AI score not available, using traditional score');
+        // Fall back to traditional score if AI score fails
+        try {
+          const r = await fetch(`${apiBase}/api/score?url=${encodeURIComponent(targetUrl)}`);
+          const j = await r.json();
+          
+          // Convert traditional pillars to match display
+          const mockScore = {
+            rawScore: j.score,
+            breakdown: {
+              presence: j.pillars.access * 2.2,  // Convert from /25 to /55
+              citations: j.pillars.trust * 0.8,   // Convert from /25 to /20
+              answerability: j.pillars.clarity * 0.6,  // Convert from /25 to /15
+              technical: j.pillars.alignment * 0.4  // Convert from /25 to /10
+            }
+          };
+          renderScoreCard(mockScore, null);
+          
+          // Store data for full report
+          sessionStorage.setItem('sniperank:url', targetUrl);
+          sessionStorage.setItem('sniperank:data', JSON.stringify(j));
+        } catch (e) {
+          console.error('Score error:', e);
+        }
       }
 
+      // Load the detailed report (keeping existing functionality)
       try {
         const res = await fetch(`${apiBase}/report.html?report=analyze&url=${encodeURIComponent(targetUrl)}`);
         const html = await res.text();

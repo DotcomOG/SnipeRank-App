@@ -1,0 +1,168 @@
+<!-- ai-score.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Visibility Score - SnipeRank</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .score-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        .score-number {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .breakdown-item {
+            background: #f7f7f7;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .breakdown-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .breakdown-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        .engine-list {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .engine {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+        }
+        .engine.mentioned {
+            background: #10b981;
+            color: white;
+        }
+        .engine.not-mentioned {
+            background: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Visibility Score</h1>
+        
+        <form id="scoreForm">
+            <input type="url" id="urlInput" placeholder="Enter website URL" required>
+            <button type="submit">Analyze AI Visibility</button>
+        </form>
+
+        <div id="results" style="display: none;">
+            <div class="score-display">
+                <div class="score-number" id="bandedScore">-</div>
+                <div class="score-label">AI Visibility Score (1-10)</div>
+                <div style="margin-top: 1rem; opacity: 0.8;">
+                    Raw Score: <span id="rawScore">-</span>/100
+                </div>
+            </div>
+
+            <div class="engine-list" id="engineList"></div>
+
+            <div class="breakdown">
+                <div class="breakdown-item">
+                    <div class="breakdown-score" id="presenceScore">-</div>
+                    <div class="breakdown-label">Presence (55 max)</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-score" id="citationsScore">-</div>
+                    <div class="breakdown-label">Citations (20 max)</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-score" id="answerabilityScore">-</div>
+                    <div class="breakdown-label">Answerability (15 max)</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-score" id="technicalScore">-</div>
+                    <div class="breakdown-label">Technical (10 max)</div>
+                </div>
+            </div>
+
+            <div id="insights" style="background: #f0f0f0; padding: 1rem; border-radius: 0.5rem;">
+                <h3>Insights</h3>
+                <p>Mentioned by <span id="mentionedCount">-</span> AI engines</p>
+                <p>Total citations: <span id="citationCount">-</span></p>
+                <p>High-authority citations: <span id="highAuthCount">-</span></p>
+                <p id="cappedReason" style="color: #ef4444; font-weight: bold;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('scoreForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = document.getElementById('urlInput').value;
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                const response = await fetch(`/api/ai-score?url=${encodeURIComponent(url)}`);
+                const data = await response.json();
+                
+                // Display scores
+                document.getElementById('bandedScore').textContent = data.score.bandedScore;
+                document.getElementById('rawScore').textContent = data.score.rawScore;
+                
+                // Display breakdown
+                document.getElementById('presenceScore').textContent = data.score.breakdown.presence;
+                document.getElementById('citationsScore').textContent = data.score.breakdown.citations;
+                document.getElementById('answerabilityScore').textContent = data.score.breakdown.answerability;
+                document.getElementById('technicalScore').textContent = data.score.breakdown.technical;
+                
+                // Display engines
+                const engineList = document.getElementById('engineList');
+                engineList.innerHTML = '';
+                data.data.engines.forEach(engine => {
+                    const div = document.createElement('div');
+                    div.className = `engine ${engine.mentioned ? 'mentioned' : 'not-mentioned'}`;
+                    div.textContent = engine.engine.toUpperCase();
+                    engineList.appendChild(div);
+                });
+                
+                // Display insights
+                document.getElementById('mentionedCount').textContent = data.score.insights.mentionedEngines;
+                document.getElementById('citationCount').textContent = data.score.insights.totalCitations;
+                document.getElementById('highAuthCount').textContent = data.score.insights.highAuthorityCitations;
+                
+                const cappedReason = document.getElementById('cappedReason');
+                if (data.score.insights.cappedReason) {
+                    cappedReason.textContent = `⚠️ Score capped: ${data.score.insights.cappedReason}`;
+                } else {
+                    cappedReason.textContent = '';
+                }
+                
+                resultsDiv.style.display = 'block';
+                
+            } catch (error) {
+                alert('Error analyzing URL: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
