@@ -1,5 +1,23 @@
 <!DOCTYPE html>
-<!-- SnipeRank Index Page v24.9.1 — Pricing body flows as one; accordions labeled at section level; minor layout polish -->
+<!--
+  SnipeRank Index Page
+  Version: v2025.10.17-2 (Fixed Form Handler)
+  Last updated: 2025-10-17
+  
+  FIXES IN THIS VERSION:
+  - Wrapped form handler in DOMContentLoaded to ensure DOM is ready
+  - Added defensive null checks for all form elements
+  - Added console.log debugging for troubleshooting
+  - Added e.stopPropagation() to prevent event interference
+  - Improved validation and error messages
+  - Ensured URL properly encodes before passing to analyze.html
+  
+  HOW IT WORKS:
+  - User enters a URL (e.g., "example.com" or "https://example.com")
+  - Form validates and adds https:// if missing
+  - Redirects to: analyze.html?url=https://example.com
+  - Analyze page reads the ?url parameter and requests report from backend
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -170,100 +188,9 @@
     }
     @media (max-width:560px){.quick-links{flex-direction:column;align-items:center}.quick-links a{width:200px}}
   </style>
-</head>
-<body>
-  <!-- Header -->
-  <header>
-    <h1 class="logo">SnipeRank</h1>
-    <h2 class="tagline">SEO for the Age of AI</h2>
-    <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
-  </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <!-- Lede -->
-    <div class="hero-description">
-      <p class="lede">
-        Search is turning into <em>answers</em>. Instead of scrolling ten blue links, people ask AI and move on.
-        SnipeRank shows if AI can actually understand, cite, and recommend your site — with a clean 1–10 score and
-        no-nonsense fixes you can ship this week.
-      </p>
-    </div>
-
-    <!-- Summary -->
-    <div class="summary-box">
-      <h3>🎯 What SnipeRank Does</h3>
-      <div class="summary-grid">
-        <div class="summary-item">
-          <span class="summary-icon">🤖</span>
-          <div class="summary-text"><strong>AI Visibility Score</strong><span>Your 1–10 readiness for AI-driven search.</span></div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">📊</span>
-          <div class="summary-text"><strong>Superpowers &amp; Opportunities</strong><span>See what's working — and what's holding you back.</span></div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">⚡</span>
-          <div class="summary-text"><strong>Fast, Actionable Fixes</strong><span>Prioritized next steps you can implement now.</span></div>
-        </div>
-        <div class="summary-item">
-          <span class="summary-icon">🔍</span>
-          <div class="summary-text"><strong>AI Engine Lens</strong><span>How ChatGPT, Gemini &amp; Claude may interpret your site.</span></div>
-        </div>
-      </div>
-
-      <!-- Properly spaced horizontal navigation -->
-      <div class="quick-links">
-        <a href="#how-it-works">Detailed Overview</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#whitepaper">Technical Whitepaper</a>
-        <a href="#technology">Architecture &amp; Stack</a>
-      </div>
-    </div>
-
-    <!-- URL Analyze Form -->
-    <form id="analyze-form" class="analyze-form" novalidate>
-      <div class="url-input-wrapper">
-        <input id="url" type="text" class="url-input" placeholder="" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Analyze Website</button>
-      </div>
-      <div id="error-message" class="error" role="alert"></div>
-    </form>
-  </div>
-
-  <!-- Main Content -->
-  <div class="content">
-    <!-- How It Works -->
-    <section id="how-it-works" class="section">
-      <h2>How SnipeRank Works</h2>
-      <p>
-        Traditional SEO was built for keyword-matching search. Today's AI engines evaluate entities, context, and trust.
-        SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO), and where to improve your
-        machine-readability and credibility signals (AI Optimization).
-      </p>
-
-      <h3>The SnipeRank Process</h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>1. Intelligent Crawling</h4><p>We navigate like a human, respect robots.txt and rate limits, and map your structure and content hierarchy.</p></div>
-        <div class="feature"><h4>2. Content Extraction</h4><p>We identify topics, entities, and relationships so AI can grasp who you are and what you offer.</p></div>
-        <div class="feature"><h4>3. AI Perception Modeling</h4><p>We simulate how AI engines interpret your pages to assess semantic clarity and topical authority.</p></div>
-        <div class="feature"><h4>4. Technical Analysis</h4><p>We check Core Web Vitals, mobile readiness, accessibility, and technical SEO that affect AI crawlability.</p></div>
-        <div class="feature"><h4>5. Competitive Intelligence</h4><p>We benchmark against leaders to reveal gaps and quick wins in content and structure.</p></div>
-        <div class="feature"><h4>6. Expert Analysis &amp; Consultation</h4><p>You receive a clear report with prioritized fixes — plus a free consult to plan the fastest path to impact.</p></div>
-      </div>
-
-      <h3>Key Differentiators</h3>
-      <ul>
-        <li><strong>AI-First:</strong> Built to reflect how ChatGPT, Gemini, and Claude parse and rank information.</li>
-        <li><strong>Semantic Understanding:</strong> Beyond keywords — entities, intent, and context that AI trusts.</li>
-        <li><strong>Explainable Scoring:</strong> A simple 1–10 score with strengths, issues, and next steps.</li>
-        <li><strong>Holistic Signals:</strong> Technical SEO, content quality, and credibility in one pass.</li>
-        <li><strong>Future-Ready:</strong> Designed for assistants, voice, and multimodal search experiences.</li>
-      </ul>
-    </section>
-
-<!-- SnipeRank Pricing Section -->
-<style>
+  <!-- Pricing Section Styles -->
+  <style>
     .pricing-container {
         max-width: 1600px;
         width: 100%;
@@ -308,7 +235,6 @@
         display: flex;
         flex-direction: column;
         position: relative;
-        /* Remove min-height to let grid control it */
     }
 
     .pricing-card:last-child {
@@ -563,248 +489,335 @@
             font-size: 36px;
         }
     }
-</style>
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1 class="logo">SnipeRank</h1>
+    <h2 class="tagline">SEO for the Age of AI</h2>
+    <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
+  </header>
 
-<section id="pricing" class="pricing-container">
-    <!-- Beta Banner -->
-    <div class="beta-banner">
-        🧪 <strong>Currently in Beta:</strong> Studio features are available for free testing. Starter version coming soon.
+  <!-- Hero -->
+  <div class="hero">
+    <!-- Lede -->
+    <div class="hero-description">
+      <p class="lede">
+        Search is turning into <em>answers</em>. Instead of scrolling ten blue links, people ask AI and move on.
+        SnipeRank shows if AI can actually understand, cite, and recommend your site — with a clean 1–10 score and
+        no-nonsense fixes you can ship this week.
+      </p>
     </div>
 
-    <!-- Pricing Grid -->
-    <div class="pricing-grid">
-        <!-- Starter Plan -->
-        <div class="pricing-card">
-            <div class="plan-header">
-                <h3 class="plan-name">Starter</h3>
-                <p class="plan-description">Get started building, experimenting, and prototyping with AI.</p>
-            </div>
-            
-            <div class="use-case">Coming soon: Perfect for founder-led sites & solo projects. Quick read on whether your homepage content makes sense to AI.</div>
-            
-            <div class="plan-price">
-                <div class="tbd-price">Free</div>
-                <div class="price-billing">Coming soon</div>
-            </div>
-            
-            <div class="cta-section">
-                <a href="#" class="cta-button disabled">Coming Soon</a>
-            </div>
-            
-            <div class="features-content">
-                <div class="feature-section">
-                    <div class="section-title">ANALYSIS</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Homepage analysis</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Core SnipeRank score</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Key insights & opportunities</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Shareable summary report</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Basic AI readiness check</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="feature-section">
-                    <div class="section-title">SUPPORT</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Community support</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Knowledge base access</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Summary -->
+    <div class="summary-box">
+      <h3>🎯 What SnipeRank Does</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-icon">🤖</span>
+          <div class="summary-text"><strong>AI Visibility Score</strong><span>Your 1–10 readiness for AI-driven search.</span></div>
         </div>
-
-        <!-- Studio Plan -->
-        <div class="pricing-card">
-            <div class="plan-header">
-                <h3 class="plan-name">Studio</h3>
-                <p class="plan-description">For creative studios & growing brands ready to optimize for AI.</p>
-            </div>
-            
-            <div class="use-case">Currently free in beta: Ideal for sites with 10-50 pages. Discover which pages are strong AI candidates and where messaging needs work.</div>
-            
-            <div class="plan-price">
-                <div class="tbd-price">Free</div>
-                <div class="price-billing">Beta version • TBD pricing later</div>
-            </div>
-            
-            <div class="cta-section">
-                <a href="/analyze.html" class="cta-button">Try Free Beta</a>
-            </div>
-            
-            <div class="features-content">
-                <div class="feature-section">
-                    <div class="section-title">ANALYSIS</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span><span class="highlight">Everything in Starter, plus:</span></span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Up to 10 pages crawl</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Detailed page-by-page analysis</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Content optimization suggestions</span>
-                    </ul>
-                </div>
-                
-                <div class="feature-section">
-                    <div class="section-title">FEATURES</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Priority processing</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Export reports (PDF/CSV)</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Team sharing (3 users)</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="feature-section">
-                    <div class="section-title">SUPPORT</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Email support</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Onboarding session</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        <div class="summary-item">
+          <span class="summary-icon">📊</span>
+          <div class="summary-text"><strong>Superpowers &amp; Opportunities</strong><span>See what's working — and what's holding you back.</span></div>
         </div>
-
-        <!-- Enterprise Plan -->
-        <div class="pricing-card">
-            <div class="plan-header">
-                <h3 class="plan-name">Enterprise</h3>
-                <p class="plan-description">For agencies & complex sites requiring deep AI optimization.</p>
-            </div>
-            
-            <div class="use-case">Built for sites with 100+ pages. Uncover structural issues, evaluate authority signals, and track AI performance at scale.</div>
-            
-            <div class="plan-price">
-                <div class="tbd-price">Custom</div>
-                <div class="price-billing">Contact us for pricing</div>
-            </div>
-            
-            <div class="cta-section">
-                <a href="#newsletter" class="cta-button">Contact us</a>
-            </div>
-            
-            <div class="features-content">
-                <div class="feature-section">
-                    <div class="section-title">ANALYSIS</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span><span class="highlight">Everything in Studio, plus:</span></span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Custom pages deep crawl</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Tailored AI visibility audit (manual + automated)</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Custom report formatting / branding
-</span>
-                        </li>
-                         <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Custom AI model training</span>
-                        </li>
-                         </li>
-                         </li>
-                    </ul>
-                </div>
-                
-                <div class="feature-section">
-                    <div class="section-title">FEATURES</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>White-label reports</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>API access</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Unlimited team members</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Multiple workspaces</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>SSO & advanced security</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="feature-section">
-                    <div class="section-title">SUPPORT</div>
-                    <ul class="feature-list">
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Dedicated account manager</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Priority phone support</span>
-                        </li>
-                        <li class="feature-item">
-                            <span class="feature-icon check">✓</span>
-                            <span>Custom training sessions</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        <div class="summary-item">
+          <span class="summary-icon">⚡</span>
+          <div class="summary-text"><strong>Fast, Actionable Fixes</strong><span>Prioritized next steps you can implement now.</span></div>
         </div>
+        <div class="summary-item">
+          <span class="summary-icon">🔍</span>
+          <div class="summary-text"><strong>AI Engine Lens</strong><span>How ChatGPT, Gemini &amp; Claude may interpret your site.</span></div>
+        </div>
+      </div>
+
+      <!-- Properly spaced horizontal navigation -->
+      <div class="quick-links">
+        <a href="#how-it-works">Detailed Overview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#whitepaper">Technical Whitepaper</a>
+        <a href="#technology">Architecture &amp; Stack</a>
+      </div>
     </div>
-</section>
-    
 
+    <!-- URL Analyze Form -->
+    <form id="analyze-form" class="analyze-form" novalidate>
+      <div class="url-input-wrapper">
+        <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
+        <button type="submit" class="analyze-btn">Analyze Website</button>
+      </div>
+      <div id="error-message" class="error" role="alert"></div>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <h2>How SnipeRank Works</h2>
+      <p>
+        Traditional SEO was built for keyword-matching search. Today's AI engines evaluate entities, context, and trust.
+        SnipeRank measures how clearly AI can understand and recommend your brand (AI SEO), and where to improve your
+        machine-readability and credibility signals (AI Optimization).
+      </p>
+
+      <h3>The SnipeRank Process</h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>1. Intelligent Crawling</h4><p>We navigate like a human, respect robots.txt and rate limits, and map your structure and content hierarchy.</p></div>
+        <div class="feature"><h4>2. Content Extraction</h4><p>We identify topics, entities, and relationships so AI can grasp who you are and what you offer.</p></div>
+        <div class="feature"><h4>3. AI Perception Modeling</h4><p>We simulate how AI engines interpret your pages to assess semantic clarity and topical authority.</p></div>
+        <div class="feature"><h4>4. Technical Analysis</h4><p>We check Core Web Vitals, mobile readiness, accessibility, and technical SEO that affect AI crawlability.</p></div>
+        <div class="feature"><h4>5. Competitive Intelligence</h4><p>We benchmark against leaders to reveal gaps and quick wins in content and structure.</p></div>
+        <div class="feature"><h4>6. Expert Analysis &amp; Consultation</h4><p>You receive a clear report with prioritized fixes — plus a free consult to plan the fastest path to impact.</p></div>
+      </div>
+
+      <h3>Key Differentiators</h3>
+      <ul>
+        <li><strong>AI-First:</strong> Built to reflect how ChatGPT, Gemini, and Claude parse and rank information.</li>
+        <li><strong>Semantic Understanding:</strong> Beyond keywords — entities, intent, and context that AI trusts.</li>
+        <li><strong>Explainable Scoring:</strong> A simple 1–10 score with strengths, issues, and next steps.</li>
+        <li><strong>Holistic Signals:</strong> Technical SEO, content quality, and credibility in one pass.</li>
+        <li><strong>Future-Ready:</strong> Designed for assistants, voice, and multimodal search experiences.</li>
+      </ul>
+    </section>
+
+    <!-- SnipeRank Pricing Section -->
+    <section id="pricing" class="pricing-container">
+      <!-- Beta Banner -->
+      <div class="beta-banner">
+          🧪 <strong>Currently in Beta:</strong> Studio features are available for free testing. Starter version coming soon.
+      </div>
+
+      <!-- Pricing Grid -->
+      <div class="pricing-grid">
+          <!-- Starter Plan -->
+          <div class="pricing-card">
+              <div class="plan-header">
+                  <h3 class="plan-name">Starter</h3>
+                  <p class="plan-description">Get started building, experimenting, and prototyping with AI.</p>
+              </div>
+              
+              <div class="use-case">Coming soon: Perfect for founder-led sites & solo projects. Quick read on whether your homepage content makes sense to AI.</div>
+              
+              <div class="plan-price">
+                  <div class="tbd-price">Free</div>
+                  <div class="price-billing">Coming soon</div>
+              </div>
+              
+              <div class="cta-section">
+                  <a href="#" class="cta-button disabled">Coming Soon</a>
+              </div>
+              
+              <div class="features-content">
+                  <div class="feature-section">
+                      <div class="section-title">ANALYSIS</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Homepage analysis</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Core SnipeRank score</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Key insights & opportunities</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Shareable summary report</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Basic AI readiness check</span>
+                          </li>
+                      </ul>
+                  </div>
+                  
+                  <div class="feature-section">
+                      <div class="section-title">SUPPORT</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Community support</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Knowledge base access</span>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Studio Plan -->
+          <div class="pricing-card">
+              <div class="plan-header">
+                  <h3 class="plan-name">Studio</h3>
+                  <p class="plan-description">For creative studios & growing brands ready to optimize for AI.</p>
+              </div>
+              
+              <div class="use-case">Currently free in beta: Ideal for sites with 10-50 pages. Discover which pages are strong AI candidates and where messaging needs work.</div>
+              
+              <div class="plan-price">
+                  <div class="tbd-price">Free</div>
+                  <div class="price-billing">Beta version • TBD pricing later</div>
+              </div>
+              
+              <div class="cta-section">
+                  <a href="/analyze.html" class="cta-button">Try Free Beta</a>
+              </div>
+              
+              <div class="features-content">
+                  <div class="feature-section">
+                      <div class="section-title">ANALYSIS</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span><span class="highlight">Everything in Starter, plus:</span></span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Up to 10 pages crawl</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Detailed page-by-page analysis</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Content optimization suggestions</span>
+                      </ul>
+                  </div>
+                  
+                  <div class="feature-section">
+                      <div class="section-title">FEATURES</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Priority processing</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Export reports (PDF/CSV)</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Team sharing (3 users)</span>
+                          </li>
+                      </ul>
+                  </div>
+
+                  <div class="feature-section">
+                      <div class="section-title">SUPPORT</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Email support</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Onboarding session</span>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Enterprise Plan -->
+          <div class="pricing-card">
+              <div class="plan-header">
+                  <h3 class="plan-name">Enterprise</h3>
+                  <p class="plan-description">For agencies & complex sites requiring deep AI optimization.</p>
+              </div>
+              
+              <div class="use-case">Built for sites with 100+ pages. Uncover structural issues, evaluate authority signals, and track AI performance at scale.</div>
+              
+              <div class="plan-price">
+                  <div class="tbd-price">Custom</div>
+                  <div class="price-billing">Contact us for pricing</div>
+              </div>
+              
+              <div class="cta-section">
+                  <a href="#contact" class="cta-button">Contact us</a>
+              </div>
+              
+              <div class="features-content">
+                  <div class="feature-section">
+                      <div class="section-title">ANALYSIS</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span><span class="highlight">Everything in Studio, plus:</span></span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Custom pages deep crawl</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Tailored AI visibility audit (manual + automated)</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Custom report formatting / branding</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Custom AI model training</span>
+                          </li>
+                      </ul>
+                  </div>
+                  
+                  <div class="feature-section">
+                      <div class="section-title">FEATURES</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>White-label reports</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>API access</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Unlimited team members</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Multiple workspaces</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>SSO & advanced security</span>
+                          </li>
+                      </ul>
+                  </div>
+
+                  <div class="feature-section">
+                      <div class="section-title">SUPPORT</div>
+                      <ul class="feature-list">
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Dedicated account manager</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Priority phone support</span>
+                          </li>
+                          <li class="feature-item">
+                              <span class="feature-icon check">✓</span>
+                              <span>Custom training sessions</span>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </section>
     
     <!-- Whitepaper (accordion; label applies to whole section) -->
     <section id="whitepaper" class="section">
@@ -900,38 +913,95 @@
     </div>
   </footer>
 
+  <!-- FIXED JAVASCRIPT - Version 2025.10.17-2 -->
   <script>
     // Dynamic date
-    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const now=new Date();document.getElementById('update-date').textContent=`${months[now.getMonth()]} ${now.getFullYear()}`;
-
-    function isValidURL(input){const pattern=/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;return pattern.test(input);}
-
-    // Analyze form handler
-    const analyzeForm=document.getElementById("analyze-form");
-    if(analyzeForm){
-      analyzeForm.addEventListener("submit",function(e){
-        e.preventDefault();
-        const urlInput=document.getElementById("url");
-        let url=(urlInput.value||"").trim();
-        const errorDiv=document.getElementById("error-message");
-        errorDiv.classList.remove('show');
-
-        if(!isValidURL(url)){errorDiv.textContent="Please enter a valid domain (e.g., example.com)";errorDiv.classList.add('show');return;}
-        if(!/^https?:\/\//i.test(url)){url="https://"+url;}
-        window.location.href="analyze.html?url="+encodeURIComponent(url);
-      });
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const now = new Date();
+    const updateDateEl = document.getElementById('update-date');
+    if(updateDateEl) {
+      updateDateEl.textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
     }
 
-    // Newsletter form handler
-    function handleNewsletterSubmit(event){event.preventDefault();alert("Thanks for joining our early-bird list! We'll notify you when paid plans launch.");event.target.reset();}
+    // URL validation function
+    function isValidURL(input) {
+      const pattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
+      return pattern.test(input);
+    }
 
-    // Smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-      anchor.addEventListener('click',function(e){
+    // Main form handler - wrapped in DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+      const analyzeForm = document.getElementById("analyze-form");
+      const urlInput = document.getElementById("url");
+      const errorDiv = document.getElementById("error-message");
+      
+      // Debug: Confirm script loaded
+      console.log('SnipeRank form handler loaded', {
+        form: !!analyzeForm,
+        input: !!urlInput,
+        error: !!errorDiv
+      });
+      
+      // Only proceed if all elements exist
+      if(analyzeForm && urlInput && errorDiv) {
+        analyzeForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          let url = (urlInput.value || "").trim();
+          errorDiv.classList.remove('show');
+          
+          console.log('Form submitted with URL:', url);
+          
+          // Validation
+          if(!url) {
+            errorDiv.textContent = "Please enter a website URL";
+            errorDiv.classList.add('show');
+            return;
+          }
+          
+          if(!isValidURL(url)) {
+            errorDiv.textContent = "Please enter a valid domain (e.g., example.com)";
+            errorDiv.classList.add('show');
+            return;
+          }
+          
+          // Add protocol if missing
+          if(!/^https?:\/\//i.test(url)) {
+            url = "https://" + url;
+          }
+          
+          // Construct destination URL
+          const analyzeUrl = "analyze.html?url=" + encodeURIComponent(url);
+          console.log('Redirecting to:', analyzeUrl);
+          
+          // Navigate to analyze page
+          window.location.href = analyzeUrl;
+        });
+      } else {
+        console.error('SnipeRank: Could not find form elements', {
+          form: !!analyzeForm,
+          input: !!urlInput,
+          error: !!errorDiv
+        });
+      }
+    });
+
+    // Newsletter form handler (if you add this later)
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      alert("Thanks for joining our early-bird list! We'll notify you when paid plans launch.");
+      event.target.reset();
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
         e.preventDefault();
-        const target=document.querySelector(this.getAttribute('href'));
-        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
       });
     });
   </script>
