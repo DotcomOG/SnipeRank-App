@@ -1,185 +1,112 @@
-// api/friendly.js
-// Version: 2.0.0 (2025-09-14)
-// Changes:
-// - Added version tracking in output
-// - Live ChatGPT presence check
-// - Live citations extraction
-// - Safe fallback to mock report if anything fails
+// 📄 api/friendly.js — Fixed version July 29
 
-import OpenAI from "openai";
+import express from 'express';
+import OpenAI from 'openai';
+import axios from 'axios';
+import * as cheerio from 'cheerio';
 
-const VERSION = "2.0.0";
+const router = express.Router();
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-function normalizeUrl(raw) {
-  const s = (raw || "").toString().trim();
-  if (!s) return { url: "", host: "" };
-  const url = s.startsWith("http") ? s : `https://${s}`;
-  const host = new URL(url).hostname.replace(/^www\./, "");
-  return { url, host };
+function extractVisibleText(html) {
+  const $ = cheerio.load(html);
+  $('script, style, noscript').remove();
+  return $('body').text().replace(/\s+/g, ' ').trim();
 }
 
-function mockReport(host) {
-  return {
-    engines: [
-      { engine: "chatgpt", mentioned: true },
-      { engine: "claude", mentioned: false },
-      { engine: "gemini", mentioned: true },
-      { engine: "perplexity", mentioned: false }
-    ],
-    citations: [
-      { url: "https://www.nytimes.com/some-article", domain: "nytimes.com" },
-      host ? { url: `https://${host}/about`, domain: host } : null
-    ].filter(Boolean),
-    answerability: {
-      hasFAQBlock: false,
-      hasFAQSchema: false,
-      hasOtherSchema: true,
-      entitiesInHeadings: true
-    },
-    technical: {
-      indexable: true,
-      hasCanonical: true,
-      hasTitleAndH1: true,
-      performanceOk: true
-    }
-  };
-}
-
-const abortAfter = (ms) => {
-  const c = new AbortController();
-  const t = setTimeout(() => c.abort(), ms);
-  return { signal: c.signal, cancel: () => clearTimeout(t) };
-};
-
-async function getChatGptPresence(openai, host) {
-  const { signal, cancel } = abortAfter(4000);
+function isValidJson(str) {
   try {
-    const resp = await openai.chat.completions.create(
-      {
-        model: "gpt-4o-mini",
-        temperature: 0,
-        messages: [
-          { role: "system", content: "Output ONLY strict JSON." },
-          {
-            role: "user",
-            content:
-              `Return {"mentioned": true|false}. ` +
-              `Question: When users ask about topics strongly associated with "${host}", ` +
-              `are you LIKELY to *name* "${host}" explicitly as a source today?`
-          }
-        ]
-      },
-      { signal }
-    );
-    cancel();
-    const text = resp.choices?.[0]?.message?.content?.trim() || "{}";
-    const json = JSON.parse(text);
-    return !!json.mentioned;
+    JSON.parse(str);
+    return true;
   } catch {
-    cancel();
     return false;
   }
 }
 
-function toDomain(u) {
-  try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); }
-  catch { return ""; }
+function cleanResponse(text) {
+  const jsonStart = text.indexOf('{');
+  const jsonEnd = text.lastIndexOf('}');
+  if (jsonStart === -1 || jsonEnd === -1) return null;
+  const jsonString = text.slice(jsonStart, jsonEnd + 1);
+  return isValidJson(jsonString) ? JSON.parse(jsonString) : null;
 }
 
-async function getCitations(openai, host) {
-  const { signal, cancel } = abortAfter(5000);
-  try {
-    const resp = await openai.chat.completions.create(
-      {
-        model: "gpt-4o-mini",
-        temperature: 0,
-        messages: [
-          { role: "system", content: "Output ONLY JSON {\"urls\": [\"https://...\"]}" },
-          {
-            role: "user",
-            content:
-              `List up to 8 CURRENT high-quality external sources you would cite ` +
-              `when answering about "${host}" (news, gov/edu, major media, docs). ` +
-              `Return as {"urls":[...]} with absolute URLs.`
-          }
-        ]
-      },
-      { signal }
-    );
-    cancel();
-    const text = resp.choices?.[0]?.message?.content?.trim() || "{}";
-    const json = JSON.parse(text);
-    const urls = Array.isArray(json.urls) ? json.urls : [];
-    const seen = new Set();
-    const out = [];
-    for (const u of urls) {
-      if (typeof u !== "string") continue;
-      const dom = toDomain(u);
-      if (!dom) continue;
-      const key = `${dom}::${u}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({ url: u, domain: dom });
-      if (out.length >= 8) break;
-    }
-    return out;
-  } catch {
-    cancel();
-    return [];
+router.get('/friendly', async (req, res) => {
+  const url = req.query.url;
+  if (!url || !/^https?:\/\//.test(url)) {
+    return res.status(400).json({ error: 'Invalid or missing URL parameter' });
   }
-}
 
-export default async function handler(req, res) {
-  const { url, host } = normalizeUrl(req.query.url);
-  const apiKey = (process.env.OPENAI_API_KEY || "").trim();
-  const base = mockReport(host);
-
-  if (!apiKey) {
-    return res.status(200).json({ 
-      version: VERSION, 
-      liveOk: false, 
-      liveError: "Missing OPENAI_API_KEY", 
-      ...base 
+  try {
+    const htmlResponse = await axios.get(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SnipeRankBot/1.0)' },
+      maxRedirects: 5,
+      timeout: 10000
     });
+
+    const visibleText = extractVisibleText(htmlResponse.data);
+
+const prompt = `You are a world-class AI SEO consultant with deep expertise in how AI search engines analyze and rank content. Based on the website content below, return a strictly valid JSON report only — no explanations, no intro. Use this format:
+
+Content:
+"""${visibleText.slice(0, 7000)}"""
+
+Output structure:
+{
+  "ai_superpowers": [
+    { "title": "...", "explanation": "..." } // 10 items
+  ],
+  "ai_opportunities": [
+    { "title": "...", "explanation": "..." } // 20 items
+  ],
+  "ai_engine_insights": {
+    "ChatGPT": "...",
+    "Claude": "...",
+    "Google Gemini": "...",
+    "Microsoft Copilot": "...",
+    "Perplexity": "..."
   }
+}
 
-  let liveOk = false;
-  let liveError = null;
-  let chatgptMentioned = base.engines.find(e => e.engine === "chatgpt")?.mentioned ?? false;
-  let citations = base.citations;
+Critical requirements:
+- Provide exactly 10 ai_superpowers and exactly 20 ai_opportunities
+- Each explanation must be 3-5 full lines of rich, detailed analysis when viewed on a desktop screen
+- The final sentence of each explanation must specify the exact measurable outcome or competitive advantage the client will gain when this optimization is implemented
+- Use sophisticated, consultative language that demonstrates deep AI SEO expertise
+- Vary sentence structure, opening phrases, and analytical approaches across all explanations
+- Never repeat similar phrasing, concepts, or recommendation patterns
+- Focus on actionable, specific insights rather than generic advice
+- Reference current AI search behavior patterns and ranking factors
+- Include technical depth while remaining accessible to business stakeholders
+- Each title should be compelling and specific, avoiding generic phrases
+- Prioritize insights that differentiate from traditional SEO approaches
+- Address how each factor specifically impacts AI model understanding and content retrieval
+- You MUST return exactly 10 ai_superpowers and exactly 20 ai_opportunities. Do not return fewer items under any circumstances.
+- For engine insights, provide platform-specific optimization strategies that leverage each AI's unique characteristics`;
 
-  try {
-    const openai = new OpenAI({ apiKey });
-    await openai.models.list(); // cheap smoke test
-    liveOk = true;
+    const completion = await openai.chat.completions.create({
+      model: 'gpt-3.5-turbo',
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.7
+    });
 
-    if (host) {
-      const [presence, cites] = await Promise.all([
-        getChatGptPresence(openai, host),
-        getCitations(openai, host)
-      ]);
-      chatgptMentioned = presence;
-      if (cites.length) citations = cites;
+    const raw = completion.choices?.[0]?.message?.content;
+    if (!raw) {
+      console.error('❌ No content returned from OpenAI.');
+      return res.status(502).json({ error: 'No content returned from OpenAI.' });
     }
+
+    const parsed = cleanResponse(raw);
+    if (!parsed) {
+      console.error('❌ Failed to parse JSON from OpenAI:', raw);
+      return res.status(500).json({ error: 'Invalid JSON format from OpenAI.', raw });
+    }
+
+    res.json({ raw, parsed });
   } catch (err) {
-    liveOk = false;
-    liveError = err?.message || "OpenAI error";
-    console.error("friendly live error:", err);
+    console.error('❌ Analysis error:', err.message);
+    res.status(500).json({ error: 'Analysis failed. Try again.', message: err.message });
   }
+});
 
-  const engines = base.engines.map(e =>
-    e.engine === "chatgpt" ? { ...e, mentioned: !!chatgptMentioned } : e
-  );
-
-  return res
-    .status(200)
-    .json({
-      version: VERSION,
-      liveOk,
-      ...(liveError ? { liveError } : {}),
-      engines,
-      citations,
-      answerability: base.answerability,
-      technical: base.technical
-    });
-}
+export default router;

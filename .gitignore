@@ -1,25 +1,3 @@
-# Node
-node_modules/
-npm-debug.log
-yarn-error.log
-
-# Environment
 .env
-.env.local
-.env.*.local
-
-# Logs
-logs
-*.log
-*.log.*
-
-# OS / Editor
+node_modules
 .DS_Store
-.vscode/
-.idea/
-
-# Build
-dist/
-out/
-.next/
-.vercel/
