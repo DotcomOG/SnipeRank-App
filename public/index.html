@@ -164,7 +164,7 @@
 
         try { localStorage.setItem('sniperank:lastUrl', normalized); } catch(_) {}
 
-        const target = `/analyze.html?url=${encodeURIComponent(normalized)}`;
+        const target = `/test.html?url=${encodeURIComponent(normalized)}`;
         window.location.assign(target);
       });
 
