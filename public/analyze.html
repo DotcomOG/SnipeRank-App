@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <!--
   SnipeRank Analyze Page
   Version: 3.2.1
@@ -12,7 +11,7 @@
   - Mobile responsive design with fixed button layout
   
   Changelog:
-  v3.2.1 - Fixed mobile button bleeding issue and improved responsive layout
+  v3.2.1 - Fixed mobile button bleeding and styled JavaScript output properly
   v3.2.0 - Added PageSpeed API integration + animated loading dots
   v3.1.0 - Fixed AI Engine Insights alignment issues
   v3.0.0 - Major redesign with comprehensive AI analysis
@@ -21,7 +20,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SnipeRank - AI SEO Analysis v3.2.0</title>
+  <title>SnipeRank - AI SEO Analysis v3.2.1</title>
   <style>
     * {
       margin: 0;
@@ -115,6 +114,51 @@
 
     .btn-ghost:hover {
       background: #f7fafc;
+    }
+
+    /* Results section styles */
+    .results-section h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-section h3.working {
+      color: #48bb78;
+    }
+
+    .results-section h3.attention {
+      color: #e53e3e;
+    }
+
+    .results-section ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .results-section li {
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-left: 4px solid #e2e8f0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .results-section li.working {
+      border-left-color: #48bb78;
+      background: #f0fff4;
+    }
+
+    .results-section li.attention {
+      border-left-color: #e53e3e;
+      background: #fef5e7;
     }
 
     /* AI Engine Insights Section */
@@ -578,7 +622,7 @@
         </section>
 
         <!-- Analysis Results -->
-        <section id="analysisResults">
+        <section class="card results-section" id="analysisResults">
           <p style="text-align:center;color:gray;">Loading analysis results...</p>
         </section>
 
@@ -703,23 +747,23 @@
       return icons[engine] || engine.substring(0, 2).toUpperCase();
     }
 
-    // Display other analysis content
+    // Display other analysis content with proper styling
     function displayAnalysisContent(data) {
       const resultsContainer = document.getElementById('analysisResults');
       let html = '';
       
       if (data.whatsWorking?.length) {
-        html += '<h3>What\'s Working</h3><ul>';
+        html += '<h3 class="working">✅ What\'s Working</h3><ul>';
         data.whatsWorking.forEach(item => {
-          html += `<li>${item}</li>`;
+          html += `<li class="working">${item}</li>`;
         });
         html += '</ul>';
       }
       
       if (data.needsAttention?.length) {
-        html += '<h3>Needs Attention</h3><ul>';
+        html += '<h3 class="attention">⚠️ Needs Attention</h3><ul>';
         data.needsAttention.forEach(item => {
-          html += `<li>${item}</li>`;
+          html += `<li class="attention">${item}</li>`;
         });
         html += '</ul>';
       }
