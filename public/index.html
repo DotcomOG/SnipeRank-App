@@ -3,17 +3,17 @@
 <head>
   <!--
     SnipeRank Index Page
-    Version: v2025.11.24-AIV
+    Version: v2025.11.24-AIV-Update
     Last updated: 2025-11-24
 
     PURPOSE:
     - Landing page for SnipeRank
-    - Defines AIV (AI Visibility)
-    - Invites user to run an AIV Scan via analyze.html?url=
+    - Clearly describes AI Visibility (AIV)
+    - Allows user to run an AIV – AI Visibility Scan
   -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnipeRank — AI Visibility (AIV) Analysis</title>
+  <title>SnipeRank — AIV – AI Visibility Analysis</title>
   
   <style>
     :root{
@@ -80,14 +80,6 @@
     }
     .quick-links a:hover{background:var(--primary);color:#fff}
 
-    .content{max-width:var(--content-width);margin:0 auto;padding:0 var(--pad-h)}
-    .section{margin-bottom:4rem}
-    .section h2{font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-dark)}
-    .section h3{font-size:1.3rem;font-weight:600;margin:2rem 0 1rem;color:var(--text-dark)}
-    .section p{font-size:1.05rem;line-height:1.8;color:var(--text-medium);margin-bottom:1.5rem}
-    .section ul{margin:1.5rem 0;padding-left:2rem}
-    .section li{margin-bottom:.75rem;color:var(--text-medium);line-height:1.7}
-
     footer{text-align:center;padding:1rem var(--pad-h);margin-top:3rem;border-top:1px solid var(--border);background:var(--bg-light)}
     .footer-content{max-width:var(--max-width);margin:0 auto;text-align:center;color:var(--text-light);font-size:.8rem}
     .footer-content p{margin:.15rem 0}
@@ -99,7 +91,7 @@
 
   <header>
     <h1 class="logo">SnipeRank</h1>
-    <h2 class="tagline">AI Visibility (AIV) for the age of AI search</h2>
+    <h2 class="tagline">AIV – AI Visibility Analysis for your website</h2>
     <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
   </header>
 
@@ -107,12 +99,12 @@
 
     <div class="hero-description">
       <p class="lede">
-        Search is turning into <em>answers</em>. Instead of scrolling links, people ask AI.
-        Your <strong>AIV Score (0–100)</strong> reveals how visible and usable your content is to AI systems.
+        Search is shifting to <em>AI answers</em>. Instead of sifting through links, people ask AI.  
+        Your <strong>AI Visibility (AIV) Score (0–100)</strong> shows how easily AI engines can discover, understand, and use your content.
       </p>
       <p class="sublede">
-        AIV (AI Visibility) measures how easily AI systems like ChatGPT, Gemini, Claude, and Perplexity can find,
-        interpret, and recommend your website’s content.
+        AI Visibility (AIV) measures how well systems like ChatGPT, Gemini, Claude, Perplexity, and Copilot can read, rank, 
+        and recommend your site in AI-generated responses.
       </p>
     </div>
 
@@ -122,35 +114,35 @@
         <div class="summary-item">
           <span class="summary-icon">🤖</span>
           <div class="summary-text">
-            <strong>AIV Score (0–100)</strong>
-            <span>Your overall AI Visibility rating.</span>
+            <strong>AI Visibility (AIV) Score</strong>
+            <span>Your overall AIV – AI Visibility rating.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">📊</span>
           <div class="summary-text">
             <strong>Strengths &amp; Issues</strong>
-            <span>What AI understands and what’s blocking you.</span>
+            <span>What AI understands and what limits your visibility.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">⚡</span>
           <div class="summary-text">
             <strong>Actionable Fixes</strong>
-            <span>Steps to improve your AIV Score immediately.</span>
+            <span>How to raise your AI Visibility (AIV) score quickly.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">🔍</span>
           <div class="summary-text">
             <strong>AI Engine Lens</strong>
-            <span>How major AI systems interpret your pages.</span>
+            <span>What major AI models “think” your content means.</span>
           </div>
         </div>
       </div>
 
       <div class="quick-links">
-        <a href="#how-it-works">How AIV Works</a>
+        <a href="#how-it-works">How AI Visibility (AIV) Works</a>
         <a href="#pricing">Pricing</a>
         <a href="#whitepaper">AIV Whitepaper</a>
       </div>
@@ -159,7 +151,7 @@
     <form id="analyze-form" class="analyze-form" novalidate>
       <div class="url-input-wrapper">
         <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Run AIV Scan</button>
+        <button type="submit" class="analyze-btn">Run AI Visibility Scan</button>
       </div>
       <div id="error-message" class="error" role="alert"></div>
     </form>
@@ -191,7 +183,7 @@
         errorDiv.classList.remove('show');
 
         if(!url) {
-          errorDiv.textContent = "Please enter a website URL to run an AIV Scan.";
+          errorDiv.textContent = "Please enter a website URL to run an AI Visibility (AIV) scan.";
           errorDiv.classList.add('show');
           return;
         }
