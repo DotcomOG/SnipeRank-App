@@ -3,18 +3,18 @@
 <head>
   <!--
     SnipeRank Index Page
-    Version: v2025.11.24-AIV-Update
+    Version: v2025.11.24-AIV
     Last updated: 2025-11-24
 
-    PURPOSE:
+    ROLE:
     - Landing page for SnipeRank
-    - Clearly describes AI Visibility (AIV)
-    - Allows user to run an AIV – AI Visibility Scan
+    - Explains AI Visibility (AIV)
+    - Lets user start an AI Visibility (AIV) scan via URL
   -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnipeRank — AIV – AI Visibility Analysis</title>
-  
+  <title>SnipeRank — AI Visibility (AIV) for the Age of AI</title>
+
   <style>
     :root{
       --max-width:1600px; --content-width:1200px; --pad-v:3vh; --pad-h:2rem;
@@ -25,6 +25,7 @@
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:Helvetica, Arial, sans-serif;background:#fff;color:#000;line-height:1.6}
 
+    /* Header */
     header{padding:var(--pad-v) var(--pad-h) 0;max-width:var(--content-width);margin:0 auto}
     h1.logo{
       font-size:4rem;font-weight:700;margin:0 0 .25em 0;line-height:1;letter-spacing:-1px;
@@ -35,16 +36,21 @@
     .powered-by{color:#666;font-size:.9rem;margin-top:.5rem}
     .powered-by a{color:#3182CE;text-decoration:none;font-weight:500}
 
+    /* Hero */
     .hero{max-width:var(--content-width);margin:0 auto;padding:2rem var(--pad-h) 3rem}
 
+    /* Lede */
     .hero-description{margin:0 0 1.25rem;max-width:60ch}
     .hero-description .lede{
       font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.9;color:#0b1220;
       font-weight:600;letter-spacing:.1px
     }
     .hero-description .lede em{font-style:normal;color:var(--primary);font-weight:800}
-    .hero-description .sublede{margin-top:.75rem;font-size:1rem;color:#4b5563;line-height:1.7}
+    .hero-description .sublede{
+      margin-top:.75rem;font-size:1rem;color:#4b5563;line-height:1.7
+    }
 
+    /* Analyze Form */
     .analyze-form{
       background:linear-gradient(180deg,#f0f7ff 0%,#ffffff 70%);
       border:2px solid rgba(49,130,206,.4);border-radius:14px;padding:1.25rem;margin:1.25rem 0 2.25rem;
@@ -65,106 +71,798 @@
     .error{color:var(--primary);font-size:.9rem;margin-top:.5rem;display:none}
     .error.show{display:block}
 
+    /* Quick Summary */
     .summary-box{background:var(--bg-light);border-radius:12px;padding:2rem;margin-bottom:3rem}
     .summary-box h3{font-size:1.25rem;margin-bottom:1rem;color:var(--text-dark)}
     .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:1.5rem}
     .summary-item{display:flex;align-items:flex-start;gap:.75rem}
     .summary-icon{font-size:1.25rem;margin-top:.1rem}
-    .summary-text strong{font-size:.95rem;color:var(--text-dark)}
+    .summary-text{flex:1}
+    .summary-text strong{display:block;font-size:.95rem;color:var(--text-dark);margin-bottom:.25rem}
     .summary-text span{font-size:.85rem;color:var(--text-medium);line-height:1.4}
 
-    .quick-links{display:flex;gap:1.5rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap;}
+    /* Quick links — horizontal navigation */
+    .quick-links{
+      display:flex;gap:1.5rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap;
+    }
     .quick-links a{
       color:var(--primary);text-decoration:none;font-size:.85rem;font-weight:500;
       padding:.6rem 1.2rem;border:1px solid var(--primary);border-radius:6px;transition:all .2s;white-space:nowrap;
     }
     .quick-links a:hover{background:var(--primary);color:#fff}
 
+    /* Content wrapper */
+    .content{max-width:var(--content-width);margin:0 auto;padding:0 var(--pad-h)}
+
+    /* Sections */
+    .section{margin-bottom:4rem}
+    .section h2{font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-dark)}
+    .section h3{font-size:1.3rem;font-weight:600;margin:2rem 0 1rem;color:var(--text-dark)}
+    .section p{font-size:1.05rem;line-height:1.8;color:var(--text-medium);margin-bottom:1.5rem}
+    .section ul{margin:1.5rem 0;padding-left:2rem}
+    .section li{margin-bottom:.75rem;color:var(--text-medium);line-height:1.7}
+
+    /* Feature Grid */
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0}
+    .feature{padding:1.5rem;border-left:3px solid var(--primary);background:var(--bg-light);border-radius:0 8px 8px 0}
+    .feature h4{font-size:1.1rem;color:var(--text-dark);margin-bottom:.5rem}
+    .feature p{font-size:.95rem;color:var(--text-medium);line-height:1.6;margin:0}
+
+    /* Beta Notice — bottom */
+    .beta-notice{background:linear-gradient(135deg,#667eea 0%, #764ba2 100%);color:#fff;border-radius:12px;padding:2rem;margin:2rem 0}
+    .beta-notice h3{font-size:1.3rem;margin-bottom:1rem}
+    .beta-notice p{font-size:.95rem;line-height:1.6;opacity:.95;margin-bottom:.75rem}
+    .beta-notice p:last-child{margin-bottom:0}
+
+    /* Contact — pop */
+    .contact-pop{
+      background:radial-gradient(1200px 300px at 50% -20%, #e6f1ff 0%, #ffffff 55%),linear-gradient(135deg,#1a73e8 0%, #6a5cff 100%);
+      color:#0b1220;border-radius:16px;border:1px solid #d7e3ff;padding:1.4rem;display:grid;gap:1rem;grid-template-columns:1fr auto;align-items:center;
+      box-shadow:0 16px 48px rgba(26,115,232,.22)
+    }
+    .contact-pop h3{margin:0;font-size:1.5rem;color:#0b1220}
+    .contact-pop p{margin:.25rem 0 0;color:#1b2b55}
+    .contact-actions{display:flex;gap:.6rem;align-items:center}
+    .btn-primary{display:inline-block;background:#111;color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;text-decoration:none}
+    .btn-secondary{display:inline-block;background:#fff;color:#111;border:1px solid #111;border-radius:999px;padding:.75rem 1.1rem;font-weight:800;text-decoration:none}
+
+    /* Accordions */
+    details.sr-accordion{border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.25rem;background:#fff}
+    details.sr-accordion[open]{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+    details.sr-accordion>summary{
+      cursor:pointer;list-style:none;padding:1rem 1.1rem;font-weight:700;font-size:1.15rem;color:#0f172a;
+      display:flex;align-items:center;justify-content:space-between
+    }
+    details.sr-accordion>summary::marker{display:none}
+    details.sr-accordion>summary span.chev{transition:transform .2s ease}
+    details.sr-accordion[open]>summary span.chev{transform:rotate(180deg)}
+    details.sr-accordion .accordion-body{padding:0 1.1rem 1.1rem}
+
+    /* Footer */
     footer{text-align:center;padding:1rem var(--pad-h);margin-top:3rem;border-top:1px solid var(--border);background:var(--bg-light)}
     .footer-content{max-width:var(--max-width);margin:0 auto;text-align:center;color:var(--text-light);font-size:.8rem}
     .footer-content p{margin:.15rem 0}
 
+    /* Responsive tweaks */
+    @media (max-width:900px){
+      .contact-pop{grid-template-columns:1fr;text-align:center}
+      .contact-actions{justify-content:center;flex-wrap:wrap}
+    }
+    @media (max-width:768px){
+      header{padding:1.5rem 1rem 0}
+      h1.logo{font-size:3rem}
+      h2.tagline{font-size:1.1rem}
+      .hero{padding:1.5rem 1rem}
+      .url-input-wrapper{flex-direction:column}
+      .url-input{width:100%}
+      .analyze-btn{width:100%}
+      .feature-grid{grid-template-columns:1fr}
+      .section{padding:0 1rem}
+      .beta-notice{padding:1.5rem 1rem}
+      .quick-links{gap:1rem}
+    }
+    @media (max-width:560px){
+      .quick-links{flex-direction:column;align-items:center}
+      .quick-links a{width:200px}
+    }
+  </style>
+
+  <!-- Pricing Section Styles (kept exactly, no layout changes) -->
+  <style>
+    .pricing-container {
+        max-width: 1600px;
+        width: 100%;
+        margin: 0 auto;
+        min-width: 320px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px 40px 40px 40px;
+    }
+
+    .beta-banner {
+        background: #fffbe6;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin-bottom: 40px;
+        text-align: center;
+        font-size: 15px;
+        color: #333;
+    }
+
+    .beta-banner strong {
+        font-weight: 600;
+    }
+
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+    }
+
+    .pricing-card {
+        padding: 32px;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .pricing-card:last-child {
+        border-right: none;
+    }
+
+    .plan-header {
+        height: 120px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .plan-name {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #111;
+    }
+
+    .plan-description {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    .use-case {
+        font-size: 13px;
+        color: #333;
+        font-style: italic;
+        margin-bottom: 24px;
+        line-height: 1.5;
+        height: 60px;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .plan-price {
+        height: 80px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .price-amount {
+        font-size: 48px;
+        font-weight: 400;
+        color: #111;
+        line-height: 1;
+    }
+
+    .price-period {
+        font-size: 20px;
+        color: #666;
+        font-weight: 400;
+    }
+
+    .price-billing {
+        font-size: 13px;
+        color: #333;
+        margin-top: 8px;
+    }
+
+    .tbd-price {
+        font-size: 36px;
+        font-weight: 500;
+        color: #111;
+        margin-bottom: 12px;
+    }
+
+    .cta-section {
+        height: 72px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cta-button {
+        width: 100%;
+        padding: 12px 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        box-sizing: border-box;
+    }
+
+    .cta-button:hover {
+        background: #1d4ed8;
+    }
+
+    .cta-button.secondary {
+        background: white;
+        color: #2563eb;
+        border: 2px solid #2563eb;
+    }
+
+    .cta-button.secondary:hover {
+        background: #f0f9ff;
+    }
+
+    .cta-button.disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .cta-button.disabled:hover {
+        background: #9ca3af;
+    }
+
+    .cta-note {
+        text-align: center;
+        font-size: 13px;
+        color: #999;
+        margin-top: 8px;
+    }
+
+    .features-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .feature-section {
+        margin-bottom: 32px;
+    }
+
+    .feature-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    .feature-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .feature-icon {
+        margin-right: 12px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .check {
+        color: #16a34a;
+        font-size: 16px;
+    }
+
+    .not-included {
+        color: #d1d5db;
+        font-size: 16px;
+    }
+
+    .highlight {
+        font-weight: 600;
+        color: #111;
+    }
+
+    @media (max-width: 900px) and (min-width: 769px) {
+        .pricing-card {
+            padding: 24px;
+        }
+        .price-amount {
+            font-size: 40px;
+        }
+        .plan-header {
+            height: 100px;
+        }
+        .use-case {
+            height: 50px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .pricing-grid {
+            grid-template-columns: 1fr;
+        }
+        .pricing-card {
+            border-right: none;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .pricing-card:last-child {
+            border-bottom: none;
+        }
+        .plan-header {
+            height: auto;
+            min-height: 80px;
+        }
+        .use-case {
+            height: auto;
+            min-height: 40px;
+        }
+        .plan-price {
+            height: auto;
+            min-height: 60px;
+        }
+        .cta-section {
+            height: auto;
+            min-height: 60px;
+        }
+        .pricing-container {
+            padding: 20px 20px 40px 20px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .price-amount {
+            font-size: 36px;
+        }
+    }
   </style>
 </head>
 
 <body>
-
+  <!-- Header -->
   <header>
     <h1 class="logo">SnipeRank</h1>
-    <h2 class="tagline">AIV – AI Visibility Analysis for your website</h2>
+    <h2 class="tagline">AIV – AI Visibility analysis for your website</h2>
     <p class="powered-by">Powered by <a href="https://quontora.com" target="_blank">quontora</a></p>
   </header>
 
+  <!-- Hero -->
   <div class="hero">
-
+    <!-- Lede -->
     <div class="hero-description">
       <p class="lede">
-        Search is shifting to <em>AI answers</em>. Instead of sifting through links, people ask AI.  
-        Your <strong>AI Visibility (AIV) Score (0–100)</strong> shows how easily AI engines can discover, understand, and use your content.
+        Search is turning into <em>AI answers</em>. Instead of scrolling ten blue links, people ask AI and move on.
+        SnipeRank measures your <strong>AI Visibility (AIV) Score (0–100)</strong> — how easily AI systems can find, understand, and recommend your content.
       </p>
       <p class="sublede">
-        AI Visibility (AIV) measures how well systems like ChatGPT, Gemini, Claude, Perplexity, and Copilot can read, rank, 
-        and recommend your site in AI-generated responses.
+        AI Visibility (AIV) looks at how models like ChatGPT, Gemini, Claude, Perplexity, and Copilot read your site, decide what you’re about,
+        and whether to surface you in AI-generated responses.
       </p>
     </div>
 
+    <!-- Summary -->
     <div class="summary-box">
-      <h3>What SnipeRank Measures</h3>
+      <h3>🎯 What SnipeRank Checks for AI Visibility (AIV)</h3>
       <div class="summary-grid">
         <div class="summary-item">
           <span class="summary-icon">🤖</span>
           <div class="summary-text">
             <strong>AI Visibility (AIV) Score</strong>
-            <span>Your overall AIV – AI Visibility rating.</span>
+            <span>Your overall AIV – AI Visibility rating, on a 0–100 scale.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">📊</span>
           <div class="summary-text">
-            <strong>Strengths &amp; Issues</strong>
-            <span>What AI understands and what limits your visibility.</span>
+            <strong>Strengths &amp; Gaps</strong>
+            <span>Which pages AI engines “get” — and where they struggle or misread you.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">⚡</span>
           <div class="summary-text">
             <strong>Actionable Fixes</strong>
-            <span>How to raise your AI Visibility (AIV) score quickly.</span>
+            <span>Concrete changes to improve your AI Visibility (AIV) in days, not months.</span>
           </div>
         </div>
         <div class="summary-item">
           <span class="summary-icon">🔍</span>
           <div class="summary-text">
             <strong>AI Engine Lens</strong>
-            <span>What major AI models “think” your content means.</span>
+            <span>How leading AI systems interpret your brand, content, and offers.</span>
           </div>
         </div>
       </div>
 
+      <!-- Quick navigation -->
       <div class="quick-links">
         <a href="#how-it-works">How AI Visibility (AIV) Works</a>
         <a href="#pricing">Pricing</a>
-        <a href="#whitepaper">AIV Whitepaper</a>
+        <a href="#whitepaper">AIV Technical Whitepaper</a>
+        <a href="#technology">Architecture &amp; Stack</a>
       </div>
     </div>
 
+    <!-- URL Analyze Form -->
     <form id="analyze-form" class="analyze-form" novalidate>
       <div class="url-input-wrapper">
         <input id="url" type="text" class="url-input" placeholder="example.com" aria-label="Website URL" />
-        <button type="submit" class="analyze-btn">Run AI Visibility Scan</button>
+        <button type="submit" class="analyze-btn">Run AI Visibility (AIV) Scan</button>
       </div>
       <div id="error-message" class="error" role="alert"></div>
     </form>
   </div>
 
+  <!-- Main Content -->
+  <div class="content">
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <h2>How SnipeRank Measures AI Visibility (AIV)</h2>
+      <p>
+        Traditional SEO was built for keyword-matching search. AI Visibility (AIV) is different: it reflects how
+        AI engines interpret your site at a semantic level — entities, intent, structure, and trust signals —
+        and whether you’re likely to appear in AI-generated answers.
+      </p>
+
+      <h3>The SnipeRank Process</h3>
+      <div class="feature-grid">
+        <div class="feature">
+          <h4>1. Intelligent Crawling</h4>
+          <p>We crawl your site like a careful bot, respecting robots.txt and real-world navigation to map your structure, priority pages, and internal links.</p>
+        </div>
+        <div class="feature">
+          <h4>2. Content &amp; Entity Extraction</h4>
+          <p>We identify key topics, entities (people, orgs, products), and relationships so AI can understand who you are, what you offer, and who you serve.</p>
+        </div>
+        <div class="feature">
+          <h4>3. AI Visibility (AIV) Modeling</h4>
+          <p>We simulate how AI models interpret your pages to score clarity, relevance, and authority from an AI Visibility (AIV) perspective.</p>
+        </div>
+        <div class="feature">
+          <h4>4. Technical Foundations</h4>
+          <p>We check speed, mobile readiness, accessibility, and technical SEO — the foundations that help AI reliably access and reuse your content.</p>
+        </div>
+        <div class="feature">
+          <h4>5. Competitive Positioning</h4>
+          <p>We benchmark your AI Visibility (AIV) against peers and category leaders to reveal gaps and where you can realistically win.</p>
+        </div>
+        <div class="feature">
+          <h4>6. Action Plan &amp; Next Steps</h4>
+          <p>You receive an AIV – AI Visibility Score, prioritized issues, and concrete improvements you can implement or delegate to your team.</p>
+        </div>
+      </div>
+
+      <h3>Why AI Visibility (AIV) Matters Now</h3>
+      <ul>
+        <li><strong>AI is your new homepage:</strong> Many users meet your brand first through an AI answer, not your website.</li>
+        <li><strong>Links aren’t enough:</strong> AI engines care more about clarity, expertise, and structure than just backlinks.</li>
+        <li><strong>Category leaders are moving fast:</strong> Brands that invest in AI Visibility (AIV) now will dominate AI-native discovery later.</li>
+        <li><strong>AIV is explainable:</strong> A single AI Visibility (AIV) score with a clear breakdown across pillars and fixes.</li>
+      </ul>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing-container">
+      <div class="beta-banner">
+        🧪 <strong>Currently in Beta:</strong> Studio-level AI Visibility (AIV) analysis is available for free testing. Starter version coming soon.
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-description">A simple AI Visibility (AIV) snapshot for smaller sites and early experiments.</p>
+          </div>
+          
+          <div class="use-case">
+            Coming soon: Perfect for founder-led sites & solo projects that need a quick AIV – AI Visibility check on their homepage.
+          </div>
+          
+          <div class="plan-price">
+            <div class="tbd-price">Free</div>
+            <div class="price-billing">Coming soon</div>
+          </div>
+          
+          <div class="cta-section">
+            <a href="#" class="cta-button disabled">Coming Soon</a>
+          </div>
+          
+          <div class="features-content">
+            <div class="feature-section">
+              <div class="section-title">ANALYSIS</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Homepage AI Visibility (AIV) scan</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Core AI Visibility (AIV) Score</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Top strengths &amp; blocking issues</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Shareable summary report</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Basic AI readiness check</span></li>
+              </ul>
+            </div>
+            
+            <div class="feature-section">
+              <div class="section-title">SUPPORT</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Community support</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Knowledge base access</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3 class="plan-name">Studio</h3>
+            <p class="plan-description">For creative studios & growing brands ready to optimize AI Visibility (AIV).</p>
+          </div>
+          
+          <div class="use-case">
+            Currently free in beta: Ideal for sites with 10–50 pages. See which sections have strong AI Visibility (AIV) and where messaging or structure needs help.
+          </div>
+          
+          <div class="plan-price">
+            <div class="tbd-price">Free</div>
+            <div class="price-billing">Beta version • Pricing TBD</div>
+          </div>
+          
+          <div class="cta-section">
+            <a href="/analyze.html" class="cta-button">Try Free Beta</a>
+          </div>
+          
+          <div class="features-content">
+            <div class="feature-section">
+              <div class="section-title">ANALYSIS</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span><span class="highlight">Everything in Starter, plus:</span></span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Up to 10 pages AIV – AI Visibility crawl</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Page-by-page AI Visibility (AIV) scoring</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Content optimization suggestions for AI engines</span></li>
+              </ul>
+            </div>
+            
+            <div class="feature-section">
+              <div class="section-title">FEATURES</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Priority processing</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Export reports (PDF/CSV)</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Team sharing (3 users)</span></li>
+              </ul>
+            </div>
+
+            <div class="feature-section">
+              <div class="section-title">SUPPORT</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Email support</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Onboarding session</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3 class="plan-name">Enterprise</h3>
+            <p class="plan-description">For agencies & complex sites that depend on AI Visibility (AIV) at scale.</p>
+          </div>
+          
+          <div class="use-case">
+            Built for sites with 100+ pages. Uncover structural issues, weak entities, and authority gaps that limit AI Visibility (AIV) across your portfolio.
+          </div>
+          
+          <div class="plan-price">
+            <div class="tbd-price">Custom</div>
+            <div class="price-billing">Contact us for pricing</div>
+          </div>
+          
+          <div class="cta-section">
+            <a href="#contact" class="cta-button">Contact us</a>
+          </div>
+          
+          <div class="features-content">
+            <div class="feature-section">
+              <div class="section-title">ANALYSIS</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span><span class="highlight">Everything in Studio, plus:</span></span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Custom deep AIV – AI Visibility crawl</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Manual + automated AI Visibility (AIV) audit</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Custom-branded reporting</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Optional fine-tuned AI tools on your content</span></li>
+              </ul>
+            </div>
+            
+            <div class="feature-section">
+              <div class="section-title">FEATURES</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>White-label reports</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>API access</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Unlimited team members</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Multiple workspaces</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>SSO &amp; advanced security</span></li>
+              </ul>
+            </div>
+
+            <div class="feature-section">
+              <div class="section-title">SUPPORT</div>
+              <ul class="feature-list">
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Dedicated account manager</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Priority support</span></li>
+                <li class="feature-item"><span class="feature-icon check">✓</span><span>Custom training sessions</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Whitepaper -->
+    <section id="whitepaper" class="section">
+      <h2>AI Visibility (AIV) Technical Whitepaper</h2>
+      <details class="sr-accordion">
+        <summary>Open the AI Visibility (AIV) Technical Whitepaper <span class="chev">▾</span></summary>
+        <div class="accordion-body">
+          <h3>Executive Summary</h3>
+          <p>
+            SnipeRank introduces AI Visibility (AIV) as a practical way to evaluate how AI systems perceive a website.
+            Instead of focusing only on keywords, AIV looks at entities, relationships, structure, and trust — the factors
+            that matter most to AI models when they decide what to surface.
+          </p>
+
+          <h3>The Challenge: SEO in the Age of AI</h3>
+          <p>
+            AI assistants and answer engines rely on transformer models (BERT, GPT-class, and successors) that read content in context.
+            They need clear entities, consistent messaging, and strong signals of expertise and trust. AI Visibility (AIV)
+            bridges the gap between old SEO metrics and how AI actually “thinks.”
+          </p>
+
+          <h3>Our Solution: AI Visibility (AIV) Scoring</h3>
+          <ul>
+            <li><strong>Semantic Embeddings:</strong> Measure topical coherence and intent alignment across your content.</li>
+            <li><strong>Entity Recognition &amp; Graphs:</strong> Extract and model people, organizations, products, and locations.</li>
+            <li><strong>Technical Health:</strong> Evaluate crawlability, performance, and accessibility as AIV foundations.</li>
+            <li><strong>Trust &amp; Authority Signals:</strong> Check for elements that influence whether AI treats you as credible.</li>
+          </ul>
+
+          <h3>AI Visibility (AIV) Score Components</h3>
+          <ul>
+            <li>AI Access &amp; Crawlability</li>
+            <li>Entity Clarity &amp; Coverage</li>
+            <li>Content Quality &amp; Structure</li>
+            <li>Trust, Security &amp; Verification</li>
+            <li>Answer &amp; Prompt Alignment</li>
+          </ul>
+
+          <h3>Privacy &amp; Security</h3>
+          <p>
+            We focus on signals and structure, not on storing sensitive data. Analysis is scoped, encrypted in transit, and
+            results can be removed at any time on request.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Technology Stack -->
+    <section id="technology" class="section">
+      <h2>Technology Stack &amp; Implementation</h2>
+      <details class="sr-accordion">
+        <summary>Open Architecture &amp; Tech Stack <span class="chev">▾</span></summary>
+        <div class="accordion-body">
+          <p>
+            SnipeRank combines web crawling, NLP, and scoring logic to deliver AI Visibility (AIV) insights that are
+            understandable by non-technical teams while still grounded in modern AI techniques.
+          </p>
+
+          <div class="feature-grid" style="margin-top:1rem">
+            <div class="feature">
+              <h4>🔧 Backend Infrastructure</h4>
+              <p>REST APIs, background workers, and queue-driven crawlers tuned for safe, respectful scanning.</p>
+            </div>
+            <div class="feature">
+              <h4>🤖 Language &amp; Entity Layer</h4>
+              <p>Named-entity recognition, embeddings, and topic modeling to build an AI-level view of your site.</p>
+            </div>
+            <div class="feature">
+              <h4>📊 Scoring &amp; Reporting</h4>
+              <p>Deterministic scoring rules blended with AI-assisted recommendations for AI Visibility (AIV) improvements.</p>
+            </div>
+            <div class="feature">
+              <h4>🌐 Frontend &amp; Visualization</h4>
+              <p>Lightweight, responsive UI for scanning URLs, reading AIV scores, and reviewing prioritized issues.</p>
+            </div>
+            <div class="feature">
+              <h4>🔒 Security &amp; Monitoring</h4>
+              <p>HTTPS everywhere, environment isolation, and logging tuned to audit scans and protect user data.</p>
+            </div>
+            <div class="feature">
+              <h4>☁️ Cloud &amp; DevOps</h4>
+              <p>Cloud-native deployment with CI/CD to add new AI Visibility (AIV) checks without downtime.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Beta Notice -->
+    <div class="beta-notice">
+      <h3>🚀 Early Beta for AI Visibility (AIV)</h3>
+      <p>
+        You’re using an early version of SnipeRank built around AI Visibility (AIV). Scoring logic and messaging will
+        continue to evolve, but the core idea remains: helping your site show up correctly in AI answers.
+      </p>
+      <p>
+        If results look incomplete, you may be on a restricted network. For the most accurate AI Visibility (AIV) read,
+        run SnipeRank from a standard connection.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="contact-pop">
+        <div>
+          <h3>Need help improving AI Visibility (AIV)?</h3>
+          <p>We can review your AIV Score, walk through your report, and help you prioritize changes that matter most.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-primary" href="mailto:hi@quontora.com?subject=SnipeRank%20AI%20Visibility%20(AIV)%20Inquiry">Email hi@quontora.com</a>
+          <a class="btn-secondary" href="https://calendly.com/quontora" target="_blank" rel="noopener">Book a 30-min call</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
   <footer>
     <div class="footer-content">
-      <p>&copy; 2025 SnipeRank. All rights reserved.</p>
+      <p>&copy; 2025 SnipeRank. All rights reserved. Last updated <span id="update-date"></span>.</p>
       <p>A product of <a href="https://quontora.com" target="_blank" style="color:var(--primary);text-decoration:none;">Quontora</a></p>
     </div>
   </footer>
 
   <script>
+    // Dynamic date
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const now = new Date();
+    const updateDateEl = document.getElementById('update-date');
+    if(updateDateEl) {
+      updateDateEl.textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    // URL validation
     function isValidURL(input) {
       const pattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
       return pattern.test(input);
@@ -174,35 +872,50 @@
       const analyzeForm = document.getElementById("analyze-form");
       const urlInput = document.getElementById("url");
       const errorDiv = document.getElementById("error-message");
+      
+      if(analyzeForm && urlInput && errorDiv) {
+        analyzeForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          let url = (urlInput.value || "").trim();
+          errorDiv.classList.remove('show');
+          
+          if(!url) {
+            errorDiv.textContent = "Please enter a website URL to run an AI Visibility (AIV) scan.";
+            errorDiv.classList.add('show');
+            return;
+          }
+          
+          if(!isValidURL(url)) {
+            errorDiv.textContent = "Please enter a valid domain (e.g., example.com).";
+            errorDiv.classList.add('show');
+            return;
+          }
+          
+          if(!/^https?:\/\//i.test(url)) {
+            url = "https://" + url;
+          }
+          
+          const analyzeUrl = "analyze.html?url=" + encodeURIComponent(url);
+          window.location.href = analyzeUrl;
+        });
+      }
 
-      analyzeForm.addEventListener("submit", function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        let url = (urlInput.value || "").trim();
-        errorDiv.classList.remove('show');
-
-        if(!url) {
-          errorDiv.textContent = "Please enter a website URL to run an AI Visibility (AIV) scan.";
-          errorDiv.classList.add('show');
-          return;
-        }
-
-        if(!isValidURL(url)) {
-          errorDiv.textContent = "Please enter a valid domain (e.g., example.com).";
-          errorDiv.classList.add('show');
-          return;
-        }
-
-        if(!/^https?:\/\//i.test(url)) {
-          url = "https://" + url;
-        }
-
-        const analyzeUrl = "analyze.html?url=" + encodeURIComponent(url);
-        window.location.href = analyzeUrl;
+      // Smooth scrolling for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if(targetId && targetId.startsWith('#')) {
+            const target = document.querySelector(targetId);
+            if(target) {
+              e.preventDefault();
+              target.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+          }
+        });
       });
     });
   </script>
-
 </body>
 </html>
